@@ -1,27 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:poetro_app/features/app/app_global_providers.dart';
-import 'package:poetro_app/config/di/injectable.dart';
-import 'package:poetro_app/config/routes/app_router.dart';
+import 'package:flutter/widgets.dart';
+import 'package:poetro_app/app/app_bloc_providers.dart';
+import 'package:poetro_app/di/injection.dart';
+import 'package:poetro_app/presentation/app.dart';
 
 void main() {
   configureDependencies();
 
-  runApp(const AppGlobalProviders(child: MyApp()));
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Poetry Demo App',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
-      routerConfig: appRouter,
-      // home: const MyHomePage(title: 'Poetry App'),
-    );
-  }
+  runApp(const AppBlocProviders(child: PoetroApp()));
 }
