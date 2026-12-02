@@ -25,11 +25,11 @@ class PoetryDTO with EntityConvertible<PoetryEntity> {
 
   @override
   PoetryEntity toEntity() => PoetryEntity(
-        title: title,
-        author: author,
-        lines: lines,
-        linecount: linecount,
-      );
+    title: title,
+    author: author,
+    lines: lines,
+    linecount: linecount,
+  );
 
   factory PoetryDTO.fromEntity(PoetryEntity entity) {
     return PoetryDTO(

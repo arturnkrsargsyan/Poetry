@@ -21,15 +21,10 @@ class PoetryBloc extends Bloc<PoetryEvent, PoetryState> {
   final GetRandomPoemSequenceUsecase _getRandomPoemSequenceUsecase;
 
   PoetryBloc({
-    required GetPoetryByCountUsecase getPoetryByCountUsecase,
-    required FetchRandomPoemUsecase fetchRandomPoemUsecase,
-    required GetRandomPoemSequenceUsecase getRandomPoemSequenceUsecase,
-  })  : _getPoetryByCountUsecase = getPoetryByCountUsecase,
-        _fetchRandomPoemUsecase = fetchRandomPoemUsecase,
-        _getRandomPoemSequenceUsecase = getRandomPoemSequenceUsecase,
-        // _savePoetryUsecase = savePoetryUsecase,
-        // _getLocalPUsecase = GetSavedPoems,
-        super(const _Initial()) {
+    required this._getPoetryByCountUsecase,
+    required this._fetchRandomPoemUsecase,
+    required this._getRandomPoemSequenceUsecase,
+  }) : super(const _Initial()) {
     on<_FetchPoetryListWithCount>(_fetchPoetryListWithCount);
     on<_FetchRandomSequencePoems>(_fetchRandomSequencePoemList);
     on<_FetchRandomPoem>(_fetchRandomPoem);
@@ -66,9 +61,7 @@ class PoetryBloc extends Bloc<PoetryEvent, PoetryState> {
     _FetchRandomPoem event,
     Emitter<PoetryState> emit,
   ) async {
-    emit(
-      const PoetryState.loading(),
-    );
+    emit(const PoetryState.loading());
 
     log('Fetching random poem');
 
@@ -76,18 +69,10 @@ class PoetryBloc extends Bloc<PoetryEvent, PoetryState> {
 
     response.fold(
       (l) {
-        emit(
-          PoetryState.failure(l.message),
-        );
+        emit(PoetryState.failure(l.message));
       },
       (r) {
-        emit(
-          PoetryState.fetched(
-            [
-              PoetryModel.fromEntity(r),
-            ],
-          ),
-        );
+        emit(PoetryState.fetched([PoetryModel.fromEntity(r)]));
       },
     );
   }
@@ -96,24 +81,18 @@ class PoetryBloc extends Bloc<PoetryEvent, PoetryState> {
     _FetchRandomSequencePoems event,
     Emitter<PoetryState> emit,
   ) async {
-    emit(
-      const PoetryState.loading(),
-    );
+    emit(const PoetryState.loading());
     // await _getLocalPUsecase();
 
     final response = await _getRandomPoemSequenceUsecase(event.count);
 
     response.fold(
       (l) {
-        emit(
-          PoetryState.failure(l.message),
-        );
+        emit(PoetryState.failure(l.message));
       },
       (r) {
         emit(
-          PoetryState.fetched(
-            r.map((e) => PoetryModel.fromEntity(e)).toList(),
-          ),
+          PoetryState.fetched(r.map((e) => PoetryModel.fromEntity(e)).toList()),
         );
       },
     );
@@ -129,20 +108,12 @@ class PoetryBloc extends Bloc<PoetryEvent, PoetryState> {
 
     result.fold(
       (apiException) {
-        emit(
-          PoetryState.failure(
-            apiException.message,
-          ),
-        );
+        emit(PoetryState.failure(apiException.message));
       },
       (poetryList) {
         emit(
           PoetryState.fetched(
-            poetryList
-                .map(
-                  (e) => PoetryModel.fromEntity(e),
-                )
-                .toList(),
+            poetryList.map((e) => PoetryModel.fromEntity(e)).toList(),
           ),
         );
       },

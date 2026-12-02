@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:poetro_app/config/routes/routes.dart';
 import 'package:poetro_app/core/const/app_colors.dart';
@@ -24,10 +24,7 @@ class HomeScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.bookmark),
           ),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.search),
-          ),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.search)),
         ],
       ),
       body: const HomeScreenBody(),

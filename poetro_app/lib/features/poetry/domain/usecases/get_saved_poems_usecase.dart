@@ -8,8 +8,7 @@ import 'package:poetro_app/features/poetry/domain/repository/poetry_repository.d
 class GetSavedPoems implements NoParamsUsecase<List<PoetryEntity>> {
   final IPoetryRepository _repository;
 
-  GetSavedPoems({required IPoetryRepository repository})
-      : _repository = repository;
+  GetSavedPoems({required this._repository});
 
   @override
   Future<ApiResponse<List<PoetryEntity>>> call() async {

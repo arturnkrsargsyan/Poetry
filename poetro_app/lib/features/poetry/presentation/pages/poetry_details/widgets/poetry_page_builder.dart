@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:poetro_app/features/poetry/presentation/bloc/poetry_bloc/poetry_bloc.dart';
 import 'package:poetro_app/features/poetry/presentation/models/poetry_model.dart';
@@ -19,9 +19,7 @@ class _PoetryPageState extends State<PoetryPageBuilder> {
   @override
   void initState() {
     if (widget.poetry == null) {
-      context.read<PoetryBloc>().add(
-            const PoetryEvent.fetchRandomPoem(),
-          );
+      context.read<PoetryBloc>().add(const PoetryEvent.fetchRandomPoem());
     } else {
       currentPoetry = widget.poetry;
     }
@@ -44,9 +42,7 @@ class _PoetryPageState extends State<PoetryPageBuilder> {
       builder: (context, state) {
         if (currentPoetry == null) {
           return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
+            body: Center(child: CircularProgressIndicator()),
           );
         }
 

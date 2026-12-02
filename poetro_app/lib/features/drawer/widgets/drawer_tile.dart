@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/core/const/app_colors.dart';
 
 class DrawerTile extends StatelessWidget {
@@ -19,11 +19,7 @@ class DrawerTile extends StatelessWidget {
           decoration: const BoxDecoration(color: AppColors.primaryColor),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              children: [
-                Text(name),
-              ],
-            ),
+            child: Row(children: [Text(name)]),
           ),
         ),
       ),

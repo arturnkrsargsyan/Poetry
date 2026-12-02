@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:poetro_app/features/poetry/presentation/bloc/poetry_bloc/poetry_bloc.dart';
 import 'package:poetro_app/features/poetry/presentation/models/poetry_model.dart';
@@ -18,9 +18,7 @@ class PoetryPage extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.favorite_border),
             onPressed: () {
-              context.read<PoetryBloc>().add(
-                    PoetryEvent.savePoetry(poetry),
-                  );
+              context.read<PoetryBloc>().add(PoetryEvent.savePoetry(poetry));
             },
           ),
         ],
@@ -30,17 +28,12 @@ class PoetryPage extends StatelessWidget {
         child: SelectionArea(
           child: Column(
             children: [
-              TextButton(
-                child: Text(poetry.author),
-                onPressed: () {},
-              ),
+              TextButton(child: Text(poetry.author), onPressed: () {}),
               Expanded(
                 child: ListView.builder(
                   itemCount: poetry.linesCount,
                   itemBuilder: (context, index) {
-                    return PoemLineItem(
-                      line: poetry.lines[index],
-                    );
+                    return PoemLineItem(line: poetry.lines[index]);
                   },
                 ),
               ),

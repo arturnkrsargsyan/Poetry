@@ -4,7 +4,7 @@ class ApiException implements Exception {
 
   ApiException({required this.message, this.code});
 
-  get errorMessage => 'ApiException: $message, code: $code';
+  String get errorMessage => 'ApiException: $message, code: $code';
 
   @override
   String toString() {

@@ -3,9 +3,7 @@ import 'package:go_router/go_router.dart';
 
 class SlideTransitionPageBuilder extends CustomTransitionPage {
   const SlideTransitionPageBuilder({required super.child})
-      : super(
-          transitionsBuilder: _buildSlideTransition,
-        );
+    : super(transitionsBuilder: _buildSlideTransition);
 
   static Widget _buildSlideTransition(
     BuildContext context,

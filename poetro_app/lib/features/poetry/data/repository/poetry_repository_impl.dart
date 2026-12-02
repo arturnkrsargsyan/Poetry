@@ -16,32 +16,21 @@ class PoetryRepositoryImpl implements IPoetryRepository {
   final IPoetryLocalDataSource _localDataSource;
 
   PoetryRepositoryImpl({
-    required IPoetryRemoteDataSource remoteDataSource,
-    required IPoetryLocalDataSource localDataSource,
-  })  : _remoteDataSource = remoteDataSource,
-        _localDataSource = localDataSource;
+    required this._remoteDataSource,
+    required this._localDataSource,
+  });
 
   @override
   Future<ApiResponse<List<PoetryEntity>>> getPoetriyListByCount(
     int count,
   ) async {
     try {
-      final List<PoetryDTO> response =
-          await _remoteDataSource.getPoetriyListByCount(count);
+      final List<PoetryDTO> response = await _remoteDataSource
+          .getPoetriyListByCount(count);
 
-      return right(
-        response
-            .map(
-              (e) => e.toEntity(),
-            )
-            .toList(),
-      );
+      return right(response.map((e) => e.toEntity()).toList());
     } catch (e) {
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 
@@ -50,15 +39,9 @@ class PoetryRepositoryImpl implements IPoetryRepository {
     try {
       final response = await _remoteDataSource.getPoetryDetail(title);
 
-      return right(
-        response.toEntity(),
-      );
+      return right(response.toEntity());
     } catch (e) {
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 
@@ -67,15 +50,9 @@ class PoetryRepositoryImpl implements IPoetryRepository {
     try {
       final response = await _remoteDataSource.getPoetryList();
 
-      return right(
-        response,
-      );
+      return right(response);
     } catch (e) {
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 
@@ -86,19 +63,9 @@ class PoetryRepositoryImpl implements IPoetryRepository {
     try {
       final response = await _remoteDataSource.getPoetryListByAuthor(author);
 
-      return right(
-        response
-            .map(
-              (e) => e.toEntity(),
-            )
-            .toList(),
-      );
+      return right(response.map((e) => e.toEntity()).toList());
     } catch (e) {
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 
@@ -109,19 +76,9 @@ class PoetryRepositoryImpl implements IPoetryRepository {
     try {
       final response = await _remoteDataSource.getPoetryListByKeyword(keyword);
 
-      return right(
-        response
-            .map(
-              (e) => e.toEntity(),
-            )
-            .toList(),
-      );
+      return right(response.map((e) => e.toEntity()).toList());
     } catch (e) {
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 
@@ -132,19 +89,9 @@ class PoetryRepositoryImpl implements IPoetryRepository {
     try {
       final response = await _remoteDataSource.getRandomSequencePoems(count);
 
-      return right(
-        response
-            .map(
-              (e) => e.toEntity(),
-            )
-            .toList(),
-      );
+      return right(response.map((e) => e.toEntity()).toList());
     } catch (e) {
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 
@@ -153,15 +100,9 @@ class PoetryRepositoryImpl implements IPoetryRepository {
     try {
       final response = await _remoteDataSource.getRandomPoem();
 
-      return right(
-        response.toEntity(),
-      );
+      return right(response.toEntity());
     } catch (e) {
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 
@@ -174,16 +115,10 @@ class PoetryRepositoryImpl implements IPoetryRepository {
   @override
   Future<ApiResponse<Unit>> savePoetry(PoetryEntity poetry) async {
     try {
-      await _localDataSource.savePoetry(
-        PoetryDTO.fromEntity(poetry),
-      );
+      await _localDataSource.savePoetry(PoetryDTO.fromEntity(poetry));
       return right(unit);
     } catch (e) {
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 
@@ -197,21 +132,11 @@ class PoetryRepositoryImpl implements IPoetryRepository {
     try {
       final response = await _localDataSource.getPoetryList();
 
-      return right(
-        response
-            .map(
-              (poetry) => poetry.toEntity(),
-            )
-            .toList(),
-      );
+      return right(response.map((poetry) => poetry.toEntity()).toList());
     } catch (e) {
       log(e.toString(), name: "PoetryRepositoryImpl ERROR");
 
-      return left(
-        ApiException(
-          message: e.toString(),
-        ),
-      );
+      return left(ApiException(message: e.toString()));
     }
   }
 }

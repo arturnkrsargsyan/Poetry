@@ -16,18 +16,18 @@ class SavedPoemsBloc extends Bloc<SavedPoemsEvent, SavedPoemsState> {
   final GetSavedPoems _getSavedPoemsUsecase;
 
   SavedPoemsBloc({
-    required SavePoetryUsecase savePoetryUsecase,
-    required GetSavedPoems getSavedPoemsUsecase,
-  })  : _savePoetryUsecase = savePoetryUsecase,
-        _getSavedPoemsUsecase = getSavedPoemsUsecase,
-        super(const _Initial()) {
+    required this._savePoetryUsecase,
+    required this._getSavedPoemsUsecase,
+  }) : super(const _Initial()) {
     on<SavedPoemsEvent>((event, emit) {});
     on<_SavePoem>(_onSavePoetry);
     on<_LoadPoems>(_onloadPoems);
   }
 
   Future<void> _onloadPoems(
-      _LoadPoems event, Emitter<SavedPoemsState> emit) async {
+    _LoadPoems event,
+    Emitter<SavedPoemsState> emit,
+  ) async {
     final response = await _getSavedPoemsUsecase();
 
     response.fold(
@@ -37,11 +37,7 @@ class SavedPoemsBloc extends Bloc<SavedPoemsEvent, SavedPoemsState> {
       (poems) {
         emit(
           SavedPoemsState.loaded(
-            poems
-                .map(
-                  (e) => PoetryModel.fromEntity(e),
-                )
-                .toList(),
+            poems.map((e) => PoetryModel.fromEntity(e)).toList(),
           ),
         );
       },

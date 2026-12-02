@@ -8,7 +8,7 @@ import 'package:poetro_app/features/poetry/data/dto/poetry_dto.dart';
 class PoetryDataSource implements IPoetryRemoteDataSource {
   final Dio _dio;
 
-  PoetryDataSource({required Dio dio}) : _dio = dio;
+  PoetryDataSource({required this._dio});
 
   @override
   Future<List<PoetryDTO>> getPoetriyListByCount(int count) async {
@@ -49,9 +49,7 @@ class PoetryDataSource implements IPoetryRemoteDataSource {
 
   @override
   Future<List<PoetryDTO>> getRandomSequencePoems(int count) async {
-    final response = await _dio.get(
-      ApiEndpoints.randomSequence(count),
-    );
+    final response = await _dio.get(ApiEndpoints.randomSequence(count));
 
     return (response.data as List).map((e) => PoetryDTO.fromJson(e)).toList();
   }

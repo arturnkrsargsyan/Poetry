@@ -15,18 +15,15 @@ final appRouter = GoRouter(
         GoRoute(
           path: AppRoutes.poemDetails.path,
           pageBuilder: (_, state) => SlideTransitionPageBuilder(
-            child: PoetryPageBuilder(
-              poetry: state.extra as PoetryModel?,
-            ),
+            child: PoetryPageBuilder(poetry: state.extra as PoetryModel?),
           ),
         ),
       ],
     ),
     GoRoute(
       path: AppRoutes.savedPoems.path,
-      pageBuilder: (_, __) => const SlideTransitionPageBuilder(
-        child: SavedPoemsPage(),
-      ),
+      pageBuilder: (_, _) =>
+          const SlideTransitionPageBuilder(child: SavedPoemsPage()),
     ),
   ],
 );

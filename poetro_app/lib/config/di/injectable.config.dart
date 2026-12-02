@@ -1,4 +1,5 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
 
 // **************************************************************************
 // InjectableConfigGenerator
@@ -8,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -54,51 +56,71 @@ _i174.GetIt $initGetIt(
   String? environment,
   _i526.EnvironmentFilter? environmentFilter,
 }) {
-  final gh = _i526.GetItHelper(
-    getIt,
-    environment,
-    environmentFilter,
-  );
+  final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final appInjectableModule = _$AppInjectableModule();
   gh.singleton<_i482.AppDriftDatabase>(() => _i482.AppDriftDatabase());
   gh.lazySingleton<_i361.Dio>(() => appInjectableModule.dio);
-  gh.singleton<_i879.IPoetryLocalDataSource>(() => _i781.PoetryLocalDataSource(
-      localDataSource: gh<_i482.AppDriftDatabase>()));
   gh.singleton<_i835.IPoetryRemoteDataSource>(
-      () => _i702.PoetryDataSource(dio: gh<_i361.Dio>()));
-  gh.singleton<_i392.IPoetryRepository>(() => _i88.PoetryRepositoryImpl(
-        remoteDataSource: gh<_i835.IPoetryRemoteDataSource>(),
-        localDataSource: gh<_i879.IPoetryLocalDataSource>(),
-      ));
-  gh.singleton<_i422.GetPoetryUsecase>(
-      () => _i422.GetPoetryUsecase(repository: gh<_i392.IPoetryRepository>()));
+    () => _i702.PoetryDataSource(dio: gh<_i361.Dio>()),
+  );
+  gh.singleton<_i879.IPoetryLocalDataSource>(
+    () => _i781.PoetryLocalDataSource(
+      localDataSource: gh<_i482.AppDriftDatabase>(),
+    ),
+  );
+  gh.singleton<_i392.IPoetryRepository>(
+    () => _i88.PoetryRepositoryImpl(
+      remoteDataSource: gh<_i835.IPoetryRemoteDataSource>(),
+      localDataSource: gh<_i879.IPoetryLocalDataSource>(),
+    ),
+  );
+  gh.singleton<_i87.GetRandomPoemSequenceUsecase>(
+    () => _i87.GetRandomPoemSequenceUsecase(
+      poetryRepository: gh<_i392.IPoetryRepository>(),
+    ),
+  );
+  gh.singleton<_i654.FetchRandomPoemUsecase>(
+    () =>
+        _i654.FetchRandomPoemUsecase(repository: gh<_i392.IPoetryRepository>()),
+  );
   gh.singleton<_i42.FetchTitlesUsecase>(
-      () => _i42.FetchTitlesUsecase(repository: gh<_i392.IPoetryRepository>()));
-  gh.singleton<_i1042.GetPoetryListByKeyword>(() =>
-      _i1042.GetPoetryListByKeyword(repository: gh<_i392.IPoetryRepository>()));
-  gh.singleton<_i344.GetPoetryListByAuthorUsecase>(() =>
-      _i344.GetPoetryListByAuthorUsecase(
-          repository: gh<_i392.IPoetryRepository>()));
-  gh.singleton<_i654.FetchRandomPoemUsecase>(() =>
-      _i654.FetchRandomPoemUsecase(repository: gh<_i392.IPoetryRepository>()));
-  gh.singleton<_i367.SavePoetryUsecase>(
-      () => _i367.SavePoetryUsecase(repository: gh<_i392.IPoetryRepository>()));
+    () => _i42.FetchTitlesUsecase(repository: gh<_i392.IPoetryRepository>()),
+  );
+  gh.singleton<_i344.GetPoetryListByAuthorUsecase>(
+    () => _i344.GetPoetryListByAuthorUsecase(
+      repository: gh<_i392.IPoetryRepository>(),
+    ),
+  );
+  gh.singleton<_i1042.GetPoetryListByKeyword>(
+    () => _i1042.GetPoetryListByKeyword(
+      repository: gh<_i392.IPoetryRepository>(),
+    ),
+  );
+  gh.singleton<_i422.GetPoetryUsecase>(
+    () => _i422.GetPoetryUsecase(repository: gh<_i392.IPoetryRepository>()),
+  );
   gh.singleton<_i1.GetSavedPoems>(
-      () => _i1.GetSavedPoems(repository: gh<_i392.IPoetryRepository>()));
-  gh.singleton<_i643.SavedPoemsBloc>(() => _i643.SavedPoemsBloc(
-        savePoetryUsecase: gh<_i367.SavePoetryUsecase>(),
-        getSavedPoemsUsecase: gh<_i1.GetSavedPoems>(),
-      ));
+    () => _i1.GetSavedPoems(repository: gh<_i392.IPoetryRepository>()),
+  );
+  gh.singleton<_i367.SavePoetryUsecase>(
+    () => _i367.SavePoetryUsecase(repository: gh<_i392.IPoetryRepository>()),
+  );
+  gh.singleton<_i643.SavedPoemsBloc>(
+    () => _i643.SavedPoemsBloc(
+      savePoetryUsecase: gh<_i367.SavePoetryUsecase>(),
+      getSavedPoemsUsecase: gh<_i1.GetSavedPoems>(),
+    ),
+  );
   gh.singleton<_i375.GetPoetryByCountUsecase>(
-      () => _i375.GetPoetryByCountUsecase(gh<_i392.IPoetryRepository>()));
-  gh.singleton<_i87.GetRandomPoemSequenceUsecase>(() =>
-      _i87.GetRandomPoemSequenceUsecase(
-          poetryRepository: gh<_i392.IPoetryRepository>()));
-  gh.singleton<_i846.PoetryBloc>(() => _i846.PoetryBloc(
-        getPoetryByCountUsecase: gh<_i375.GetPoetryByCountUsecase>(),
-        fetchRandomPoemUsecase: gh<_i654.FetchRandomPoemUsecase>(),
-        getRandomPoemSequenceUsecase: gh<_i87.GetRandomPoemSequenceUsecase>(),
-      ));
+    () => _i375.GetPoetryByCountUsecase(gh<_i392.IPoetryRepository>()),
+  );
+  gh.singleton<_i846.PoetryBloc>(
+    () => _i846.PoetryBloc(
+      getPoetryByCountUsecase: gh<_i375.GetPoetryByCountUsecase>(),
+      fetchRandomPoemUsecase: gh<_i654.FetchRandomPoemUsecase>(),
+      getRandomPoemSequenceUsecase: gh<_i87.GetRandomPoemSequenceUsecase>(),
+    ),
+  );
   return getIt;
 }
 

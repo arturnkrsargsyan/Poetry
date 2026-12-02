@@ -8,8 +8,7 @@ import 'package:poetro_app/features/poetry/domain/repository/poetry_repository.d
 class FetchRandomPoemUsecase implements NoParamsUsecase<PoetryEntity> {
   final IPoetryRepository _repository;
 
-  FetchRandomPoemUsecase({required IPoetryRepository repository})
-      : _repository = repository;
+  FetchRandomPoemUsecase({required this._repository});
 
   @override
   Future<ApiResponse<PoetryEntity>> call() async {

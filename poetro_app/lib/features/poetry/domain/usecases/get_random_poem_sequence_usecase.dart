@@ -8,8 +8,7 @@ import 'package:poetro_app/features/poetry/domain/repository/poetry_repository.d
 class GetRandomPoemSequenceUsecase implements Usecase<List<PoetryEntity>, int> {
   final IPoetryRepository _poetryRepository;
 
-  GetRandomPoemSequenceUsecase({required IPoetryRepository poetryRepository})
-      : _poetryRepository = poetryRepository;
+  GetRandomPoemSequenceUsecase({required this._poetryRepository});
 
   @override
   Future<ApiResponse<List<PoetryEntity>>> call(int params) async {

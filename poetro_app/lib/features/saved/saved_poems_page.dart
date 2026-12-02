@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:poetro_app/features/poetry/presentation/bloc/sav_poetry_bloc/saved_poems_bloc.dart';
 import 'package:poetro_app/features/poetry/presentation/widgets/poetry_previw_item.dart';
@@ -15,18 +15,14 @@ class SavedPoemsPage extends StatefulWidget {
 class _SavedPoemsPageState extends State<SavedPoemsPage> {
   @override
   void initState() {
-    context.read<SavedPoemsBloc>().add(
-          const SavedPoemsEvent.loadPoems(),
-        );
+    context.read<SavedPoemsBloc>().add(const SavedPoemsEvent.loadPoems());
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Saved Poems'),
-      ),
+      appBar: AppBar(title: const Text('Saved Poems')),
       body: BlocBuilder<SavedPoemsBloc, SavedPoemsState>(
         builder: (context, state) {
           return state.maybeMap(
@@ -46,19 +42,13 @@ class _SavedPoemsPageState extends State<SavedPoemsPage> {
             },
             loading: (value) {
               log('Loading saved poems', name: 'SavedPoemsPage');
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+              return const Center(child: CircularProgressIndicator());
             },
             failure: (value) {
-              return Center(
-                child: Text(value.message),
-              );
+              return Center(child: Text(value.message));
             },
             orElse: () {
-              return const Center(
-                child: Text('Saved Poems Page'),
-              );
+              return const Center(child: Text('Saved Poems Page'));
             },
           );
         },

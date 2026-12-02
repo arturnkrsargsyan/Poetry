@@ -12,37 +12,28 @@ import 'package:poetro_app/features/poetry/data/mappers/poetry_table_mapper.dart
 class PoetryLocalDataSource implements IPoetryLocalDataSource {
   final AppDriftDatabase _localDataSource;
 
-  PoetryLocalDataSource({required AppDriftDatabase localDataSource})
-      : _localDataSource = localDataSource;
+  PoetryLocalDataSource({required this._localDataSource});
 
   @override
   Future<void> deletePoetry(String title) async {
     final actionTable = _localDataSource.delete(_localDataSource.poetryTable);
 
-    return actionTable.where(
-      (tbl) => tbl.title.equals(title),
-    );
+    return actionTable.where((tbl) => tbl.title.equals(title));
   }
 
   @override
   Future<void> savePoetry(PoetryDTO poetryDto) async {
     await _localDataSource.poetryTable.insertOne(
-      PoetryTableMapper.toCompanion(
-        poetry: poetryDto,
-      ),
+      PoetryTableMapper.toCompanion(poetry: poetryDto),
     );
   }
 
   @override
   Future<void> udpatePoetry(PoetryDTO poetryDTO) async {
     final query = _localDataSource.update(_localDataSource.poetryTable)
-      ..where(
-        (tbl) => tbl.title.equals(poetryDTO.title),
-      );
+      ..where((tbl) => tbl.title.equals(poetryDTO.title));
 
-    await query.write(
-      PoetryTableMapper.toCompanion(poetry: poetryDTO),
-    );
+    await query.write(PoetryTableMapper.toCompanion(poetry: poetryDTO));
   }
 
   @override
@@ -54,9 +45,7 @@ class PoetryLocalDataSource implements IPoetryLocalDataSource {
     // final result = await query.getSingle();
     // return PoetryDTO.fromJson(result.data);
     final query = _localDataSource.select(_localDataSource.poetryTable)
-      ..where(
-        (tbl) => tbl.title.equals(name),
-      );
+      ..where((tbl) => tbl.title.equals(name));
 
     final response = await query.getSingle();
 
@@ -75,11 +64,7 @@ class PoetryLocalDataSource implements IPoetryLocalDataSource {
       log("This Done2");
 
       return response
-          .map(
-            (tableData) => PoetryDTO.fromJson(
-              tableData.toJson(),
-            ),
-          )
+          .map((tableData) => PoetryDTO.fromJson(tableData.toJson()))
           .toList();
     } catch (e) {
       log(e.toString(), name: "PoetryLocalDataSource ERROR");

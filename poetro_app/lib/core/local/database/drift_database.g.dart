@@ -12,25 +12,41 @@ class $PoetryTableTable extends PoetryTable
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
   late final GeneratedColumn<String> title = GeneratedColumn<String>(
-      'title', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _authorMeta = const VerificationMeta('author');
   @override
   late final GeneratedColumn<String> author = GeneratedColumn<String>(
-      'author', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _linesMeta = const VerificationMeta('lines');
+    'author',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   @override
   late final GeneratedColumnWithTypeConverter<List<String>?, String> lines =
-      GeneratedColumn<String>('lines', aliasedName, true,
-              type: DriftSqlType.string, requiredDuringInsert: false)
-          .withConverter<List<String>?>($PoetryTableTable.$converterlinesn);
-  static const VerificationMeta _linecountMeta =
-      const VerificationMeta('linecount');
+      GeneratedColumn<String>(
+        'lines',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<List<String>?>($PoetryTableTable.$converterlinesn);
+  static const VerificationMeta _linecountMeta = const VerificationMeta(
+    'linecount',
+  );
   @override
   late final GeneratedColumn<int> linecount = GeneratedColumn<int>(
-      'linecount', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+    'linecount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
   @override
   List<GeneratedColumn> get $columns => [title, author, lines, linecount];
   @override
@@ -39,26 +55,33 @@ class $PoetryTableTable extends PoetryTable
   String get actualTableName => $name;
   static const String $name = 'poetry_table';
   @override
-  VerificationContext validateIntegrity(Insertable<PoetryTableData> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<PoetryTableData> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('title')) {
       context.handle(
-          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
     } else if (isInserting) {
       context.missing(_titleMeta);
     }
     if (data.containsKey('author')) {
-      context.handle(_authorMeta,
-          author.isAcceptableOrUnknown(data['author']!, _authorMeta));
+      context.handle(
+        _authorMeta,
+        author.isAcceptableOrUnknown(data['author']!, _authorMeta),
+      );
     } else if (isInserting) {
       context.missing(_authorMeta);
     }
-    context.handle(_linesMeta, const VerificationResult.success());
     if (data.containsKey('linecount')) {
-      context.handle(_linecountMeta,
-          linecount.isAcceptableOrUnknown(data['linecount']!, _linecountMeta));
+      context.handle(
+        _linecountMeta,
+        linecount.isAcceptableOrUnknown(data['linecount']!, _linecountMeta),
+      );
     } else if (isInserting) {
       context.missing(_linecountMeta);
     }
@@ -71,15 +94,24 @@ class $PoetryTableTable extends PoetryTable
   PoetryTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PoetryTableData(
-      title: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
-      author: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}author'])!,
-      lines: $PoetryTableTable.$converterlinesn.fromSql(attachedDatabase
-          .typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}lines'])),
-      linecount: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}linecount'])!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      author: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}author'],
+      )!,
+      lines: $PoetryTableTable.$converterlinesn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}lines'],
+        ),
+      ),
+      linecount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}linecount'],
+      )!,
     );
   }
 
@@ -99,19 +131,21 @@ class PoetryTableData extends DataClass implements Insertable<PoetryTableData> {
   final String author;
   final List<String>? lines;
   final int linecount;
-  const PoetryTableData(
-      {required this.title,
-      required this.author,
-      this.lines,
-      required this.linecount});
+  const PoetryTableData({
+    required this.title,
+    required this.author,
+    this.lines,
+    required this.linecount,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['title'] = Variable<String>(title);
     map['author'] = Variable<String>(author);
     if (!nullToAbsent || lines != null) {
-      map['lines'] =
-          Variable<String>($PoetryTableTable.$converterlinesn.toSql(lines));
+      map['lines'] = Variable<String>(
+        $PoetryTableTable.$converterlinesn.toSql(lines),
+      );
     }
     map['linecount'] = Variable<int>(linecount);
     return map;
@@ -121,14 +155,17 @@ class PoetryTableData extends DataClass implements Insertable<PoetryTableData> {
     return PoetryTableCompanion(
       title: Value(title),
       author: Value(author),
-      lines:
-          lines == null && nullToAbsent ? const Value.absent() : Value(lines),
+      lines: lines == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lines),
       linecount: Value(linecount),
     );
   }
 
-  factory PoetryTableData.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory PoetryTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PoetryTableData(
       title: serializer.fromJson<String>(json['title']),
@@ -148,17 +185,17 @@ class PoetryTableData extends DataClass implements Insertable<PoetryTableData> {
     };
   }
 
-  PoetryTableData copyWith(
-          {String? title,
-          String? author,
-          Value<List<String>?> lines = const Value.absent(),
-          int? linecount}) =>
-      PoetryTableData(
-        title: title ?? this.title,
-        author: author ?? this.author,
-        lines: lines.present ? lines.value : this.lines,
-        linecount: linecount ?? this.linecount,
-      );
+  PoetryTableData copyWith({
+    String? title,
+    String? author,
+    Value<List<String>?> lines = const Value.absent(),
+    int? linecount,
+  }) => PoetryTableData(
+    title: title ?? this.title,
+    author: author ?? this.author,
+    lines: lines.present ? lines.value : this.lines,
+    linecount: linecount ?? this.linecount,
+  );
   PoetryTableData copyWithCompanion(PoetryTableCompanion data) {
     return PoetryTableData(
       title: data.title.present ? data.title.value : this.title,
@@ -210,9 +247,9 @@ class PoetryTableCompanion extends UpdateCompanion<PoetryTableData> {
     this.lines = const Value.absent(),
     required int linecount,
     this.rowid = const Value.absent(),
-  })  : title = Value(title),
-        author = Value(author),
-        linecount = Value(linecount);
+  }) : title = Value(title),
+       author = Value(author),
+       linecount = Value(linecount);
   static Insertable<PoetryTableData> custom({
     Expression<String>? title,
     Expression<String>? author,
@@ -229,12 +266,13 @@ class PoetryTableCompanion extends UpdateCompanion<PoetryTableData> {
     });
   }
 
-  PoetryTableCompanion copyWith(
-      {Value<String>? title,
-      Value<String>? author,
-      Value<List<String>?>? lines,
-      Value<int>? linecount,
-      Value<int>? rowid}) {
+  PoetryTableCompanion copyWith({
+    Value<String>? title,
+    Value<String>? author,
+    Value<List<String>?>? lines,
+    Value<int>? linecount,
+    Value<int>? rowid,
+  }) {
     return PoetryTableCompanion(
       title: title ?? this.title,
       author: author ?? this.author,
@@ -255,7 +293,8 @@ class PoetryTableCompanion extends UpdateCompanion<PoetryTableData> {
     }
     if (lines.present) {
       map['lines'] = Variable<String>(
-          $PoetryTableTable.$converterlinesn.toSql(lines.value));
+        $PoetryTableTable.$converterlinesn.toSql(lines.value),
+      );
     }
     if (linecount.present) {
       map['linecount'] = Variable<int>(linecount.value);
@@ -290,119 +329,201 @@ abstract class _$AppDriftDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [poetryTable];
 }
 
-typedef $$PoetryTableTableCreateCompanionBuilder = PoetryTableCompanion
-    Function({
-  required String title,
-  required String author,
-  Value<List<String>?> lines,
-  required int linecount,
-  Value<int> rowid,
-});
-typedef $$PoetryTableTableUpdateCompanionBuilder = PoetryTableCompanion
-    Function({
-  Value<String> title,
-  Value<String> author,
-  Value<List<String>?> lines,
-  Value<int> linecount,
-  Value<int> rowid,
-});
-
-class $$PoetryTableTableTableManager extends RootTableManager<
-    _$AppDriftDatabase,
-    $PoetryTableTable,
-    PoetryTableData,
-    $$PoetryTableTableFilterComposer,
-    $$PoetryTableTableOrderingComposer,
-    $$PoetryTableTableCreateCompanionBuilder,
-    $$PoetryTableTableUpdateCompanionBuilder> {
-  $$PoetryTableTableTableManager(_$AppDriftDatabase db, $PoetryTableTable table)
-      : super(TableManagerState(
-          db: db,
-          table: table,
-          filteringComposer:
-              $$PoetryTableTableFilterComposer(ComposerState(db, table)),
-          orderingComposer:
-              $$PoetryTableTableOrderingComposer(ComposerState(db, table)),
-          updateCompanionCallback: ({
-            Value<String> title = const Value.absent(),
-            Value<String> author = const Value.absent(),
-            Value<List<String>?> lines = const Value.absent(),
-            Value<int> linecount = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              PoetryTableCompanion(
-            title: title,
-            author: author,
-            lines: lines,
-            linecount: linecount,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required String title,
-            required String author,
-            Value<List<String>?> lines = const Value.absent(),
-            required int linecount,
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              PoetryTableCompanion.insert(
-            title: title,
-            author: author,
-            lines: lines,
-            linecount: linecount,
-            rowid: rowid,
-          ),
-        ));
-}
+typedef $$PoetryTableTableCreateCompanionBuilder =
+    PoetryTableCompanion Function({
+      required String title,
+      required String author,
+      Value<List<String>?> lines,
+      required int linecount,
+      Value<int> rowid,
+    });
+typedef $$PoetryTableTableUpdateCompanionBuilder =
+    PoetryTableCompanion Function({
+      Value<String> title,
+      Value<String> author,
+      Value<List<String>?> lines,
+      Value<int> linecount,
+      Value<int> rowid,
+    });
 
 class $$PoetryTableTableFilterComposer
-    extends FilterComposer<_$AppDriftDatabase, $PoetryTableTable> {
-  $$PoetryTableTableFilterComposer(super.$state);
-  ColumnFilters<String> get title => $state.composableBuilder(
-      column: $state.table.title,
-      builder: (column, joinBuilders) =>
-          ColumnFilters(column, joinBuilders: joinBuilders));
+    extends Composer<_$AppDriftDatabase, $PoetryTableTable> {
+  $$PoetryTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get author => $state.composableBuilder(
-      column: $state.table.author,
-      builder: (column, joinBuilders) =>
-          ColumnFilters(column, joinBuilders: joinBuilders));
+  ColumnFilters<String> get author => $composableBuilder(
+    column: $table.author,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnWithTypeConverterFilters<List<String>?, List<String>, String>
-      get lines => $state.composableBuilder(
-          column: $state.table.lines,
-          builder: (column, joinBuilders) => ColumnWithTypeConverterFilters(
-              column,
-              joinBuilders: joinBuilders));
+  get lines => $composableBuilder(
+    column: $table.lines,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
 
-  ColumnFilters<int> get linecount => $state.composableBuilder(
-      column: $state.table.linecount,
-      builder: (column, joinBuilders) =>
-          ColumnFilters(column, joinBuilders: joinBuilders));
+  ColumnFilters<int> get linecount => $composableBuilder(
+    column: $table.linecount,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$PoetryTableTableOrderingComposer
-    extends OrderingComposer<_$AppDriftDatabase, $PoetryTableTable> {
-  $$PoetryTableTableOrderingComposer(super.$state);
-  ColumnOrderings<String> get title => $state.composableBuilder(
-      column: $state.table.title,
-      builder: (column, joinBuilders) =>
-          ColumnOrderings(column, joinBuilders: joinBuilders));
+    extends Composer<_$AppDriftDatabase, $PoetryTableTable> {
+  $$PoetryTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get author => $state.composableBuilder(
-      column: $state.table.author,
-      builder: (column, joinBuilders) =>
-          ColumnOrderings(column, joinBuilders: joinBuilders));
+  ColumnOrderings<String> get author => $composableBuilder(
+    column: $table.author,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get lines => $state.composableBuilder(
-      column: $state.table.lines,
-      builder: (column, joinBuilders) =>
-          ColumnOrderings(column, joinBuilders: joinBuilders));
+  ColumnOrderings<String> get lines => $composableBuilder(
+    column: $table.lines,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get linecount => $state.composableBuilder(
-      column: $state.table.linecount,
-      builder: (column, joinBuilders) =>
-          ColumnOrderings(column, joinBuilders: joinBuilders));
+  ColumnOrderings<int> get linecount => $composableBuilder(
+    column: $table.linecount,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
+
+class $$PoetryTableTableAnnotationComposer
+    extends Composer<_$AppDriftDatabase, $PoetryTableTable> {
+  $$PoetryTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get author =>
+      $composableBuilder(column: $table.author, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<List<String>?, String> get lines =>
+      $composableBuilder(column: $table.lines, builder: (column) => column);
+
+  GeneratedColumn<int> get linecount =>
+      $composableBuilder(column: $table.linecount, builder: (column) => column);
+}
+
+class $$PoetryTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDriftDatabase,
+          $PoetryTableTable,
+          PoetryTableData,
+          $$PoetryTableTableFilterComposer,
+          $$PoetryTableTableOrderingComposer,
+          $$PoetryTableTableAnnotationComposer,
+          $$PoetryTableTableCreateCompanionBuilder,
+          $$PoetryTableTableUpdateCompanionBuilder,
+          (
+            PoetryTableData,
+            BaseReferences<
+              _$AppDriftDatabase,
+              $PoetryTableTable,
+              PoetryTableData
+            >,
+          ),
+          PoetryTableData,
+          PrefetchHooks Function()
+        > {
+  $$PoetryTableTableTableManager(_$AppDriftDatabase db, $PoetryTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PoetryTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PoetryTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PoetryTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> title = const Value.absent(),
+                Value<String> author = const Value.absent(),
+                Value<List<String>?> lines = const Value.absent(),
+                Value<int> linecount = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PoetryTableCompanion(
+                title: title,
+                author: author,
+                lines: lines,
+                linecount: linecount,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String title,
+                required String author,
+                Value<List<String>?> lines = const Value.absent(),
+                required int linecount,
+                Value<int> rowid = const Value.absent(),
+              }) => PoetryTableCompanion.insert(
+                title: title,
+                author: author,
+                lines: lines,
+                linecount: linecount,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PoetryTableTable, PoetryTableData>(table),
+                  BaseReferences<
+                    _$AppDriftDatabase,
+                    $PoetryTableTable,
+                    PoetryTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PoetryTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDriftDatabase,
+      $PoetryTableTable,
+      PoetryTableData,
+      $$PoetryTableTableFilterComposer,
+      $$PoetryTableTableOrderingComposer,
+      $$PoetryTableTableAnnotationComposer,
+      $$PoetryTableTableCreateCompanionBuilder,
+      $$PoetryTableTableUpdateCompanionBuilder,
+      (
+        PoetryTableData,
+        BaseReferences<_$AppDriftDatabase, $PoetryTableTable, PoetryTableData>,
+      ),
+      PoetryTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDriftDatabaseManager {
   final _$AppDriftDatabase _db;

@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'saved_poems_bloc.dart';
@@ -9,1891 +9,993 @@ part of 'saved_poems_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 /// @nodoc
 mixin _$SavedPoemsEvent {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String title) deletePoem,
-    required TResult Function() deleteAllPoems,
-    required TResult Function() loadPoems,
-    required TResult Function(PoetryModel poetry) savePoem,
-    required TResult Function(PoetryModel poetry) updatePoem,
-    required TResult Function(String title) searchPoem,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String title)? deletePoem,
-    TResult? Function()? deleteAllPoems,
-    TResult? Function()? loadPoems,
-    TResult? Function(PoetryModel poetry)? savePoem,
-    TResult? Function(PoetryModel poetry)? updatePoem,
-    TResult? Function(String title)? searchPoem,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String title)? deletePoem,
-    TResult Function()? deleteAllPoems,
-    TResult Function()? loadPoems,
-    TResult Function(PoetryModel poetry)? savePoem,
-    TResult Function(PoetryModel poetry)? updatePoem,
-    TResult Function(String title)? searchPoem,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_DeletePoem value) deletePoem,
-    required TResult Function(_DeleteAllPoems value) deleteAllPoems,
-    required TResult Function(_LoadPoems value) loadPoems,
-    required TResult Function(_SavePoem value) savePoem,
-    required TResult Function(_UpdatePoem value) updatePoem,
-    required TResult Function(_SearchPoem value) searchPoem,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_DeletePoem value)? deletePoem,
-    TResult? Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult? Function(_LoadPoems value)? loadPoems,
-    TResult? Function(_SavePoem value)? savePoem,
-    TResult? Function(_UpdatePoem value)? updatePoem,
-    TResult? Function(_SearchPoem value)? searchPoem,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_DeletePoem value)? deletePoem,
-    TResult Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult Function(_LoadPoems value)? loadPoems,
-    TResult Function(_SavePoem value)? savePoem,
-    TResult Function(_UpdatePoem value)? updatePoem,
-    TResult Function(_SearchPoem value)? searchPoem,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SavedPoemsEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SavedPoemsEvent()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $SavedPoemsEventCopyWith<$Res> {
-  factory $SavedPoemsEventCopyWith(
-          SavedPoemsEvent value, $Res Function(SavedPoemsEvent) then) =
-      _$SavedPoemsEventCopyWithImpl<$Res, SavedPoemsEvent>;
+class $SavedPoemsEventCopyWith<$Res>  {
+$SavedPoemsEventCopyWith(SavedPoemsEvent _, $Res Function(SavedPoemsEvent) __);
+}
+
+
+/// Adds pattern-matching-related methods to [SavedPoemsEvent].
+extension SavedPoemsEventPatterns on SavedPoemsEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _DeletePoem value)?  deletePoem,TResult Function( _DeleteAllPoems value)?  deleteAllPoems,TResult Function( _LoadPoems value)?  loadPoems,TResult Function( _SavePoem value)?  savePoem,TResult Function( _UpdatePoem value)?  updatePoem,TResult Function( _SearchPoem value)?  searchPoem,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Started() when started != null:
+return started(_that);case _DeletePoem() when deletePoem != null:
+return deletePoem(_that);case _DeleteAllPoems() when deleteAllPoems != null:
+return deleteAllPoems(_that);case _LoadPoems() when loadPoems != null:
+return loadPoems(_that);case _SavePoem() when savePoem != null:
+return savePoem(_that);case _UpdatePoem() when updatePoem != null:
+return updatePoem(_that);case _SearchPoem() when searchPoem != null:
+return searchPoem(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _DeletePoem value)  deletePoem,required TResult Function( _DeleteAllPoems value)  deleteAllPoems,required TResult Function( _LoadPoems value)  loadPoems,required TResult Function( _SavePoem value)  savePoem,required TResult Function( _UpdatePoem value)  updatePoem,required TResult Function( _SearchPoem value)  searchPoem,}){
+final _that = this;
+switch (_that) {
+case _Started():
+return started(_that);case _DeletePoem():
+return deletePoem(_that);case _DeleteAllPoems():
+return deleteAllPoems(_that);case _LoadPoems():
+return loadPoems(_that);case _SavePoem():
+return savePoem(_that);case _UpdatePoem():
+return updatePoem(_that);case _SearchPoem():
+return searchPoem(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _DeletePoem value)?  deletePoem,TResult? Function( _DeleteAllPoems value)?  deleteAllPoems,TResult? Function( _LoadPoems value)?  loadPoems,TResult? Function( _SavePoem value)?  savePoem,TResult? Function( _UpdatePoem value)?  updatePoem,TResult? Function( _SearchPoem value)?  searchPoem,}){
+final _that = this;
+switch (_that) {
+case _Started() when started != null:
+return started(_that);case _DeletePoem() when deletePoem != null:
+return deletePoem(_that);case _DeleteAllPoems() when deleteAllPoems != null:
+return deleteAllPoems(_that);case _LoadPoems() when loadPoems != null:
+return loadPoems(_that);case _SavePoem() when savePoem != null:
+return savePoem(_that);case _UpdatePoem() when updatePoem != null:
+return updatePoem(_that);case _SearchPoem() when searchPoem != null:
+return searchPoem(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( String title)?  deletePoem,TResult Function()?  deleteAllPoems,TResult Function()?  loadPoems,TResult Function( PoetryModel poetry)?  savePoem,TResult Function( PoetryModel poetry)?  updatePoem,TResult Function( String title)?  searchPoem,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Started() when started != null:
+return started();case _DeletePoem() when deletePoem != null:
+return deletePoem(_that.title);case _DeleteAllPoems() when deleteAllPoems != null:
+return deleteAllPoems();case _LoadPoems() when loadPoems != null:
+return loadPoems();case _SavePoem() when savePoem != null:
+return savePoem(_that.poetry);case _UpdatePoem() when updatePoem != null:
+return updatePoem(_that.poetry);case _SearchPoem() when searchPoem != null:
+return searchPoem(_that.title);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( String title)  deletePoem,required TResult Function()  deleteAllPoems,required TResult Function()  loadPoems,required TResult Function( PoetryModel poetry)  savePoem,required TResult Function( PoetryModel poetry)  updatePoem,required TResult Function( String title)  searchPoem,}) {final _that = this;
+switch (_that) {
+case _Started():
+return started();case _DeletePoem():
+return deletePoem(_that.title);case _DeleteAllPoems():
+return deleteAllPoems();case _LoadPoems():
+return loadPoems();case _SavePoem():
+return savePoem(_that.poetry);case _UpdatePoem():
+return updatePoem(_that.poetry);case _SearchPoem():
+return searchPoem(_that.title);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( String title)?  deletePoem,TResult? Function()?  deleteAllPoems,TResult? Function()?  loadPoems,TResult? Function( PoetryModel poetry)?  savePoem,TResult? Function( PoetryModel poetry)?  updatePoem,TResult? Function( String title)?  searchPoem,}) {final _that = this;
+switch (_that) {
+case _Started() when started != null:
+return started();case _DeletePoem() when deletePoem != null:
+return deletePoem(_that.title);case _DeleteAllPoems() when deleteAllPoems != null:
+return deleteAllPoems();case _LoadPoems() when loadPoems != null:
+return loadPoems();case _SavePoem() when savePoem != null:
+return savePoem(_that.poetry);case _UpdatePoem() when updatePoem != null:
+return updatePoem(_that.poetry);case _SearchPoem() when searchPoem != null:
+return searchPoem(_that.title);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-class _$SavedPoemsEventCopyWithImpl<$Res, $Val extends SavedPoemsEvent>
-    implements $SavedPoemsEventCopyWith<$Res> {
-  _$SavedPoemsEventCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+
+class _Started implements SavedPoemsEvent {
+  const _Started();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
-/// @nodoc
-abstract class _$$StartedImplCopyWith<$Res> {
-  factory _$$StartedImplCopyWith(
-          _$StartedImpl value, $Res Function(_$StartedImpl) then) =
-      __$$StartedImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$StartedImplCopyWithImpl<$Res>
-    extends _$SavedPoemsEventCopyWithImpl<$Res, _$StartedImpl>
-    implements _$$StartedImplCopyWith<$Res> {
-  __$$StartedImplCopyWithImpl(
-      _$StartedImpl _value, $Res Function(_$StartedImpl) _then)
-      : super(_value, _then);
-}
+@override
+int get hashCode => runtimeType.hashCode;
 
-/// @nodoc
-
-class _$StartedImpl implements _Started {
-  const _$StartedImpl();
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'SavedPoemsEvent.started()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$StartedImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String title) deletePoem,
-    required TResult Function() deleteAllPoems,
-    required TResult Function() loadPoems,
-    required TResult Function(PoetryModel poetry) savePoem,
-    required TResult Function(PoetryModel poetry) updatePoem,
-    required TResult Function(String title) searchPoem,
-  }) {
-    return started();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String title)? deletePoem,
-    TResult? Function()? deleteAllPoems,
-    TResult? Function()? loadPoems,
-    TResult? Function(PoetryModel poetry)? savePoem,
-    TResult? Function(PoetryModel poetry)? updatePoem,
-    TResult? Function(String title)? searchPoem,
-  }) {
-    return started?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String title)? deletePoem,
-    TResult Function()? deleteAllPoems,
-    TResult Function()? loadPoems,
-    TResult Function(PoetryModel poetry)? savePoem,
-    TResult Function(PoetryModel poetry)? updatePoem,
-    TResult Function(String title)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (started != null) {
-      return started();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_DeletePoem value) deletePoem,
-    required TResult Function(_DeleteAllPoems value) deleteAllPoems,
-    required TResult Function(_LoadPoems value) loadPoems,
-    required TResult Function(_SavePoem value) savePoem,
-    required TResult Function(_UpdatePoem value) updatePoem,
-    required TResult Function(_SearchPoem value) searchPoem,
-  }) {
-    return started(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_DeletePoem value)? deletePoem,
-    TResult? Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult? Function(_LoadPoems value)? loadPoems,
-    TResult? Function(_SavePoem value)? savePoem,
-    TResult? Function(_UpdatePoem value)? updatePoem,
-    TResult? Function(_SearchPoem value)? searchPoem,
-  }) {
-    return started?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_DeletePoem value)? deletePoem,
-    TResult Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult Function(_LoadPoems value)? loadPoems,
-    TResult Function(_SavePoem value)? savePoem,
-    TResult Function(_UpdatePoem value)? updatePoem,
-    TResult Function(_SearchPoem value)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (started != null) {
-      return started(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _Started implements SavedPoemsEvent {
-  const factory _Started() = _$StartedImpl;
+
 }
 
-/// @nodoc
-abstract class _$$DeletePoemImplCopyWith<$Res> {
-  factory _$$DeletePoemImplCopyWith(
-          _$DeletePoemImpl value, $Res Function(_$DeletePoemImpl) then) =
-      __$$DeletePoemImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String title});
-}
 
-/// @nodoc
-class __$$DeletePoemImplCopyWithImpl<$Res>
-    extends _$SavedPoemsEventCopyWithImpl<$Res, _$DeletePoemImpl>
-    implements _$$DeletePoemImplCopyWith<$Res> {
-  __$$DeletePoemImplCopyWithImpl(
-      _$DeletePoemImpl _value, $Res Function(_$DeletePoemImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? title = null,
-  }) {
-    return _then(_$DeletePoemImpl(
-      null == title
-          ? _value.title
-          : title // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
 
 /// @nodoc
 
-class _$DeletePoemImpl implements _DeletePoem {
-  const _$DeletePoemImpl(this.title);
 
-  @override
-  final String title;
+class _DeletePoem implements SavedPoemsEvent {
+  const _DeletePoem(this.title);
+  
 
-  @override
-  String toString() {
+ final  String title;
+
+/// Create a copy of SavedPoemsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DeletePoemCopyWith<_DeletePoem> get copyWith => __$DeletePoemCopyWithImpl<_DeletePoem>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeletePoem&&(identical(other.title, title) || other.title == title));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,title);
+}
+
+@override
+String toString() {
     return 'SavedPoemsEvent.deletePoem(title: $title)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$DeletePoemImpl &&
-            (identical(other.title, title) || other.title == title));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, title);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$DeletePoemImplCopyWith<_$DeletePoemImpl> get copyWith =>
-      __$$DeletePoemImplCopyWithImpl<_$DeletePoemImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String title) deletePoem,
-    required TResult Function() deleteAllPoems,
-    required TResult Function() loadPoems,
-    required TResult Function(PoetryModel poetry) savePoem,
-    required TResult Function(PoetryModel poetry) updatePoem,
-    required TResult Function(String title) searchPoem,
-  }) {
-    return deletePoem(title);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String title)? deletePoem,
-    TResult? Function()? deleteAllPoems,
-    TResult? Function()? loadPoems,
-    TResult? Function(PoetryModel poetry)? savePoem,
-    TResult? Function(PoetryModel poetry)? updatePoem,
-    TResult? Function(String title)? searchPoem,
-  }) {
-    return deletePoem?.call(title);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String title)? deletePoem,
-    TResult Function()? deleteAllPoems,
-    TResult Function()? loadPoems,
-    TResult Function(PoetryModel poetry)? savePoem,
-    TResult Function(PoetryModel poetry)? updatePoem,
-    TResult Function(String title)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (deletePoem != null) {
-      return deletePoem(title);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_DeletePoem value) deletePoem,
-    required TResult Function(_DeleteAllPoems value) deleteAllPoems,
-    required TResult Function(_LoadPoems value) loadPoems,
-    required TResult Function(_SavePoem value) savePoem,
-    required TResult Function(_UpdatePoem value) updatePoem,
-    required TResult Function(_SearchPoem value) searchPoem,
-  }) {
-    return deletePoem(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_DeletePoem value)? deletePoem,
-    TResult? Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult? Function(_LoadPoems value)? loadPoems,
-    TResult? Function(_SavePoem value)? savePoem,
-    TResult? Function(_UpdatePoem value)? updatePoem,
-    TResult? Function(_SearchPoem value)? searchPoem,
-  }) {
-    return deletePoem?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_DeletePoem value)? deletePoem,
-    TResult Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult Function(_LoadPoems value)? loadPoems,
-    TResult Function(_SavePoem value)? savePoem,
-    TResult Function(_UpdatePoem value)? updatePoem,
-    TResult Function(_SearchPoem value)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (deletePoem != null) {
-      return deletePoem(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _DeletePoem implements SavedPoemsEvent {
-  const factory _DeletePoem(final String title) = _$DeletePoemImpl;
 
-  String get title;
-  @JsonKey(ignore: true)
-  _$$DeletePoemImplCopyWith<_$DeletePoemImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$DeleteAllPoemsImplCopyWith<$Res> {
-  factory _$$DeleteAllPoemsImplCopyWith(_$DeleteAllPoemsImpl value,
-          $Res Function(_$DeleteAllPoemsImpl) then) =
-      __$$DeleteAllPoemsImplCopyWithImpl<$Res>;
+abstract mixin class _$DeletePoemCopyWith<$Res> implements $SavedPoemsEventCopyWith<$Res> {
+  factory _$DeletePoemCopyWith(_DeletePoem value, $Res Function(_DeletePoem) _then) = __$DeletePoemCopyWithImpl;
+@useResult
+$Res call({
+ String title
+});
+
+
+
+
+}
+/// @nodoc
+class __$DeletePoemCopyWithImpl<$Res>
+    implements _$DeletePoemCopyWith<$Res> {
+  __$DeletePoemCopyWithImpl(this._self, this._then);
+
+  final _DeletePoem _self;
+  final $Res Function(_DeletePoem) _then;
+
+/// Create a copy of SavedPoemsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? title = null,}) {
+  return _then(_DeletePoem(
+null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$DeleteAllPoemsImplCopyWithImpl<$Res>
-    extends _$SavedPoemsEventCopyWithImpl<$Res, _$DeleteAllPoemsImpl>
-    implements _$$DeleteAllPoemsImplCopyWith<$Res> {
-  __$$DeleteAllPoemsImplCopyWithImpl(
-      _$DeleteAllPoemsImpl _value, $Res Function(_$DeleteAllPoemsImpl) _then)
-      : super(_value, _then);
+
 }
 
 /// @nodoc
 
-class _$DeleteAllPoemsImpl implements _DeleteAllPoems {
-  const _$DeleteAllPoemsImpl();
 
-  @override
-  String toString() {
+class _DeleteAllPoems implements SavedPoemsEvent {
+  const _DeleteAllPoems();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeleteAllPoems);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
     return 'SavedPoemsEvent.deleteAllPoems()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$DeleteAllPoemsImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String title) deletePoem,
-    required TResult Function() deleteAllPoems,
-    required TResult Function() loadPoems,
-    required TResult Function(PoetryModel poetry) savePoem,
-    required TResult Function(PoetryModel poetry) updatePoem,
-    required TResult Function(String title) searchPoem,
-  }) {
-    return deleteAllPoems();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String title)? deletePoem,
-    TResult? Function()? deleteAllPoems,
-    TResult? Function()? loadPoems,
-    TResult? Function(PoetryModel poetry)? savePoem,
-    TResult? Function(PoetryModel poetry)? updatePoem,
-    TResult? Function(String title)? searchPoem,
-  }) {
-    return deleteAllPoems?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String title)? deletePoem,
-    TResult Function()? deleteAllPoems,
-    TResult Function()? loadPoems,
-    TResult Function(PoetryModel poetry)? savePoem,
-    TResult Function(PoetryModel poetry)? updatePoem,
-    TResult Function(String title)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (deleteAllPoems != null) {
-      return deleteAllPoems();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_DeletePoem value) deletePoem,
-    required TResult Function(_DeleteAllPoems value) deleteAllPoems,
-    required TResult Function(_LoadPoems value) loadPoems,
-    required TResult Function(_SavePoem value) savePoem,
-    required TResult Function(_UpdatePoem value) updatePoem,
-    required TResult Function(_SearchPoem value) searchPoem,
-  }) {
-    return deleteAllPoems(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_DeletePoem value)? deletePoem,
-    TResult? Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult? Function(_LoadPoems value)? loadPoems,
-    TResult? Function(_SavePoem value)? savePoem,
-    TResult? Function(_UpdatePoem value)? updatePoem,
-    TResult? Function(_SearchPoem value)? searchPoem,
-  }) {
-    return deleteAllPoems?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_DeletePoem value)? deletePoem,
-    TResult Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult Function(_LoadPoems value)? loadPoems,
-    TResult Function(_SavePoem value)? savePoem,
-    TResult Function(_UpdatePoem value)? updatePoem,
-    TResult Function(_SearchPoem value)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (deleteAllPoems != null) {
-      return deleteAllPoems(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _DeleteAllPoems implements SavedPoemsEvent {
-  const factory _DeleteAllPoems() = _$DeleteAllPoemsImpl;
+
 }
 
-/// @nodoc
-abstract class _$$LoadPoemsImplCopyWith<$Res> {
-  factory _$$LoadPoemsImplCopyWith(
-          _$LoadPoemsImpl value, $Res Function(_$LoadPoemsImpl) then) =
-      __$$LoadPoemsImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$LoadPoemsImplCopyWithImpl<$Res>
-    extends _$SavedPoemsEventCopyWithImpl<$Res, _$LoadPoemsImpl>
-    implements _$$LoadPoemsImplCopyWith<$Res> {
-  __$$LoadPoemsImplCopyWithImpl(
-      _$LoadPoemsImpl _value, $Res Function(_$LoadPoemsImpl) _then)
-      : super(_value, _then);
-}
+
 
 /// @nodoc
 
-class _$LoadPoemsImpl implements _LoadPoems {
-  const _$LoadPoemsImpl();
 
-  @override
-  String toString() {
+class _LoadPoems implements SavedPoemsEvent {
+  const _LoadPoems();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadPoems);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
     return 'SavedPoemsEvent.loadPoems()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$LoadPoemsImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String title) deletePoem,
-    required TResult Function() deleteAllPoems,
-    required TResult Function() loadPoems,
-    required TResult Function(PoetryModel poetry) savePoem,
-    required TResult Function(PoetryModel poetry) updatePoem,
-    required TResult Function(String title) searchPoem,
-  }) {
-    return loadPoems();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String title)? deletePoem,
-    TResult? Function()? deleteAllPoems,
-    TResult? Function()? loadPoems,
-    TResult? Function(PoetryModel poetry)? savePoem,
-    TResult? Function(PoetryModel poetry)? updatePoem,
-    TResult? Function(String title)? searchPoem,
-  }) {
-    return loadPoems?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String title)? deletePoem,
-    TResult Function()? deleteAllPoems,
-    TResult Function()? loadPoems,
-    TResult Function(PoetryModel poetry)? savePoem,
-    TResult Function(PoetryModel poetry)? updatePoem,
-    TResult Function(String title)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (loadPoems != null) {
-      return loadPoems();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_DeletePoem value) deletePoem,
-    required TResult Function(_DeleteAllPoems value) deleteAllPoems,
-    required TResult Function(_LoadPoems value) loadPoems,
-    required TResult Function(_SavePoem value) savePoem,
-    required TResult Function(_UpdatePoem value) updatePoem,
-    required TResult Function(_SearchPoem value) searchPoem,
-  }) {
-    return loadPoems(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_DeletePoem value)? deletePoem,
-    TResult? Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult? Function(_LoadPoems value)? loadPoems,
-    TResult? Function(_SavePoem value)? savePoem,
-    TResult? Function(_UpdatePoem value)? updatePoem,
-    TResult? Function(_SearchPoem value)? searchPoem,
-  }) {
-    return loadPoems?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_DeletePoem value)? deletePoem,
-    TResult Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult Function(_LoadPoems value)? loadPoems,
-    TResult Function(_SavePoem value)? savePoem,
-    TResult Function(_UpdatePoem value)? updatePoem,
-    TResult Function(_SearchPoem value)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (loadPoems != null) {
-      return loadPoems(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _LoadPoems implements SavedPoemsEvent {
-  const factory _LoadPoems() = _$LoadPoemsImpl;
+
 }
 
-/// @nodoc
-abstract class _$$SavePoemImplCopyWith<$Res> {
-  factory _$$SavePoemImplCopyWith(
-          _$SavePoemImpl value, $Res Function(_$SavePoemImpl) then) =
-      __$$SavePoemImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({PoetryModel poetry});
-}
 
-/// @nodoc
-class __$$SavePoemImplCopyWithImpl<$Res>
-    extends _$SavedPoemsEventCopyWithImpl<$Res, _$SavePoemImpl>
-    implements _$$SavePoemImplCopyWith<$Res> {
-  __$$SavePoemImplCopyWithImpl(
-      _$SavePoemImpl _value, $Res Function(_$SavePoemImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? poetry = null,
-  }) {
-    return _then(_$SavePoemImpl(
-      null == poetry
-          ? _value.poetry
-          : poetry // ignore: cast_nullable_to_non_nullable
-              as PoetryModel,
-    ));
-  }
-}
 
 /// @nodoc
 
-class _$SavePoemImpl implements _SavePoem {
-  const _$SavePoemImpl(this.poetry);
 
-  @override
-  final PoetryModel poetry;
+class _SavePoem implements SavedPoemsEvent {
+  const _SavePoem(this.poetry);
+  
 
-  @override
-  String toString() {
+ final  PoetryModel poetry;
+
+/// Create a copy of SavedPoemsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SavePoemCopyWith<_SavePoem> get copyWith => __$SavePoemCopyWithImpl<_SavePoem>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SavePoem&&(identical(other.poetry, poetry) || other.poetry == poetry));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,poetry);
+}
+
+@override
+String toString() {
     return 'SavedPoemsEvent.savePoem(poetry: $poetry)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SavePoemImpl &&
-            (identical(other.poetry, poetry) || other.poetry == poetry));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, poetry);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SavePoemImplCopyWith<_$SavePoemImpl> get copyWith =>
-      __$$SavePoemImplCopyWithImpl<_$SavePoemImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String title) deletePoem,
-    required TResult Function() deleteAllPoems,
-    required TResult Function() loadPoems,
-    required TResult Function(PoetryModel poetry) savePoem,
-    required TResult Function(PoetryModel poetry) updatePoem,
-    required TResult Function(String title) searchPoem,
-  }) {
-    return savePoem(poetry);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String title)? deletePoem,
-    TResult? Function()? deleteAllPoems,
-    TResult? Function()? loadPoems,
-    TResult? Function(PoetryModel poetry)? savePoem,
-    TResult? Function(PoetryModel poetry)? updatePoem,
-    TResult? Function(String title)? searchPoem,
-  }) {
-    return savePoem?.call(poetry);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String title)? deletePoem,
-    TResult Function()? deleteAllPoems,
-    TResult Function()? loadPoems,
-    TResult Function(PoetryModel poetry)? savePoem,
-    TResult Function(PoetryModel poetry)? updatePoem,
-    TResult Function(String title)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (savePoem != null) {
-      return savePoem(poetry);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_DeletePoem value) deletePoem,
-    required TResult Function(_DeleteAllPoems value) deleteAllPoems,
-    required TResult Function(_LoadPoems value) loadPoems,
-    required TResult Function(_SavePoem value) savePoem,
-    required TResult Function(_UpdatePoem value) updatePoem,
-    required TResult Function(_SearchPoem value) searchPoem,
-  }) {
-    return savePoem(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_DeletePoem value)? deletePoem,
-    TResult? Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult? Function(_LoadPoems value)? loadPoems,
-    TResult? Function(_SavePoem value)? savePoem,
-    TResult? Function(_UpdatePoem value)? updatePoem,
-    TResult? Function(_SearchPoem value)? searchPoem,
-  }) {
-    return savePoem?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_DeletePoem value)? deletePoem,
-    TResult Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult Function(_LoadPoems value)? loadPoems,
-    TResult Function(_SavePoem value)? savePoem,
-    TResult Function(_UpdatePoem value)? updatePoem,
-    TResult Function(_SearchPoem value)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (savePoem != null) {
-      return savePoem(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _SavePoem implements SavedPoemsEvent {
-  const factory _SavePoem(final PoetryModel poetry) = _$SavePoemImpl;
 
-  PoetryModel get poetry;
-  @JsonKey(ignore: true)
-  _$$SavePoemImplCopyWith<_$SavePoemImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$UpdatePoemImplCopyWith<$Res> {
-  factory _$$UpdatePoemImplCopyWith(
-          _$UpdatePoemImpl value, $Res Function(_$UpdatePoemImpl) then) =
-      __$$UpdatePoemImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({PoetryModel poetry});
+abstract mixin class _$SavePoemCopyWith<$Res> implements $SavedPoemsEventCopyWith<$Res> {
+  factory _$SavePoemCopyWith(_SavePoem value, $Res Function(_SavePoem) _then) = __$SavePoemCopyWithImpl;
+@useResult
+$Res call({
+ PoetryModel poetry
+});
+
+
+
+
+}
+/// @nodoc
+class __$SavePoemCopyWithImpl<$Res>
+    implements _$SavePoemCopyWith<$Res> {
+  __$SavePoemCopyWithImpl(this._self, this._then);
+
+  final _SavePoem _self;
+  final $Res Function(_SavePoem) _then;
+
+/// Create a copy of SavedPoemsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? poetry = null,}) {
+  return _then(_SavePoem(
+null == poetry ? _self.poetry : poetry // ignore: cast_nullable_to_non_nullable
+as PoetryModel,
+  ));
 }
 
-/// @nodoc
-class __$$UpdatePoemImplCopyWithImpl<$Res>
-    extends _$SavedPoemsEventCopyWithImpl<$Res, _$UpdatePoemImpl>
-    implements _$$UpdatePoemImplCopyWith<$Res> {
-  __$$UpdatePoemImplCopyWithImpl(
-      _$UpdatePoemImpl _value, $Res Function(_$UpdatePoemImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? poetry = null,
-  }) {
-    return _then(_$UpdatePoemImpl(
-      null == poetry
-          ? _value.poetry
-          : poetry // ignore: cast_nullable_to_non_nullable
-              as PoetryModel,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$UpdatePoemImpl implements _UpdatePoem {
-  const _$UpdatePoemImpl(this.poetry);
 
-  @override
-  final PoetryModel poetry;
+class _UpdatePoem implements SavedPoemsEvent {
+  const _UpdatePoem(this.poetry);
+  
 
-  @override
-  String toString() {
+ final  PoetryModel poetry;
+
+/// Create a copy of SavedPoemsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UpdatePoemCopyWith<_UpdatePoem> get copyWith => __$UpdatePoemCopyWithImpl<_UpdatePoem>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdatePoem&&(identical(other.poetry, poetry) || other.poetry == poetry));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,poetry);
+}
+
+@override
+String toString() {
     return 'SavedPoemsEvent.updatePoem(poetry: $poetry)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$UpdatePoemImpl &&
-            (identical(other.poetry, poetry) || other.poetry == poetry));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, poetry);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$UpdatePoemImplCopyWith<_$UpdatePoemImpl> get copyWith =>
-      __$$UpdatePoemImplCopyWithImpl<_$UpdatePoemImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String title) deletePoem,
-    required TResult Function() deleteAllPoems,
-    required TResult Function() loadPoems,
-    required TResult Function(PoetryModel poetry) savePoem,
-    required TResult Function(PoetryModel poetry) updatePoem,
-    required TResult Function(String title) searchPoem,
-  }) {
-    return updatePoem(poetry);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String title)? deletePoem,
-    TResult? Function()? deleteAllPoems,
-    TResult? Function()? loadPoems,
-    TResult? Function(PoetryModel poetry)? savePoem,
-    TResult? Function(PoetryModel poetry)? updatePoem,
-    TResult? Function(String title)? searchPoem,
-  }) {
-    return updatePoem?.call(poetry);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String title)? deletePoem,
-    TResult Function()? deleteAllPoems,
-    TResult Function()? loadPoems,
-    TResult Function(PoetryModel poetry)? savePoem,
-    TResult Function(PoetryModel poetry)? updatePoem,
-    TResult Function(String title)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (updatePoem != null) {
-      return updatePoem(poetry);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_DeletePoem value) deletePoem,
-    required TResult Function(_DeleteAllPoems value) deleteAllPoems,
-    required TResult Function(_LoadPoems value) loadPoems,
-    required TResult Function(_SavePoem value) savePoem,
-    required TResult Function(_UpdatePoem value) updatePoem,
-    required TResult Function(_SearchPoem value) searchPoem,
-  }) {
-    return updatePoem(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_DeletePoem value)? deletePoem,
-    TResult? Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult? Function(_LoadPoems value)? loadPoems,
-    TResult? Function(_SavePoem value)? savePoem,
-    TResult? Function(_UpdatePoem value)? updatePoem,
-    TResult? Function(_SearchPoem value)? searchPoem,
-  }) {
-    return updatePoem?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_DeletePoem value)? deletePoem,
-    TResult Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult Function(_LoadPoems value)? loadPoems,
-    TResult Function(_SavePoem value)? savePoem,
-    TResult Function(_UpdatePoem value)? updatePoem,
-    TResult Function(_SearchPoem value)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (updatePoem != null) {
-      return updatePoem(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _UpdatePoem implements SavedPoemsEvent {
-  const factory _UpdatePoem(final PoetryModel poetry) = _$UpdatePoemImpl;
 
-  PoetryModel get poetry;
-  @JsonKey(ignore: true)
-  _$$UpdatePoemImplCopyWith<_$UpdatePoemImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$SearchPoemImplCopyWith<$Res> {
-  factory _$$SearchPoemImplCopyWith(
-          _$SearchPoemImpl value, $Res Function(_$SearchPoemImpl) then) =
-      __$$SearchPoemImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String title});
+abstract mixin class _$UpdatePoemCopyWith<$Res> implements $SavedPoemsEventCopyWith<$Res> {
+  factory _$UpdatePoemCopyWith(_UpdatePoem value, $Res Function(_UpdatePoem) _then) = __$UpdatePoemCopyWithImpl;
+@useResult
+$Res call({
+ PoetryModel poetry
+});
+
+
+
+
+}
+/// @nodoc
+class __$UpdatePoemCopyWithImpl<$Res>
+    implements _$UpdatePoemCopyWith<$Res> {
+  __$UpdatePoemCopyWithImpl(this._self, this._then);
+
+  final _UpdatePoem _self;
+  final $Res Function(_UpdatePoem) _then;
+
+/// Create a copy of SavedPoemsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? poetry = null,}) {
+  return _then(_UpdatePoem(
+null == poetry ? _self.poetry : poetry // ignore: cast_nullable_to_non_nullable
+as PoetryModel,
+  ));
 }
 
-/// @nodoc
-class __$$SearchPoemImplCopyWithImpl<$Res>
-    extends _$SavedPoemsEventCopyWithImpl<$Res, _$SearchPoemImpl>
-    implements _$$SearchPoemImplCopyWith<$Res> {
-  __$$SearchPoemImplCopyWithImpl(
-      _$SearchPoemImpl _value, $Res Function(_$SearchPoemImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? title = null,
-  }) {
-    return _then(_$SearchPoemImpl(
-      null == title
-          ? _value.title
-          : title // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$SearchPoemImpl implements _SearchPoem {
-  const _$SearchPoemImpl(this.title);
 
-  @override
-  final String title;
+class _SearchPoem implements SavedPoemsEvent {
+  const _SearchPoem(this.title);
+  
 
-  @override
-  String toString() {
+ final  String title;
+
+/// Create a copy of SavedPoemsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SearchPoemCopyWith<_SearchPoem> get copyWith => __$SearchPoemCopyWithImpl<_SearchPoem>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SearchPoem&&(identical(other.title, title) || other.title == title));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,title);
+}
+
+@override
+String toString() {
     return 'SavedPoemsEvent.searchPoem(title: $title)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SearchPoemImpl &&
-            (identical(other.title, title) || other.title == title));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, title);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SearchPoemImplCopyWith<_$SearchPoemImpl> get copyWith =>
-      __$$SearchPoemImplCopyWithImpl<_$SearchPoemImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String title) deletePoem,
-    required TResult Function() deleteAllPoems,
-    required TResult Function() loadPoems,
-    required TResult Function(PoetryModel poetry) savePoem,
-    required TResult Function(PoetryModel poetry) updatePoem,
-    required TResult Function(String title) searchPoem,
-  }) {
-    return searchPoem(title);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String title)? deletePoem,
-    TResult? Function()? deleteAllPoems,
-    TResult? Function()? loadPoems,
-    TResult? Function(PoetryModel poetry)? savePoem,
-    TResult? Function(PoetryModel poetry)? updatePoem,
-    TResult? Function(String title)? searchPoem,
-  }) {
-    return searchPoem?.call(title);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String title)? deletePoem,
-    TResult Function()? deleteAllPoems,
-    TResult Function()? loadPoems,
-    TResult Function(PoetryModel poetry)? savePoem,
-    TResult Function(PoetryModel poetry)? updatePoem,
-    TResult Function(String title)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (searchPoem != null) {
-      return searchPoem(title);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_DeletePoem value) deletePoem,
-    required TResult Function(_DeleteAllPoems value) deleteAllPoems,
-    required TResult Function(_LoadPoems value) loadPoems,
-    required TResult Function(_SavePoem value) savePoem,
-    required TResult Function(_UpdatePoem value) updatePoem,
-    required TResult Function(_SearchPoem value) searchPoem,
-  }) {
-    return searchPoem(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_DeletePoem value)? deletePoem,
-    TResult? Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult? Function(_LoadPoems value)? loadPoems,
-    TResult? Function(_SavePoem value)? savePoem,
-    TResult? Function(_UpdatePoem value)? updatePoem,
-    TResult? Function(_SearchPoem value)? searchPoem,
-  }) {
-    return searchPoem?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_DeletePoem value)? deletePoem,
-    TResult Function(_DeleteAllPoems value)? deleteAllPoems,
-    TResult Function(_LoadPoems value)? loadPoems,
-    TResult Function(_SavePoem value)? savePoem,
-    TResult Function(_UpdatePoem value)? updatePoem,
-    TResult Function(_SearchPoem value)? searchPoem,
-    required TResult orElse(),
-  }) {
-    if (searchPoem != null) {
-      return searchPoem(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _SearchPoem implements SavedPoemsEvent {
-  const factory _SearchPoem(final String title) = _$SearchPoemImpl;
 
-  String get title;
-  @JsonKey(ignore: true)
-  _$$SearchPoemImplCopyWith<_$SearchPoemImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract mixin class _$SearchPoemCopyWith<$Res> implements $SavedPoemsEventCopyWith<$Res> {
+  factory _$SearchPoemCopyWith(_SearchPoem value, $Res Function(_SearchPoem) _then) = __$SearchPoemCopyWithImpl;
+@useResult
+$Res call({
+ String title
+});
+
+
+
+
+}
+/// @nodoc
+class __$SearchPoemCopyWithImpl<$Res>
+    implements _$SearchPoemCopyWith<$Res> {
+  __$SearchPoemCopyWithImpl(this._self, this._then);
+
+  final _SearchPoem _self;
+  final $Res Function(_SearchPoem) _then;
+
+/// Create a copy of SavedPoemsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? title = null,}) {
+  return _then(_SearchPoem(
+null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
 }
 
 /// @nodoc
 mixin _$SavedPoemsState {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<PoetryModel> poems) loaded,
-    required TResult Function(String message) failure,
-    required TResult Function() success,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<PoetryModel> poems)? loaded,
-    TResult? Function(String message)? failure,
-    TResult? Function()? success,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<PoetryModel> poems)? loaded,
-    TResult Function(String message)? failure,
-    TResult Function()? success,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-    required TResult Function(_Success value) success,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-    TResult? Function(_Success value)? success,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    TResult Function(_Success value)? success,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SavedPoemsState);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SavedPoemsState()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $SavedPoemsStateCopyWith<$Res> {
-  factory $SavedPoemsStateCopyWith(
-          SavedPoemsState value, $Res Function(SavedPoemsState) then) =
-      _$SavedPoemsStateCopyWithImpl<$Res, SavedPoemsState>;
+class $SavedPoemsStateCopyWith<$Res>  {
+$SavedPoemsStateCopyWith(SavedPoemsState _, $Res Function(SavedPoemsState) __);
+}
+
+
+/// Adds pattern-matching-related methods to [SavedPoemsState].
+extension SavedPoemsStatePatterns on SavedPoemsState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,TResult Function( _Loaded value)?  loaded,TResult Function( _Failure value)?  failure,TResult Function( _Success value)?  success,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial(_that);case _Loading() when loading != null:
+return loading(_that);case _Loaded() when loaded != null:
+return loaded(_that);case _Failure() when failure != null:
+return failure(_that);case _Success() when success != null:
+return success(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,required TResult Function( _Loaded value)  loaded,required TResult Function( _Failure value)  failure,required TResult Function( _Success value)  success,}){
+final _that = this;
+switch (_that) {
+case _Initial():
+return initial(_that);case _Loading():
+return loading(_that);case _Loaded():
+return loaded(_that);case _Failure():
+return failure(_that);case _Success():
+return success(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,TResult? Function( _Loaded value)?  loaded,TResult? Function( _Failure value)?  failure,TResult? Function( _Success value)?  success,}){
+final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial(_that);case _Loading() when loading != null:
+return loading(_that);case _Loaded() when loaded != null:
+return loaded(_that);case _Failure() when failure != null:
+return failure(_that);case _Success() when success != null:
+return success(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<PoetryModel> poems)?  loaded,TResult Function( String message)?  failure,TResult Function()?  success,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial();case _Loading() when loading != null:
+return loading();case _Loaded() when loaded != null:
+return loaded(_that.poems);case _Failure() when failure != null:
+return failure(_that.message);case _Success() when success != null:
+return success();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<PoetryModel> poems)  loaded,required TResult Function( String message)  failure,required TResult Function()  success,}) {final _that = this;
+switch (_that) {
+case _Initial():
+return initial();case _Loading():
+return loading();case _Loaded():
+return loaded(_that.poems);case _Failure():
+return failure(_that.message);case _Success():
+return success();case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<PoetryModel> poems)?  loaded,TResult? Function( String message)?  failure,TResult? Function()?  success,}) {final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial();case _Loading() when loading != null:
+return loading();case _Loaded() when loaded != null:
+return loaded(_that.poems);case _Failure() when failure != null:
+return failure(_that.message);case _Success() when success != null:
+return success();case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-class _$SavedPoemsStateCopyWithImpl<$Res, $Val extends SavedPoemsState>
-    implements $SavedPoemsStateCopyWith<$Res> {
-  _$SavedPoemsStateCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+
+class _Initial implements SavedPoemsState {
+  const _Initial();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial);
 }
 
-/// @nodoc
-abstract class _$$InitialImplCopyWith<$Res> {
-  factory _$$InitialImplCopyWith(
-          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
-      __$$InitialImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$InitialImplCopyWithImpl<$Res>
-    extends _$SavedPoemsStateCopyWithImpl<$Res, _$InitialImpl>
-    implements _$$InitialImplCopyWith<$Res> {
-  __$$InitialImplCopyWithImpl(
-      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
-      : super(_value, _then);
-}
+@override
+int get hashCode => runtimeType.hashCode;
 
-/// @nodoc
-
-class _$InitialImpl implements _Initial {
-  const _$InitialImpl();
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'SavedPoemsState.initial()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$InitialImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<PoetryModel> poems) loaded,
-    required TResult Function(String message) failure,
-    required TResult Function() success,
-  }) {
-    return initial();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<PoetryModel> poems)? loaded,
-    TResult? Function(String message)? failure,
-    TResult? Function()? success,
-  }) {
-    return initial?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<PoetryModel> poems)? loaded,
-    TResult Function(String message)? failure,
-    TResult Function()? success,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-    required TResult Function(_Success value) success,
-  }) {
-    return initial(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-    TResult? Function(_Success value)? success,
-  }) {
-    return initial?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    TResult Function(_Success value)? success,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _Initial implements SavedPoemsState {
-  const factory _Initial() = _$InitialImpl;
+
 }
 
-/// @nodoc
-abstract class _$$LoadingImplCopyWith<$Res> {
-  factory _$$LoadingImplCopyWith(
-          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
-      __$$LoadingImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$LoadingImplCopyWithImpl<$Res>
-    extends _$SavedPoemsStateCopyWithImpl<$Res, _$LoadingImpl>
-    implements _$$LoadingImplCopyWith<$Res> {
-  __$$LoadingImplCopyWithImpl(
-      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
-      : super(_value, _then);
-}
+
 
 /// @nodoc
 
-class _$LoadingImpl implements _Loading {
-  const _$LoadingImpl();
 
-  @override
-  String toString() {
+class _Loading implements SavedPoemsState {
+  const _Loading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
     return 'SavedPoemsState.loading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$LoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<PoetryModel> poems) loaded,
-    required TResult Function(String message) failure,
-    required TResult Function() success,
-  }) {
-    return loading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<PoetryModel> poems)? loaded,
-    TResult? Function(String message)? failure,
-    TResult? Function()? success,
-  }) {
-    return loading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<PoetryModel> poems)? loaded,
-    TResult Function(String message)? failure,
-    TResult Function()? success,
-    required TResult orElse(),
-  }) {
-    if (loading != null) {
-      return loading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-    required TResult Function(_Success value) success,
-  }) {
-    return loading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-    TResult? Function(_Success value)? success,
-  }) {
-    return loading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    TResult Function(_Success value)? success,
-    required TResult orElse(),
-  }) {
-    if (loading != null) {
-      return loading(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _Loading implements SavedPoemsState {
-  const factory _Loading() = _$LoadingImpl;
+
 }
 
-/// @nodoc
-abstract class _$$LoadedImplCopyWith<$Res> {
-  factory _$$LoadedImplCopyWith(
-          _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
-      __$$LoadedImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({List<PoetryModel> poems});
-}
 
-/// @nodoc
-class __$$LoadedImplCopyWithImpl<$Res>
-    extends _$SavedPoemsStateCopyWithImpl<$Res, _$LoadedImpl>
-    implements _$$LoadedImplCopyWith<$Res> {
-  __$$LoadedImplCopyWithImpl(
-      _$LoadedImpl _value, $Res Function(_$LoadedImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? poems = null,
-  }) {
-    return _then(_$LoadedImpl(
-      null == poems
-          ? _value._poems
-          : poems // ignore: cast_nullable_to_non_nullable
-              as List<PoetryModel>,
-    ));
-  }
-}
 
 /// @nodoc
 
-class _$LoadedImpl implements _Loaded {
-  const _$LoadedImpl(final List<PoetryModel> poems) : _poems = poems;
 
-  final List<PoetryModel> _poems;
-  @override
-  List<PoetryModel> get poems {
-    if (_poems is EqualUnmodifiableListView) return _poems;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_poems);
-  }
+class _Loaded implements SavedPoemsState {
+  const _Loaded( List<PoetryModel> poems): _poems = poems;
+  
 
-  @override
-  String toString() {
+ final  List<PoetryModel> _poems;
+ List<PoetryModel> get poems {
+  if (_poems is EqualUnmodifiableListView) return _poems;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_poems);
+}
+
+
+/// Create a copy of SavedPoemsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LoadedCopyWith<_Loaded> get copyWith => __$LoadedCopyWithImpl<_Loaded>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&const DeepCollectionEquality().equals(other.poems, _poems));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_poems));
+}
+
+@override
+String toString() {
     return 'SavedPoemsState.loaded(poems: $poems)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LoadedImpl &&
-            const DeepCollectionEquality().equals(other._poems, _poems));
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_poems));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
-      __$$LoadedImplCopyWithImpl<_$LoadedImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<PoetryModel> poems) loaded,
-    required TResult Function(String message) failure,
-    required TResult Function() success,
-  }) {
-    return loaded(poems);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<PoetryModel> poems)? loaded,
-    TResult? Function(String message)? failure,
-    TResult? Function()? success,
-  }) {
-    return loaded?.call(poems);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<PoetryModel> poems)? loaded,
-    TResult Function(String message)? failure,
-    TResult Function()? success,
-    required TResult orElse(),
-  }) {
-    if (loaded != null) {
-      return loaded(poems);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-    required TResult Function(_Success value) success,
-  }) {
-    return loaded(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-    TResult? Function(_Success value)? success,
-  }) {
-    return loaded?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    TResult Function(_Success value)? success,
-    required TResult orElse(),
-  }) {
-    if (loaded != null) {
-      return loaded(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _Loaded implements SavedPoemsState {
-  const factory _Loaded(final List<PoetryModel> poems) = _$LoadedImpl;
 
-  List<PoetryModel> get poems;
-  @JsonKey(ignore: true)
-  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$FailureImplCopyWith<$Res> {
-  factory _$$FailureImplCopyWith(
-          _$FailureImpl value, $Res Function(_$FailureImpl) then) =
-      __$$FailureImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
+abstract mixin class _$LoadedCopyWith<$Res> implements $SavedPoemsStateCopyWith<$Res> {
+  factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
+@useResult
+$Res call({
+ List<PoetryModel> poems
+});
+
+
+
+
+}
+/// @nodoc
+class __$LoadedCopyWithImpl<$Res>
+    implements _$LoadedCopyWith<$Res> {
+  __$LoadedCopyWithImpl(this._self, this._then);
+
+  final _Loaded _self;
+  final $Res Function(_Loaded) _then;
+
+/// Create a copy of SavedPoemsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? poems = null,}) {
+  return _then(_Loaded(
+null == poems ? _self._poems : poems // ignore: cast_nullable_to_non_nullable
+as List<PoetryModel>,
+  ));
 }
 
-/// @nodoc
-class __$$FailureImplCopyWithImpl<$Res>
-    extends _$SavedPoemsStateCopyWithImpl<$Res, _$FailureImpl>
-    implements _$$FailureImplCopyWith<$Res> {
-  __$$FailureImplCopyWithImpl(
-      _$FailureImpl _value, $Res Function(_$FailureImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$FailureImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$FailureImpl implements _Failure {
-  const _$FailureImpl(this.message);
 
-  @override
-  final String message;
+class _Failure implements SavedPoemsState {
+  const _Failure(this.message);
+  
 
-  @override
-  String toString() {
+ final  String message;
+
+/// Create a copy of SavedPoemsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$FailureCopyWith<_Failure> get copyWith => __$FailureCopyWithImpl<_Failure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,message);
+}
+
+@override
+String toString() {
     return 'SavedPoemsState.failure(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FailureImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FailureImplCopyWith<_$FailureImpl> get copyWith =>
-      __$$FailureImplCopyWithImpl<_$FailureImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<PoetryModel> poems) loaded,
-    required TResult Function(String message) failure,
-    required TResult Function() success,
-  }) {
-    return failure(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<PoetryModel> poems)? loaded,
-    TResult? Function(String message)? failure,
-    TResult? Function()? success,
-  }) {
-    return failure?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<PoetryModel> poems)? loaded,
-    TResult Function(String message)? failure,
-    TResult Function()? success,
-    required TResult orElse(),
-  }) {
-    if (failure != null) {
-      return failure(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-    required TResult Function(_Success value) success,
-  }) {
-    return failure(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-    TResult? Function(_Success value)? success,
-  }) {
-    return failure?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    TResult Function(_Success value)? success,
-    required TResult orElse(),
-  }) {
-    if (failure != null) {
-      return failure(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _Failure implements SavedPoemsState {
-  const factory _Failure(final String message) = _$FailureImpl;
 
-  String get message;
-  @JsonKey(ignore: true)
-  _$$FailureImplCopyWith<_$FailureImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$SuccessImplCopyWith<$Res> {
-  factory _$$SuccessImplCopyWith(
-          _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
-      __$$SuccessImplCopyWithImpl<$Res>;
+abstract mixin class _$FailureCopyWith<$Res> implements $SavedPoemsStateCopyWith<$Res> {
+  factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) = __$FailureCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$FailureCopyWithImpl<$Res>
+    implements _$FailureCopyWith<$Res> {
+  __$FailureCopyWithImpl(this._self, this._then);
+
+  final _Failure _self;
+  final $Res Function(_Failure) _then;
+
+/// Create a copy of SavedPoemsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_Failure(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$SuccessImplCopyWithImpl<$Res>
-    extends _$SavedPoemsStateCopyWithImpl<$Res, _$SuccessImpl>
-    implements _$$SuccessImplCopyWith<$Res> {
-  __$$SuccessImplCopyWithImpl(
-      _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
-      : super(_value, _then);
+
 }
 
 /// @nodoc
 
-class _$SuccessImpl implements _Success {
-  const _$SuccessImpl();
 
-  @override
-  String toString() {
+class _Success implements SavedPoemsState {
+  const _Success();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
     return 'SavedPoemsState.success()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$SuccessImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<PoetryModel> poems) loaded,
-    required TResult Function(String message) failure,
-    required TResult Function() success,
-  }) {
-    return success();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<PoetryModel> poems)? loaded,
-    TResult? Function(String message)? failure,
-    TResult? Function()? success,
-  }) {
-    return success?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<PoetryModel> poems)? loaded,
-    TResult Function(String message)? failure,
-    TResult Function()? success,
-    required TResult orElse(),
-  }) {
-    if (success != null) {
-      return success();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-    required TResult Function(_Success value) success,
-  }) {
-    return success(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-    TResult? Function(_Success value)? success,
-  }) {
-    return success?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    TResult Function(_Success value)? success,
-    required TResult orElse(),
-  }) {
-    if (success != null) {
-      return success(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class _Success implements SavedPoemsState {
-  const factory _Success() = _$SuccessImpl;
+
 }
+
+
+
+
+// dart format on

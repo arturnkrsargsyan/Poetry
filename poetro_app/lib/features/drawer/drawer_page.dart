@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:poetro_app/config/routes/routes.dart';
 import 'package:poetro_app/core/const/app_colors.dart';
@@ -17,20 +17,14 @@ class HomePageDrawer extends StatelessWidget {
       child: ListView(
         children: [
           const AppDrawerHeader(),
-          const Divider(
-            color: AppColors.highlightColor,
-            height: 1,
-          ),
+          const Divider(color: AppColors.highlightColor, height: 1),
           DrawerTile(
             name: 'My Favorite List',
             onTap: () {
               context.pop(context);
             },
           ),
-          const Divider(
-            color: AppColors.highlightColor,
-            height: 1,
-          ),
+          const Divider(color: AppColors.highlightColor, height: 1),
           DrawerTile(
             name: 'Read random poetry',
             onTap: () {
@@ -38,10 +32,7 @@ class HomePageDrawer extends StatelessWidget {
               context.go(AppRoutes.poemDetails.fullPath);
             },
           ),
-          const Divider(
-            color: AppColors.highlightColor,
-            height: 1,
-          ),
+          const Divider(color: AppColors.highlightColor, height: 1),
         ],
       ),
     );

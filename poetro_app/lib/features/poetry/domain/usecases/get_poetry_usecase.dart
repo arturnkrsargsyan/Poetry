@@ -8,8 +8,7 @@ import 'package:poetro_app/features/poetry/domain/repository/poetry_repository.d
 class GetPoetryUsecase implements Usecase<PoetryEntity, String> {
   final IPoetryRepository _repository;
 
-  GetPoetryUsecase({required IPoetryRepository repository})
-      : _repository = repository;
+  GetPoetryUsecase({required this._repository});
 
   @override
   Future<ApiResponse<PoetryEntity>> call(String params) async {

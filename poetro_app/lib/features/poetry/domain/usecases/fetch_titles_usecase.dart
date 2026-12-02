@@ -7,8 +7,7 @@ import 'package:poetro_app/features/poetry/domain/repository/poetry_repository.d
 class FetchTitlesUsecase implements NoParamsUsecase<List<String>> {
   final IPoetryRepository _repository;
 
-  FetchTitlesUsecase({required IPoetryRepository repository})
-      : _repository = repository;
+  FetchTitlesUsecase({required this._repository});
 
   @override
   Future<ApiResponse<List<String>>> call() async {

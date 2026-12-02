@@ -9,8 +9,7 @@ class GetPoetryListByAuthorUsecase
     implements Usecase<List<PoetryEntity>, String> {
   final IPoetryRepository _repository;
 
-  GetPoetryListByAuthorUsecase({required IPoetryRepository repository})
-      : _repository = repository;
+  GetPoetryListByAuthorUsecase({required this._repository});
 
   @override
   Future<ApiResponse<List<PoetryEntity>>> call(String params) async {
