@@ -29,6 +29,7 @@ import '../data/repositories/favorite_poem_repository_impl.dart' as _i369;
 import '../data/repositories/poem_repository_impl.dart' as _i185;
 import '../domain/repositories/favorite_poem_repository.dart' as _i294;
 import '../domain/repositories/poem_repository.dart' as _i1003;
+import '../presentation/toast/toast_manager.dart' as _i483;
 import 'register_module.dart' as _i291;
 
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -41,6 +42,7 @@ _i174.GetIt $initGetIt(
   final registerModule = _$RegisterModule();
   gh.singleton<_i276.AppDatabase>(() => _i276.AppDatabase());
   gh.singleton<_i875.ApiCallStore>(() => _i875.ApiCallStore());
+  gh.singleton<_i483.ToastManager>(() => _i483.ToastManager());
   gh.singleton<_i294.IFavoritePoemRepository>(
     () => _i369.FavoritePoemRepositoryImpl(gh<_i276.AppDatabase>()),
   );

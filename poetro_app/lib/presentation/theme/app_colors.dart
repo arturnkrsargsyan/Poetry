@@ -35,4 +35,16 @@ class AppColors {
 
   /// Errors: brick red that sits well on sage.
   static const Color error = Color(0xFFB3412F);
+
+  // Toasts: soft tints with a calm accent for the icon.
+  static const Color successAccent = Color(0xFF2E7D4F);
+  static const Color successTint = Color(0xFFE6F2EA);
+  static const Color successBorder = Color(0xFFBBDCC6);
+
+  static const Color errorTint = Color(0xFFF9E7E4);
+  static const Color errorBorder = Color(0xFFEDC3BB);
+
+  static const Color infoAccent = Color(0xFF3D5A80);
+  static const Color infoTint = Color(0xFFE8EEF6);
+  static const Color infoBorder = Color(0xFFC7D5E7);
 }

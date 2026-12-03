@@ -5,6 +5,7 @@ import 'package:poetro_app/app/favorite_poems/add_favorite_poem_performer/add_fa
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/domain/entities/poem_entity.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/poem_line_item.dart';
+import 'package:poetro_app/presentation/toast/toast_manager.dart';
 
 /// Shows [poem], or a random poem when [poem] is null.
 class PoemDetailsPage extends StatelessWidget {
@@ -27,15 +28,17 @@ class PoemDetailsPage extends StatelessWidget {
             AddFavoritePoemPerformerState
           >(
             listener: (context, state) {
-              final message = state.mapOrNull(
-                success: (_) => 'Added to favorites',
-                failure: (failure) => failure.message,
+              final title = context
+                  .read<SinglePoemFetcherCubit>()
+                  .state
+                  .mapOrNull(loaded: (loaded) => loaded.poem.title);
+              // One id per poem: tapping again updates the same toast.
+              final id = 'favorite_$title';
+
+              state.mapOrNull(
+                success: (_) => toasts.success('Added to favorites', id: id),
+                failure: (failure) => toasts.error(failure.message, id: id),
               );
-              if (message != null) {
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(SnackBar(content: Text(message)));
-              }
             },
             child: BlocBuilder<SinglePoemFetcherCubit, SinglePoemFetcherState>(
               builder: (context, state) => state.maybeMap(
