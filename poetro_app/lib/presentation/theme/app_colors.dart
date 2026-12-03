@@ -1,20 +1,38 @@
 import 'package:flutter/painting.dart';
 
+/// "Library bookcloth" palette: sage paper, dark ink, bookcloth green and a
+/// muted plum for favorites. Widgets should prefer `Theme.of(context)`; these
+/// are the raw values the theme is built from.
 class AppColors {
   const AppColors._();
 
-  /// Soft teal.
-  static const Color primaryColor = Color(0xFF009688);
+  /// Page background: pale sage paper.
+  static const Color paper = Color(0xFFEEF1EA);
 
-  /// Blush pink.
-  static const Color accentColor = Color(0xFFF8BBD0);
+  /// Card and sheet surface: lighter paper.
+  static const Color card = Color(0xFFFAFBF7);
 
-  /// Ivory.
-  static const Color backgroundColor = Color(0xFFFFF8E1);
+  /// Main text: dark blue-grey ink, softer than black.
+  static const Color ink = Color(0xFF1E2A3A);
 
-  /// Slate gray.
-  static const Color textColor = Color(0xFF607D8B);
+  /// Secondary text: authors, counts, hints.
+  static const Color slate = Color(0xFF5D6773);
 
-  /// Antique gold.
-  static const Color highlightColor = Color(0xFFD4AF37);
+  /// Primary: bookcloth green for actions and accents.
+  static const Color bookcloth = Color(0xFF2F5D50);
+
+  /// Light green tint behind selected or highlighted elements.
+  static const Color bookclothTint = Color(0xFFD6E4DC);
+
+  /// Favorites: muted plum.
+  static const Color plum = Color(0xFF8A4F6E);
+
+  /// Light plum tint.
+  static const Color plumTint = Color(0xFFF1DFE8);
+
+  /// Borders and dividers.
+  static const Color hairline = Color(0xFFD9DFD4);
+
+  /// Errors: brick red that sits well on sage.
+  static const Color error = Color(0xFFB3412F);
 }

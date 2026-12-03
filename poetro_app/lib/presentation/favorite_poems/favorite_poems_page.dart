@@ -17,8 +17,10 @@ class FavoritePoemsPage extends StatelessWidget {
           builder: (context, state) => state.maybeMap(
             loaded: (state) => state.poems.isEmpty
                 ? const Center(child: Text('No favorite poems yet'))
-                : ListView.builder(
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
                     itemCount: state.poems.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) =>
                         PoemPreviewItem(poem: state.poems[index]),
                   ),

@@ -1,11 +1,18 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/app/home/random_poems_fetcher/random_poems_fetcher_cubit.dart';
 import 'package:poetro_app/domain/entities/poem_entity.dart';
+import 'package:poetro_app/presentation/home/widgets/home_feed_message.dart';
+import 'package:poetro_app/presentation/router/app_routes.dart';
+import 'package:poetro_app/presentation/theme/app_colors.dart';
+import 'package:poetro_app/presentation/theme/app_typography.dart';
 import 'package:poetro_app/presentation/widgets/poem_preview_item.dart';
 
-/// Endless list of random poems, loaded page by page through [RandomPoemsFetcherCubit].
+/// The home feed: a large "Poetro" header over an endless list of random
+/// poems, loaded page by page through [RandomPoemsFetcherCubit].
+/// Pull down to get a fresh set.
 class RandomPoemsList extends StatefulWidget {
   const RandomPoemsList({super.key});
 
@@ -47,17 +54,83 @@ class _RandomPoemsListState extends State<RandomPoemsList> {
 
   @override
   Widget build(BuildContext context) {
-    return PagingListener<int, PoemEntity>(
-      controller: _pagingController,
-      builder: (context, state, fetchNextPage) =>
-          PagedListView<int, PoemEntity>(
-            state: state,
-            fetchNextPage: fetchNextPage,
-            builderDelegate: PagedChildBuilderDelegate<PoemEntity>(
-              itemBuilder: (context, poem, index) =>
-                  PoemPreviewItem(poem: poem),
+    return RefreshIndicator(
+      onRefresh: () async => _pagingController.refresh(),
+      child: PagingListener<int, PoemEntity>(
+        controller: _pagingController,
+        builder: (context, state, fetchNextPage) => CustomScrollView(
+          slivers: [
+            const _Header(),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+              sliver: PagedSliverList<int, PoemEntity>.separated(
+                state: state,
+                fetchNextPage: fetchNextPage,
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
+                builderDelegate: PagedChildBuilderDelegate<PoemEntity>(
+                  itemBuilder: (context, poem, index) =>
+                      PoemPreviewItem(poem: poem),
+                  firstPageErrorIndicatorBuilder: (_, _) => HomeFeedMessage(
+                    title: "Couldn't load poems",
+                    body: 'Check your internet connection and try again.',
+                    actionLabel: 'Try again',
+                    onAction: _pagingController.refresh,
+                  ),
+                  newPageErrorIndicatorBuilder: (_, _) => Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Center(
+                      child: TextButton(
+                        onPressed: fetchNextPage,
+                        child: const Text("Couldn't load more. Tap to retry."),
+                      ),
+                    ),
+                  ),
+                  noItemsFoundIndicatorBuilder: (_) => HomeFeedMessage(
+                    title: 'No poems this time',
+                    body: 'Pull down to get a new set.',
+                    actionLabel: 'Load poems',
+                    onAction: _pagingController.refresh,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Large app bar with the wordmark that shrinks into a normal bar on scroll.
+class _Header extends StatelessWidget {
+  const _Header();
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverAppBar.large(
+      pinned: true,
+      title: const Text('Poetro'),
+      actions: [
+        IconButton(
+          tooltip: 'Favorite poems',
+          icon: const Icon(Icons.favorite_border, color: AppColors.plum),
+          onPressed: () => context.push(AppRoutes.favoritePoems.fullPath),
+        ),
+        const SizedBox(width: 4),
+      ],
+      bottom: const PreferredSize(
+        preferredSize: Size.fromHeight(34),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16, 6, 16, 12),
+            child: Text(
+              'Poems picked at random. Pull down for a new set.',
+              style: AppTypography.meta,
             ),
           ),
+        ),
+      ),
     );
   }
 }

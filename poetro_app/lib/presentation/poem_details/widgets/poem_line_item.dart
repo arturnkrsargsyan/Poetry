@@ -8,6 +8,6 @@ class PoemLineItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(line, style: AppTypography.s16h24w500);
+    return Text(line, style: AppTypography.poemLine);
   }
 }

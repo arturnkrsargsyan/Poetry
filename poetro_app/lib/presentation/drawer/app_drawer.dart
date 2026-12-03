@@ -11,22 +11,30 @@ class AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: AppColors.primaryColor,
-      child: ListView(
-        children: [
-          const AppDrawerHeader(),
-          const Divider(color: AppColors.highlightColor, height: 1),
-          DrawerTile(
-            name: 'My Favorite List',
-            onTap: () => context.push(AppRoutes.favoritePoems.fullPath),
-          ),
-          const Divider(color: AppColors.highlightColor, height: 1),
-          DrawerTile(
-            name: 'Read random poetry',
-            onTap: () => context.go(AppRoutes.poemDetails.fullPath),
-          ),
-          const Divider(color: AppColors.highlightColor, height: 1),
-        ],
+      child: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          children: [
+            const AppDrawerHeader(),
+            const Divider(),
+            const SizedBox(height: 8),
+            DrawerTile(
+              icon: Icons.favorite_border,
+              iconColor: AppColors.plum,
+              name: 'Favorite poems',
+              onTap: () => context
+                ..pop()
+                ..push(AppRoutes.favoritePoems.fullPath),
+            ),
+            DrawerTile(
+              icon: Icons.auto_stories_outlined,
+              name: 'Read a random poem',
+              onTap: () => context
+                ..pop()
+                ..push(AppRoutes.poemDetails.fullPath),
+            ),
+          ],
+        ),
       ),
     );
   }
