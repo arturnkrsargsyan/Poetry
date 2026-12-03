@@ -8,6 +8,9 @@ class PoemDto {
   final String title;
   final String author;
   final List<String> lines;
+
+  /// PoetryDB sends this as a string (`"14"`), so it's parsed here.
+  @JsonKey(fromJson: _parseInt)
   final int linecount;
 
   const PoemDto({
@@ -28,4 +31,11 @@ class PoemDto {
     lines: lines,
     linecount: linecount,
   );
+
+  /// Accepts `14` or `"14"`; anything unparsable becomes 0.
+  static int _parseInt(Object? value) => switch (value) {
+    int() => value,
+    String() => int.tryParse(value) ?? 0,
+    _ => 0,
+  };
 }

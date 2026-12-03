@@ -10,7 +10,7 @@ PoemDto _$PoemDtoFromJson(Map<String, dynamic> json) => PoemDto(
   title: json['title'] as String,
   author: json['author'] as String,
   lines: (json['lines'] as List<dynamic>).map((e) => e as String).toList(),
-  linecount: (json['linecount'] as num).toInt(),
+  linecount: PoemDto._parseInt(json['linecount']),
 );
 
 Map<String, dynamic> _$PoemDtoToJson(PoemDto instance) => <String, dynamic>{
