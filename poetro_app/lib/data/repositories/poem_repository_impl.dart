@@ -1,0 +1,68 @@
+import 'package:injectable/injectable.dart';
+import 'package:poetro_app/data/dto/poem_dto.dart';
+import 'package:poetro_app/data/remote/api_client.dart';
+import 'package:poetro_app/data/remote/api_endpoints.dart';
+import 'package:poetro_app/data/repositories/guard.dart';
+import 'package:poetro_app/domain/core/api_response.dart';
+import 'package:poetro_app/domain/entities/poem_entity.dart';
+import 'package:poetro_app/domain/repositories/poem_repository.dart';
+
+/// Poems from the PoetryDB API.
+@Singleton(as: IPoemRepository)
+class PoemRepositoryImpl implements IPoemRepository {
+  final ApiClient _api;
+
+  const PoemRepositoryImpl(this._api);
+
+  @override
+  Future<ApiResponse<List<String>>> getTitles() =>
+      guard('PoemRepository.getTitles', () async {
+        final data = await _api.get(ApiEndpoints.allPoems);
+        return (data['titles'] as List).cast<String>();
+      });
+
+  @override
+  Future<ApiResponse<PoemEntity>> getByTitle(String title) => guard(
+    'PoemRepository.getByTitle',
+    () async => (await _getPoems(ApiEndpoints.poem(title))).first,
+  );
+
+  @override
+  Future<ApiResponse<List<PoemEntity>>> getByAuthor(String author) => guard(
+    'PoemRepository.getByAuthor',
+    () => _getPoems(ApiEndpoints.authorPoems(author)),
+  );
+
+  @override
+  Future<ApiResponse<List<PoemEntity>>> getByKeyword(String keyword) => guard(
+    'PoemRepository.getByKeyword',
+    () => _getPoems(ApiEndpoints.poemByKeyword(keyword)),
+  );
+
+  @override
+  Future<ApiResponse<List<PoemEntity>>> getFirst(int count) => guard(
+    'PoemRepository.getFirst',
+    () => _getPoems(ApiEndpoints.poemByPoemCount(count)),
+  );
+
+  @override
+  Future<ApiResponse<List<PoemEntity>>> getRandom(int count) => guard(
+    'PoemRepository.getRandom',
+    () => _getPoems(ApiEndpoints.randomSequence(count)),
+  );
+
+  @override
+  Future<ApiResponse<PoemEntity>> getRandomOne() => guard(
+    'PoemRepository.getRandomOne',
+    () async => (await _getPoems(ApiEndpoints.randomSequence(1))).first,
+  );
+
+  /// GETs [path] and parses the poem list it returns.
+  Future<List<PoemEntity>> _getPoems(String path) async {
+    final data = await _api.get(path);
+    return (data as List)
+        .map((json) => PoemDto.fromJson(json as Map<String, dynamic>))
+        .map((dto) => dto.toEntity())
+        .toList();
+  }
+}
