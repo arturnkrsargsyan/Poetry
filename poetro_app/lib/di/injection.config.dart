@@ -14,10 +14,10 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
-import '../app/favorite_poems/add_favorite_poem_performer/add_favorite_poem_performer_cubit.dart'
-    as _i70;
 import '../app/favorite_poems/favorite_poems_fetcher/favorite_poems_fetcher_cubit.dart'
     as _i310;
+import '../app/favorite_poems/toggle_favorite_poem_performer/toggle_favorite_poem_performer_cubit.dart'
+    as _i442;
 import '../app/home/random_poems_fetcher/random_poems_fetcher_cubit.dart'
     as _i437;
 import '../app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart'
@@ -46,12 +46,13 @@ _i174.GetIt $initGetIt(
   gh.singleton<_i294.IFavoritePoemRepository>(
     () => _i369.FavoritePoemRepositoryImpl(gh<_i276.AppDatabase>()),
   );
-  gh.factory<_i70.AddFavoritePoemPerformerCubit>(
-    () =>
-        _i70.AddFavoritePoemPerformerCubit(gh<_i294.IFavoritePoemRepository>()),
-  );
   gh.factory<_i310.FavoritePoemsFetcherCubit>(
     () => _i310.FavoritePoemsFetcherCubit(gh<_i294.IFavoritePoemRepository>()),
+  );
+  gh.factory<_i442.ToggleFavoritePoemPerformerCubit>(
+    () => _i442.ToggleFavoritePoemPerformerCubit(
+      gh<_i294.IFavoritePoemRepository>(),
+    ),
   );
   gh.lazySingleton<_i361.Dio>(
     () => registerModule.dio(gh<_i875.ApiCallStore>()),

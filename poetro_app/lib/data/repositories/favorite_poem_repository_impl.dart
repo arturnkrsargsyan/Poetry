@@ -15,16 +15,26 @@ class FavoritePoemRepositoryImpl implements IFavoritePoemRepository {
   const FavoritePoemRepositoryImpl(this._db);
 
   @override
-  Future<ApiResponse<List<PoemEntity>>> getAll() =>
-      guard('FavoritePoemRepository.getAll', () async {
-        final rows = await _db.select(_db.poetryTable).get();
-        return rows.map(_toEntity).toList();
-      });
+  Stream<ApiResponse<List<PoemEntity>>> watchAll() {
+    final query = _db.select(_db.poetryTable)
+      ..orderBy([(tbl) => OrderingTerm.desc(tbl.rowId)]);
+
+    return guardStream(
+      'FavoritePoemRepository.watchAll',
+      query.watch().map((rows) {
+        // Older app versions could store a poem twice; show it once.
+        final seen = <String>{};
+        return rows.where((row) => seen.add(row.title)).map(_toEntity).toList();
+      }),
+    );
+  }
 
   @override
   Future<ApiResponse<Unit>> add(PoemEntity poem) =>
       guard('FavoritePoemRepository.add', () async {
-        await _db.poetryTable.insertOne(_toCompanion(poem));
+        if (!await _exists(poem.title)) {
+          await _db.poetryTable.insertOne(_toCompanion(poem));
+        }
         return unit;
       });
 
@@ -45,6 +55,15 @@ class FavoritePoemRepositoryImpl implements IFavoritePoemRepository {
         )..where((tbl) => tbl.title.equals(title))).go();
         return unit;
       });
+
+  Future<bool> _exists(String title) async {
+    final row =
+        await (_db.select(_db.poetryTable)
+              ..where((tbl) => tbl.title.equals(title))
+              ..limit(1))
+            .getSingleOrNull();
+    return row != null;
+  }
 
   PoemEntity _toEntity(PoetryTableData row) => PoemEntity(
     title: row.title,

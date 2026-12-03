@@ -8,3 +8,9 @@ sealed class FavoritePoemsFetcherState with _$FavoritePoemsFetcherState {
       _Loaded;
   const factory FavoritePoemsFetcherState.failure(String message) = _Failure;
 }
+
+extension FavoritePoemsFetcherStateX on FavoritePoemsFetcherState {
+  /// Whether the poem titled [title] is a favorite; null until loaded.
+  bool? contains(String title) =>
+      mapOrNull(loaded: (s) => s.poems.any((poem) => poem.title == title));
+}

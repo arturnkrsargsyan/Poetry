@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'add_favorite_poem_performer_cubit.dart';
+part of 'toggle_favorite_poem_performer_cubit.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -13,7 +13,7 @@ part of 'add_favorite_poem_performer_cubit.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$AddFavoritePoemPerformerState {
+mixin _$ToggleFavoritePoemPerformerState {
 
 
 
@@ -21,7 +21,7 @@ mixin _$AddFavoritePoemPerformerState {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is AddFavoritePoemPerformerState);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ToggleFavoritePoemPerformerState);
 }
 
 
@@ -30,20 +30,20 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'AddFavoritePoemPerformerState()';
+    return 'ToggleFavoritePoemPerformerState()';
 }
 
 
 }
 
 /// @nodoc
-class $AddFavoritePoemPerformerStateCopyWith<$Res>  {
-$AddFavoritePoemPerformerStateCopyWith(AddFavoritePoemPerformerState _, $Res Function(AddFavoritePoemPerformerState) __);
+class $ToggleFavoritePoemPerformerStateCopyWith<$Res>  {
+$ToggleFavoritePoemPerformerStateCopyWith(ToggleFavoritePoemPerformerState _, $Res Function(ToggleFavoritePoemPerformerState) __);
 }
 
 
-/// Adds pattern-matching-related methods to [AddFavoritePoemPerformerState].
-extension AddFavoritePoemPerformerStatePatterns on AddFavoritePoemPerformerState {
+/// Adds pattern-matching-related methods to [ToggleFavoritePoemPerformerState].
+extension ToggleFavoritePoemPerformerStatePatterns on ToggleFavoritePoemPerformerState {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -126,12 +126,12 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  inProgress,TResult Function()?  success,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( bool isFavorite)?  inProgress,TResult Function( bool isFavorite,  bool isUndo)?  success,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _InProgress() when inProgress != null:
-return inProgress();case _Success() when success != null:
-return success();case _Failure() when failure != null:
+return inProgress(_that.isFavorite);case _Success() when success != null:
+return success(_that.isFavorite,_that.isUndo);case _Failure() when failure != null:
 return failure(_that.message);case _:
   return orElse();
 
@@ -150,12 +150,12 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  inProgress,required TResult Function()  success,required TResult Function( String message)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( bool isFavorite)  inProgress,required TResult Function( bool isFavorite,  bool isUndo)  success,required TResult Function( String message)  failure,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _InProgress():
-return inProgress();case _Success():
-return success();case _Failure():
+return inProgress(_that.isFavorite);case _Success():
+return success(_that.isFavorite,_that.isUndo);case _Failure():
 return failure(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -170,12 +170,12 @@ return failure(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  inProgress,TResult? Function()?  success,TResult? Function( String message)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( bool isFavorite)?  inProgress,TResult? Function( bool isFavorite,  bool isUndo)?  success,TResult? Function( String message)?  failure,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _InProgress() when inProgress != null:
-return inProgress();case _Success() when success != null:
-return success();case _Failure() when failure != null:
+return inProgress(_that.isFavorite);case _Success() when success != null:
+return success(_that.isFavorite,_that.isUndo);case _Failure() when failure != null:
 return failure(_that.message);case _:
   return null;
 
@@ -187,7 +187,7 @@ return failure(_that.message);case _:
 /// @nodoc
 
 
-class _Initial implements AddFavoritePoemPerformerState {
+class _Initial implements ToggleFavoritePoemPerformerState {
   const _Initial();
   
 
@@ -207,7 +207,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'AddFavoritePoemPerformerState.initial()';
+    return 'ToggleFavoritePoemPerformerState.initial()';
 }
 
 
@@ -219,77 +219,151 @@ String toString() {
 /// @nodoc
 
 
-class _InProgress implements AddFavoritePoemPerformerState {
-  const _InProgress();
+class _InProgress implements ToggleFavoritePoemPerformerState {
+  const _InProgress({required this.isFavorite});
   
 
+ final  bool isFavorite;
 
-
+/// Create a copy of ToggleFavoritePoemPerformerState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InProgressCopyWith<_InProgress> get copyWith => __$InProgressCopyWithImpl<_InProgress>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InProgress);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InProgress&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,isFavorite);
+}
 
 @override
 String toString() {
-    return 'AddFavoritePoemPerformerState.inProgress()';
+    return 'ToggleFavoritePoemPerformerState.inProgress(isFavorite: $isFavorite)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class _$InProgressCopyWith<$Res> implements $ToggleFavoritePoemPerformerStateCopyWith<$Res> {
+  factory _$InProgressCopyWith(_InProgress value, $Res Function(_InProgress) _then) = __$InProgressCopyWithImpl;
+@useResult
+$Res call({
+ bool isFavorite
+});
 
 
+
+
+}
+/// @nodoc
+class __$InProgressCopyWithImpl<$Res>
+    implements _$InProgressCopyWith<$Res> {
+  __$InProgressCopyWithImpl(this._self, this._then);
+
+  final _InProgress _self;
+  final $Res Function(_InProgress) _then;
+
+/// Create a copy of ToggleFavoritePoemPerformerState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? isFavorite = null,}) {
+  return _then(_InProgress(
+isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
 
 /// @nodoc
 
 
-class _Success implements AddFavoritePoemPerformerState {
-  const _Success();
+class _Success implements ToggleFavoritePoemPerformerState {
+  const _Success({required this.isFavorite, this.isUndo = false});
   
 
+ final  bool isFavorite;
+@JsonKey() final  bool isUndo;
 
-
+/// Create a copy of ToggleFavoritePoemPerformerState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SuccessCopyWith<_Success> get copyWith => __$SuccessCopyWithImpl<_Success>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isUndo, isUndo) || other.isUndo == isUndo));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,isFavorite,isUndo);
+}
 
 @override
 String toString() {
-    return 'AddFavoritePoemPerformerState.success()';
+    return 'ToggleFavoritePoemPerformerState.success(isFavorite: $isFavorite, isUndo: $isUndo)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class _$SuccessCopyWith<$Res> implements $ToggleFavoritePoemPerformerStateCopyWith<$Res> {
+  factory _$SuccessCopyWith(_Success value, $Res Function(_Success) _then) = __$SuccessCopyWithImpl;
+@useResult
+$Res call({
+ bool isFavorite, bool isUndo
+});
 
 
+
+
+}
+/// @nodoc
+class __$SuccessCopyWithImpl<$Res>
+    implements _$SuccessCopyWith<$Res> {
+  __$SuccessCopyWithImpl(this._self, this._then);
+
+  final _Success _self;
+  final $Res Function(_Success) _then;
+
+/// Create a copy of ToggleFavoritePoemPerformerState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? isFavorite = null,Object? isUndo = null,}) {
+  return _then(_Success(
+isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
+as bool,isUndo: null == isUndo ? _self.isUndo : isUndo // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
 
 /// @nodoc
 
 
-class _Failure implements AddFavoritePoemPerformerState {
+class _Failure implements ToggleFavoritePoemPerformerState {
   const _Failure(this.message);
   
 
  final  String message;
 
-/// Create a copy of AddFavoritePoemPerformerState
+/// Create a copy of ToggleFavoritePoemPerformerState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -310,14 +384,14 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'AddFavoritePoemPerformerState.failure(message: $message)';
+    return 'ToggleFavoritePoemPerformerState.failure(message: $message)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$FailureCopyWith<$Res> implements $AddFavoritePoemPerformerStateCopyWith<$Res> {
+abstract mixin class _$FailureCopyWith<$Res> implements $ToggleFavoritePoemPerformerStateCopyWith<$Res> {
   factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) = __$FailureCopyWithImpl;
 @useResult
 $Res call({
@@ -336,7 +410,7 @@ class __$FailureCopyWithImpl<$Res>
   final _Failure _self;
   final $Res Function(_Failure) _then;
 
-/// Create a copy of AddFavoritePoemPerformerState
+/// Create a copy of ToggleFavoritePoemPerformerState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_Failure(

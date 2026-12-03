@@ -1,4 +1,15 @@
+import 'dart:ui' show VoidCallback;
+
 enum ToastType { info, success, error }
+
+/// A tappable word on the toast, e.g. "Undo". Tapping it runs [onPressed]
+/// and closes the toast.
+class ToastAction {
+  final String label;
+  final VoidCallback onPressed;
+
+  const ToastAction({required this.label, required this.onPressed});
+}
 
 /// One toast message. Created through `toasts.show` and its helpers.
 class Toast {
@@ -16,11 +27,14 @@ class Toast {
   /// it stays until the user dismisses it.
   final Duration? duration;
 
+  final ToastAction? action;
+
   const Toast({
     required this.id,
     required this.message,
     this.type = ToastType.info,
     this.priority = 1,
     this.duration = defaultDuration,
+    this.action,
   });
 }

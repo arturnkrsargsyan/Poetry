@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/presentation/theme/app_colors.dart';
 import 'package:poetro_app/presentation/theme/app_typography.dart';
 import 'package:poetro_app/presentation/toast/toast.dart';
+import 'package:poetro_app/presentation/toast/toast_manager.dart';
 
-/// The look of one toast: soft tinted card, type icon, message.
+/// The look of one toast: soft tinted card, type icon, message, and an
+/// optional action word on the right.
 class ToastCard extends StatelessWidget {
   final Toast toast;
 
@@ -66,7 +68,53 @@ class ToastCard extends StatelessWidget {
                 ),
               ),
             ),
+            if (toast.action case final action?)
+              _ActionText(
+                action: action,
+                color: accent,
+                onTap: () {
+                  action.onPressed();
+                  toasts.dismiss(toast.id);
+                },
+              ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Just the word, tappable: no ink, no hover, no button chrome. The padding
+/// widens the touch area without moving the text.
+class _ActionText extends StatelessWidget {
+  final ToastAction action;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _ActionText({
+    required this.action,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 2, 8),
+          child: Text(
+            action.label,
+            style: TextStyle(
+              fontFamily: AppTypography.sans,
+              fontSize: 14.5,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
         ),
       ),
     );

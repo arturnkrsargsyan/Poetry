@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:fpdart/fpdart.dart';
@@ -15,7 +16,22 @@ Future<ApiResponse<T>> guard<T>(
   try {
     return right(await call());
   } catch (e, stackTrace) {
-    log(e.toString(), name: source, error: e, stackTrace: stackTrace);
-    return left(ApiException(message: e.toString()));
+    return left(_fail(source, e, stackTrace));
   }
+}
+
+/// [guard] for streams: each value becomes a `right`, each error a logged
+/// `left`, so listeners never see a raw error.
+Stream<ApiResponse<T>> guardStream<T>(String source, Stream<T> stream) =>
+    stream.transform(
+      StreamTransformer.fromHandlers(
+        handleData: (data, sink) => sink.add(right(data)),
+        handleError: (e, stackTrace, sink) =>
+            sink.add(left(_fail(source, e, stackTrace))),
+      ),
+    );
+
+ApiException _fail(String source, Object e, StackTrace stackTrace) {
+  log(e.toString(), name: source, error: e, stackTrace: stackTrace);
+  return ApiException(message: e.toString());
 }

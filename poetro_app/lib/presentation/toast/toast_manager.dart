@@ -10,6 +10,7 @@ import 'package:poetro_app/presentation/toast/toast.dart';
 /// ```dart
 /// toasts.success('Added to favorites');
 /// toasts.error('Could not save', priority: 2, duration: null);
+/// toasts.info('Removed', action: ToastAction(label: 'Undo', onPressed: undo));
 /// ```
 ToastManager get toasts => getIt<ToastManager>();
 
@@ -54,6 +55,7 @@ class ToastManager extends ChangeNotifier {
     String? id,
     int priority = 1,
     Duration? duration = Toast.defaultDuration,
+    ToastAction? action,
   }) {
     final toast = Toast(
       id: id ?? 'toast_${_nextId++}',
@@ -61,6 +63,7 @@ class ToastManager extends ChangeNotifier {
       type: type,
       priority: priority,
       duration: duration,
+      action: action,
     );
 
     final visibleIndex = _indexOf(_visible, toast.id);
@@ -87,12 +90,14 @@ class ToastManager extends ChangeNotifier {
     String? id,
     int priority = 1,
     Duration? duration = Toast.defaultDuration,
+    ToastAction? action,
   }) => show(
     message,
     type: ToastType.success,
     id: id,
     priority: priority,
     duration: duration,
+    action: action,
   );
 
   String error(
@@ -100,12 +105,14 @@ class ToastManager extends ChangeNotifier {
     String? id,
     int priority = 1,
     Duration? duration = Toast.defaultDuration,
+    ToastAction? action,
   }) => show(
     message,
     type: ToastType.error,
     id: id,
     priority: priority,
     duration: duration,
+    action: action,
   );
 
   String info(
@@ -113,7 +120,14 @@ class ToastManager extends ChangeNotifier {
     String? id,
     int priority = 1,
     Duration? duration = Toast.defaultDuration,
-  }) => show(message, id: id, priority: priority, duration: duration);
+    ToastAction? action,
+  }) => show(
+    message,
+    id: id,
+    priority: priority,
+    duration: duration,
+    action: action,
+  );
 
   /// Animates the toast out, then removes it. Queued toasts go at once.
   void dismiss(String id) {
