@@ -14,15 +14,20 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
-import '../app/home/random_poems_fetcher_cubit.dart' as _i818;
-import '../app/poem_details/poem_fetcher_cubit.dart' as _i371;
-import '../app/saved_poems/save_poem_performer_cubit.dart' as _i613;
-import '../app/saved_poems/saved_poems_fetcher_cubit.dart' as _i12;
+import '../app/favorite_poems/add_favorite_poem_performer/add_favorite_poem_performer_cubit.dart'
+    as _i70;
+import '../app/favorite_poems/favorite_poems_fetcher/favorite_poems_fetcher_cubit.dart'
+    as _i310;
+import '../app/home/random_poems_fetcher/random_poems_fetcher_cubit.dart'
+    as _i437;
+import '../app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart'
+    as _i44;
 import '../data/local/app_database.dart' as _i276;
-import '../data/local/poetry_local_data_source.dart' as _i214;
-import '../data/remote/poetry_remote_data_source.dart' as _i675;
-import '../data/repositories/poetry_repository_impl.dart' as _i1036;
-import '../domain/repositories/poetry_repository.dart' as _i434;
+import '../data/remote/api_client.dart' as _i117;
+import '../data/repositories/favorite_poem_repository_impl.dart' as _i369;
+import '../data/repositories/poem_repository_impl.dart' as _i185;
+import '../domain/repositories/favorite_poem_repository.dart' as _i294;
+import '../domain/repositories/poem_repository.dart' as _i1003;
 import 'register_module.dart' as _i291;
 
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -35,29 +40,25 @@ _i174.GetIt $initGetIt(
   final registerModule = _$RegisterModule();
   gh.singleton<_i276.AppDatabase>(() => _i276.AppDatabase());
   gh.lazySingleton<_i361.Dio>(() => registerModule.dio);
-  gh.singleton<_i675.PoetryRemoteDataSource>(
-    () => _i675.PoetryRemoteDataSource(gh<_i361.Dio>()),
+  gh.singleton<_i117.ApiClient>(() => _i117.ApiClient(gh<_i361.Dio>()));
+  gh.singleton<_i1003.IPoemRepository>(
+    () => _i185.PoemRepositoryImpl(gh<_i117.ApiClient>()),
   );
-  gh.singleton<_i214.PoetryLocalDataSource>(
-    () => _i214.PoetryLocalDataSource(gh<_i276.AppDatabase>()),
+  gh.singleton<_i294.IFavoritePoemRepository>(
+    () => _i369.FavoritePoemRepositoryImpl(gh<_i276.AppDatabase>()),
   );
-  gh.singleton<_i434.IPoetryRepository>(
-    () => _i1036.PoetryRepositoryImpl(
-      gh<_i675.PoetryRemoteDataSource>(),
-      gh<_i214.PoetryLocalDataSource>(),
-    ),
+  gh.factory<_i70.AddFavoritePoemPerformerCubit>(
+    () =>
+        _i70.AddFavoritePoemPerformerCubit(gh<_i294.IFavoritePoemRepository>()),
   );
-  gh.factory<_i818.RandomPoemsFetcherCubit>(
-    () => _i818.RandomPoemsFetcherCubit(gh<_i434.IPoetryRepository>()),
+  gh.factory<_i310.FavoritePoemsFetcherCubit>(
+    () => _i310.FavoritePoemsFetcherCubit(gh<_i294.IFavoritePoemRepository>()),
   );
-  gh.factory<_i371.PoemFetcherCubit>(
-    () => _i371.PoemFetcherCubit(gh<_i434.IPoetryRepository>()),
+  gh.factory<_i437.RandomPoemsFetcherCubit>(
+    () => _i437.RandomPoemsFetcherCubit(gh<_i1003.IPoemRepository>()),
   );
-  gh.factory<_i613.SavePoemPerformerCubit>(
-    () => _i613.SavePoemPerformerCubit(gh<_i434.IPoetryRepository>()),
-  );
-  gh.factory<_i12.SavedPoemsFetcherCubit>(
-    () => _i12.SavedPoemsFetcherCubit(gh<_i434.IPoetryRepository>()),
+  gh.factory<_i44.SinglePoemFetcherCubit>(
+    () => _i44.SinglePoemFetcherCubit(gh<_i1003.IPoemRepository>()),
   );
   return getIt;
 }

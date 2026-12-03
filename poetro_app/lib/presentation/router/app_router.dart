@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
-import 'package:poetro_app/domain/entities/poetry_entity.dart';
+import 'package:poetro_app/domain/entities/poem_entity.dart';
 import 'package:poetro_app/presentation/home/home_page.dart';
 import 'package:poetro_app/presentation/poem_details/poem_details_page.dart';
 import 'package:poetro_app/presentation/router/app_routes.dart';
-import 'package:poetro_app/presentation/saved_poems/saved_poems_page.dart';
+import 'package:poetro_app/presentation/favorite_poems/favorite_poems_page.dart';
 
 final appRouter = GoRouter(
   routes: [
@@ -15,13 +15,13 @@ final appRouter = GoRouter(
           path: AppRoutes.poemDetails.path,
           // `extra` is the poem to show; without it a random poem is loaded.
           builder: (_, state) =>
-              PoemDetailsPage(poem: state.extra as PoetryEntity?),
+              PoemDetailsPage(poem: state.extra as PoemEntity?),
         ),
       ],
     ),
     GoRoute(
-      path: AppRoutes.savedPoems.path,
-      builder: (_, _) => const SavedPoemsPage(),
+      path: AppRoutes.favoritePoems.path,
+      builder: (_, _) => const FavoritePoemsPage(),
     ),
   ],
 );

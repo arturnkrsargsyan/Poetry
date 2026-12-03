@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'random_poems_fetcher_cubit.dart';
+part of 'favorite_poems_fetcher_cubit.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -13,7 +13,7 @@ part of 'random_poems_fetcher_cubit.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$RandomPoemsFetcherState {
+mixin _$FavoritePoemsFetcherState {
 
 
 
@@ -21,7 +21,7 @@ mixin _$RandomPoemsFetcherState {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RandomPoemsFetcherState);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FavoritePoemsFetcherState);
 }
 
 
@@ -30,20 +30,20 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'RandomPoemsFetcherState()';
+    return 'FavoritePoemsFetcherState()';
 }
 
 
 }
 
 /// @nodoc
-class $RandomPoemsFetcherStateCopyWith<$Res>  {
-$RandomPoemsFetcherStateCopyWith(RandomPoemsFetcherState _, $Res Function(RandomPoemsFetcherState) __);
+class $FavoritePoemsFetcherStateCopyWith<$Res>  {
+$FavoritePoemsFetcherStateCopyWith(FavoritePoemsFetcherState _, $Res Function(FavoritePoemsFetcherState) __);
 }
 
 
-/// Adds pattern-matching-related methods to [RandomPoemsFetcherState].
-extension RandomPoemsFetcherStatePatterns on RandomPoemsFetcherState {
+/// Adds pattern-matching-related methods to [FavoritePoemsFetcherState].
+extension FavoritePoemsFetcherStatePatterns on FavoritePoemsFetcherState {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -126,7 +126,7 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<PoetryEntity> poems)?  loaded,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<PoemEntity> poems)?  loaded,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
@@ -150,7 +150,7 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<PoetryEntity> poems)  loaded,required TResult Function( String message)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<PoemEntity> poems)  loaded,required TResult Function( String message)  failure,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
@@ -170,7 +170,7 @@ return failure(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<PoetryEntity> poems)?  loaded,TResult? Function( String message)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<PoemEntity> poems)?  loaded,TResult? Function( String message)?  failure,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
@@ -187,7 +187,7 @@ return failure(_that.message);case _:
 /// @nodoc
 
 
-class _Initial implements RandomPoemsFetcherState {
+class _Initial implements FavoritePoemsFetcherState {
   const _Initial();
   
 
@@ -207,7 +207,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'RandomPoemsFetcherState.initial()';
+    return 'FavoritePoemsFetcherState.initial()';
 }
 
 
@@ -219,7 +219,7 @@ String toString() {
 /// @nodoc
 
 
-class _Loading implements RandomPoemsFetcherState {
+class _Loading implements FavoritePoemsFetcherState {
   const _Loading();
   
 
@@ -239,7 +239,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'RandomPoemsFetcherState.loading()';
+    return 'FavoritePoemsFetcherState.loading()';
 }
 
 
@@ -251,19 +251,19 @@ String toString() {
 /// @nodoc
 
 
-class _Loaded implements RandomPoemsFetcherState {
-  const _Loaded( List<PoetryEntity> poems): _poems = poems;
+class _Loaded implements FavoritePoemsFetcherState {
+  const _Loaded( List<PoemEntity> poems): _poems = poems;
   
 
- final  List<PoetryEntity> _poems;
- List<PoetryEntity> get poems {
+ final  List<PoemEntity> _poems;
+ List<PoemEntity> get poems {
   if (_poems is EqualUnmodifiableListView) return _poems;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_poems);
 }
 
 
-/// Create a copy of RandomPoemsFetcherState
+/// Create a copy of FavoritePoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -284,18 +284,18 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'RandomPoemsFetcherState.loaded(poems: $poems)';
+    return 'FavoritePoemsFetcherState.loaded(poems: $poems)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$LoadedCopyWith<$Res> implements $RandomPoemsFetcherStateCopyWith<$Res> {
+abstract mixin class _$LoadedCopyWith<$Res> implements $FavoritePoemsFetcherStateCopyWith<$Res> {
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
- List<PoetryEntity> poems
+ List<PoemEntity> poems
 });
 
 
@@ -310,12 +310,12 @@ class __$LoadedCopyWithImpl<$Res>
   final _Loaded _self;
   final $Res Function(_Loaded) _then;
 
-/// Create a copy of RandomPoemsFetcherState
+/// Create a copy of FavoritePoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? poems = null,}) {
   return _then(_Loaded(
 null == poems ? _self._poems : poems // ignore: cast_nullable_to_non_nullable
-as List<PoetryEntity>,
+as List<PoemEntity>,
   ));
 }
 
@@ -325,13 +325,13 @@ as List<PoetryEntity>,
 /// @nodoc
 
 
-class _Failure implements RandomPoemsFetcherState {
+class _Failure implements FavoritePoemsFetcherState {
   const _Failure(this.message);
   
 
  final  String message;
 
-/// Create a copy of RandomPoemsFetcherState
+/// Create a copy of FavoritePoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -352,14 +352,14 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'RandomPoemsFetcherState.failure(message: $message)';
+    return 'FavoritePoemsFetcherState.failure(message: $message)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$FailureCopyWith<$Res> implements $RandomPoemsFetcherStateCopyWith<$Res> {
+abstract mixin class _$FailureCopyWith<$Res> implements $FavoritePoemsFetcherStateCopyWith<$Res> {
   factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) = __$FailureCopyWithImpl;
 @useResult
 $Res call({
@@ -378,7 +378,7 @@ class __$FailureCopyWithImpl<$Res>
   final _Failure _self;
   final $Res Function(_Failure) _then;
 
-/// Create a copy of RandomPoemsFetcherState
+/// Create a copy of FavoritePoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_Failure(

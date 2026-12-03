@@ -1,14 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:poetro_app/app/poem_details/poem_fetcher_cubit.dart';
-import 'package:poetro_app/app/saved_poems/save_poem_performer_cubit.dart';
+import 'package:poetro_app/app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart';
+import 'package:poetro_app/app/favorite_poems/add_favorite_poem_performer/add_favorite_poem_performer_cubit.dart';
 import 'package:poetro_app/di/injection.dart';
-import 'package:poetro_app/domain/entities/poetry_entity.dart';
+import 'package:poetro_app/domain/entities/poem_entity.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/poem_line_item.dart';
 
 /// Shows [poem], or a random poem when [poem] is null.
 class PoemDetailsPage extends StatelessWidget {
-  final PoetryEntity? poem;
+  final PoemEntity? poem;
 
   const PoemDetailsPage({super.key, this.poem});
 
@@ -16,40 +16,46 @@ class PoemDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => getIt<PoemFetcherCubit>()..fetch(poem)),
-        BlocProvider(create: (_) => getIt<SavePoemPerformerCubit>()),
+        BlocProvider(
+          create: (_) => getIt<SinglePoemFetcherCubit>()..fetch(poem),
+        ),
+        BlocProvider(create: (_) => getIt<AddFavoritePoemPerformerCubit>()),
       ],
-      child: BlocListener<SavePoemPerformerCubit, SavePoemPerformerState>(
-        listener: (context, state) {
-          final message = state.mapOrNull(
-            success: (_) => 'Poem saved',
-            failure: (failure) => failure.message,
-          );
-          if (message != null) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(message)));
-          }
-        },
-        child: BlocBuilder<PoemFetcherCubit, PoemFetcherState>(
-          builder: (context, state) => state.maybeMap(
-            loaded: (state) => _PoemView(poem: state.poem),
-            failure: (state) => Scaffold(
-              appBar: AppBar(),
-              body: Center(child: Text(state.message)),
-            ),
-            orElse: () => const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
+      child:
+          BlocListener<
+            AddFavoritePoemPerformerCubit,
+            AddFavoritePoemPerformerState
+          >(
+            listener: (context, state) {
+              final message = state.mapOrNull(
+                success: (_) => 'Added to favorites',
+                failure: (failure) => failure.message,
+              );
+              if (message != null) {
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(SnackBar(content: Text(message)));
+              }
+            },
+            child: BlocBuilder<SinglePoemFetcherCubit, SinglePoemFetcherState>(
+              builder: (context, state) => state.maybeMap(
+                loaded: (state) => _PoemView(poem: state.poem),
+                failure: (state) => Scaffold(
+                  appBar: AppBar(),
+                  body: Center(child: Text(state.message)),
+                ),
+                orElse: () => const Scaffold(
+                  body: Center(child: CircularProgressIndicator()),
+                ),
+              ),
             ),
           ),
-        ),
-      ),
     );
   }
 }
 
 class _PoemView extends StatelessWidget {
-  final PoetryEntity poem;
+  final PoemEntity poem;
 
   const _PoemView({required this.poem});
 
@@ -62,7 +68,7 @@ class _PoemView extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.favorite_border),
             onPressed: () =>
-                context.read<SavePoemPerformerCubit>().perform(poem),
+                context.read<AddFavoritePoemPerformerCubit>().perform(poem),
           ),
         ],
       ),

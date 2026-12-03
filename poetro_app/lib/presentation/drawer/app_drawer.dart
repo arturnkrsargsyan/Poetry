@@ -16,7 +16,10 @@ class AppDrawer extends StatelessWidget {
         children: [
           const AppDrawerHeader(),
           const Divider(color: AppColors.highlightColor, height: 1),
-          DrawerTile(name: 'My Favorite List', onTap: () => context.pop()),
+          DrawerTile(
+            name: 'My Favorite List',
+            onTap: () => context.push(AppRoutes.favoritePoems.fullPath),
+          ),
           const Divider(color: AppColors.highlightColor, height: 1),
           DrawerTile(
             name: 'Read random poetry',

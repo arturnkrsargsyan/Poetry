@@ -1,7 +1,7 @@
 enum AppRoutes {
   home('/', '/'),
   poemDetails('poetry', '/poetry'),
-  savedPoems('/saved_poems', '/saved_poems');
+  favoritePoems('/favorites', '/favorites');
 
   final String path;
   final String fullPath;
