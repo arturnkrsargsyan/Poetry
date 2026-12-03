@@ -8,7 +8,9 @@ import 'package:poetro_app/presentation/home/widgets/home_feed_message.dart';
 import 'package:poetro_app/presentation/router/app_routes.dart';
 import 'package:poetro_app/presentation/theme/app_colors.dart';
 import 'package:poetro_app/presentation/theme/app_typography.dart';
+import 'package:poetro_app/presentation/widgets/frosted_bar_background.dart';
 import 'package:poetro_app/presentation/widgets/poem_preview_item.dart';
+import 'package:poetro_app/presentation/widgets/poem_preview_skeleton.dart';
 
 /// The home feed: a large "Poetro" header over an endless list of random
 /// poems, loaded page by page through [RandomPoemsFetcherCubit].
@@ -61,8 +63,17 @@ class _RandomPoemsListState extends State<RandomPoemsList> {
         builder: (context, state, fetchNextPage) => CustomScrollView(
           slivers: [
             const _Header(),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Text(
+                  'Poems picked at random. Pull down for a new set.',
+                  style: AppTypography.meta,
+                ),
+              ),
+            ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
               sliver: PagedSliverList<int, PoemEntity>.separated(
                 state: state,
                 fetchNextPage: fetchNextPage,
@@ -70,6 +81,18 @@ class _RandomPoemsListState extends State<RandomPoemsList> {
                 builderDelegate: PagedChildBuilderDelegate<PoemEntity>(
                   itemBuilder: (context, poem, index) =>
                       PoemPreviewItem(poem: poem),
+                  firstPageProgressIndicatorBuilder: (_) => Column(
+                    children: [
+                      for (var i = 0; i < 4; i++) ...[
+                        if (i > 0) const SizedBox(height: 12),
+                        const PoemPreviewSkeleton(),
+                      ],
+                    ],
+                  ),
+                  newPageProgressIndicatorBuilder: (_) => const Padding(
+                    padding: EdgeInsets.only(top: 12),
+                    child: PoemPreviewSkeleton(),
+                  ),
                   firstPageErrorIndicatorBuilder: (_, _) => HomeFeedMessage(
                     title: "Couldn't load poems",
                     body: 'Check your internet connection and try again.',
@@ -101,15 +124,22 @@ class _RandomPoemsListState extends State<RandomPoemsList> {
   }
 }
 
-/// Large app bar with the wordmark that shrinks into a normal bar on scroll.
+/// Compact pinned bar: menu, the Poetro wordmark and favorites in one row.
+/// Frosted, so cards scrolling under it stay faintly visible.
 class _Header extends StatelessWidget {
   const _Header();
 
   @override
   Widget build(BuildContext context) {
-    return SliverAppBar.large(
+    return SliverAppBar(
       pinned: true,
-      title: const Text('Poetro'),
+      backgroundColor: Colors.transparent,
+      flexibleSpace: const FrostedBarBackground(),
+      titleSpacing: 4,
+      title: Text(
+        'Poetro',
+        style: AppTypography.wordmark.copyWith(fontSize: 26),
+      ),
       actions: [
         IconButton(
           tooltip: 'Favorite poems',
@@ -118,19 +148,6 @@ class _Header extends StatelessWidget {
         ),
         const SizedBox(width: 4),
       ],
-      bottom: const PreferredSize(
-        preferredSize: Size.fromHeight(34),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 6, 16, 12),
-            child: Text(
-              'Poems picked at random. Pull down for a new set.',
-              style: AppTypography.meta,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
