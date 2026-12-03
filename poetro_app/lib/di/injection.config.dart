@@ -24,6 +24,7 @@ import '../app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart'
     as _i44;
 import '../data/local/app_database.dart' as _i276;
 import '../data/remote/api_client.dart' as _i117;
+import '../data/remote/api_inspector/api_call_store.dart' as _i875;
 import '../data/repositories/favorite_poem_repository_impl.dart' as _i369;
 import '../data/repositories/poem_repository_impl.dart' as _i185;
 import '../domain/repositories/favorite_poem_repository.dart' as _i294;
@@ -39,11 +40,7 @@ _i174.GetIt $initGetIt(
   final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final registerModule = _$RegisterModule();
   gh.singleton<_i276.AppDatabase>(() => _i276.AppDatabase());
-  gh.lazySingleton<_i361.Dio>(() => registerModule.dio);
-  gh.singleton<_i117.ApiClient>(() => _i117.ApiClient(gh<_i361.Dio>()));
-  gh.singleton<_i1003.IPoemRepository>(
-    () => _i185.PoemRepositoryImpl(gh<_i117.ApiClient>()),
-  );
+  gh.singleton<_i875.ApiCallStore>(() => _i875.ApiCallStore());
   gh.singleton<_i294.IFavoritePoemRepository>(
     () => _i369.FavoritePoemRepositoryImpl(gh<_i276.AppDatabase>()),
   );
@@ -53,6 +50,13 @@ _i174.GetIt $initGetIt(
   );
   gh.factory<_i310.FavoritePoemsFetcherCubit>(
     () => _i310.FavoritePoemsFetcherCubit(gh<_i294.IFavoritePoemRepository>()),
+  );
+  gh.lazySingleton<_i361.Dio>(
+    () => registerModule.dio(gh<_i875.ApiCallStore>()),
+  );
+  gh.singleton<_i117.ApiClient>(() => _i117.ApiClient(gh<_i361.Dio>()));
+  gh.singleton<_i1003.IPoemRepository>(
+    () => _i185.PoemRepositoryImpl(gh<_i117.ApiClient>()),
   );
   gh.factory<_i437.RandomPoemsFetcherCubit>(
     () => _i437.RandomPoemsFetcherCubit(gh<_i1003.IPoemRepository>()),
