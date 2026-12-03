@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'home_bloc.dart';
+part of 'random_poems_fetcher_cubit.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -13,265 +13,7 @@ part of 'home_bloc.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$HomeEvent {
-
- int get count;
-/// Create a copy of HomeEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$HomeEventCopyWith<HomeEvent> get copyWith => _$HomeEventCopyWithImpl<HomeEvent>(this as HomeEvent, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  final _this = this as HomeEvent;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeEvent&&(identical(other.count, _this.count) || other.count == _this.count));
-}
-
-
-@override
-int get hashCode {
-  final _this = this as HomeEvent;
-  return Object.hash(runtimeType,_this.count);
-}
-
-@override
-String toString() {
-  final _this = this as HomeEvent;
-  return 'HomeEvent(count: ${_this.count})';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $HomeEventCopyWith<$Res>  {
-  factory $HomeEventCopyWith(HomeEvent value, $Res Function(HomeEvent) _then) = _$HomeEventCopyWithImpl;
-@useResult
-$Res call({
- int count
-});
-
-
-
-
-}
-/// @nodoc
-class _$HomeEventCopyWithImpl<$Res>
-    implements $HomeEventCopyWith<$Res> {
-  _$HomeEventCopyWithImpl(this._self, this._then);
-
-  final HomeEvent _self;
-  final $Res Function(HomeEvent) _then;
-
-/// Create a copy of HomeEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? count = null,}) {
-  return _then(HomeEvent.fetchRandomPoems(
-null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
-}
-
-
-/// Adds pattern-matching-related methods to [HomeEvent].
-extension HomeEventPatterns on HomeEvent {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _FetchRandomPoems value)?  fetchRandomPoems,required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _FetchRandomPoems() when fetchRandomPoems != null:
-return fetchRandomPoems(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _FetchRandomPoems value)  fetchRandomPoems,}){
-final _that = this;
-switch (_that) {
-case _FetchRandomPoems():
-return fetchRandomPoems(_that);}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _FetchRandomPoems value)?  fetchRandomPoems,}){
-final _that = this;
-switch (_that) {
-case _FetchRandomPoems() when fetchRandomPoems != null:
-return fetchRandomPoems(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int count)?  fetchRandomPoems,required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _FetchRandomPoems() when fetchRandomPoems != null:
-return fetchRandomPoems(_that.count);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int count)  fetchRandomPoems,}) {final _that = this;
-switch (_that) {
-case _FetchRandomPoems():
-return fetchRandomPoems(_that.count);}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int count)?  fetchRandomPoems,}) {final _that = this;
-switch (_that) {
-case _FetchRandomPoems() when fetchRandomPoems != null:
-return fetchRandomPoems(_that.count);case _:
-  return null;
-
-}
-}
-
-}
-
-/// @nodoc
-
-
-class _FetchRandomPoems implements HomeEvent {
-  const _FetchRandomPoems(this.count);
-  
-
-@override final  int count;
-
-/// Create a copy of HomeEvent
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$FetchRandomPoemsCopyWith<_FetchRandomPoems> get copyWith => __$FetchRandomPoemsCopyWithImpl<_FetchRandomPoems>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FetchRandomPoems&&(identical(other.count, count) || other.count == count));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,count);
-}
-
-@override
-String toString() {
-    return 'HomeEvent.fetchRandomPoems(count: $count)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$FetchRandomPoemsCopyWith<$Res> implements $HomeEventCopyWith<$Res> {
-  factory _$FetchRandomPoemsCopyWith(_FetchRandomPoems value, $Res Function(_FetchRandomPoems) _then) = __$FetchRandomPoemsCopyWithImpl;
-@override @useResult
-$Res call({
- int count
-});
-
-
-
-
-}
-/// @nodoc
-class __$FetchRandomPoemsCopyWithImpl<$Res>
-    implements _$FetchRandomPoemsCopyWith<$Res> {
-  __$FetchRandomPoemsCopyWithImpl(this._self, this._then);
-
-  final _FetchRandomPoems _self;
-  final $Res Function(_FetchRandomPoems) _then;
-
-/// Create a copy of HomeEvent
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? count = null,}) {
-  return _then(_FetchRandomPoems(
-null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
-
-}
-
-/// @nodoc
-mixin _$HomeState {
+mixin _$RandomPoemsFetcherState {
 
 
 
@@ -279,7 +21,7 @@ mixin _$HomeState {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RandomPoemsFetcherState);
 }
 
 
@@ -288,20 +30,20 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'HomeState()';
+    return 'RandomPoemsFetcherState()';
 }
 
 
 }
 
 /// @nodoc
-class $HomeStateCopyWith<$Res>  {
-$HomeStateCopyWith(HomeState _, $Res Function(HomeState) __);
+class $RandomPoemsFetcherStateCopyWith<$Res>  {
+$RandomPoemsFetcherStateCopyWith(RandomPoemsFetcherState _, $Res Function(RandomPoemsFetcherState) __);
 }
 
 
-/// Adds pattern-matching-related methods to [HomeState].
-extension HomeStatePatterns on HomeState {
+/// Adds pattern-matching-related methods to [RandomPoemsFetcherState].
+extension RandomPoemsFetcherStatePatterns on RandomPoemsFetcherState {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -445,7 +187,7 @@ return failure(_that.message);case _:
 /// @nodoc
 
 
-class _Initial implements HomeState {
+class _Initial implements RandomPoemsFetcherState {
   const _Initial();
   
 
@@ -465,7 +207,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'HomeState.initial()';
+    return 'RandomPoemsFetcherState.initial()';
 }
 
 
@@ -477,7 +219,7 @@ String toString() {
 /// @nodoc
 
 
-class _Loading implements HomeState {
+class _Loading implements RandomPoemsFetcherState {
   const _Loading();
   
 
@@ -497,7 +239,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'HomeState.loading()';
+    return 'RandomPoemsFetcherState.loading()';
 }
 
 
@@ -509,7 +251,7 @@ String toString() {
 /// @nodoc
 
 
-class _Loaded implements HomeState {
+class _Loaded implements RandomPoemsFetcherState {
   const _Loaded( List<PoetryEntity> poems): _poems = poems;
   
 
@@ -521,7 +263,7 @@ class _Loaded implements HomeState {
 }
 
 
-/// Create a copy of HomeState
+/// Create a copy of RandomPoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -542,14 +284,14 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'HomeState.loaded(poems: $poems)';
+    return 'RandomPoemsFetcherState.loaded(poems: $poems)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$LoadedCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
+abstract mixin class _$LoadedCopyWith<$Res> implements $RandomPoemsFetcherStateCopyWith<$Res> {
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
@@ -568,7 +310,7 @@ class __$LoadedCopyWithImpl<$Res>
   final _Loaded _self;
   final $Res Function(_Loaded) _then;
 
-/// Create a copy of HomeState
+/// Create a copy of RandomPoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? poems = null,}) {
   return _then(_Loaded(
@@ -583,13 +325,13 @@ as List<PoetryEntity>,
 /// @nodoc
 
 
-class _Failure implements HomeState {
+class _Failure implements RandomPoemsFetcherState {
   const _Failure(this.message);
   
 
  final  String message;
 
-/// Create a copy of HomeState
+/// Create a copy of RandomPoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -610,14 +352,14 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'HomeState.failure(message: $message)';
+    return 'RandomPoemsFetcherState.failure(message: $message)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$FailureCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
+abstract mixin class _$FailureCopyWith<$Res> implements $RandomPoemsFetcherStateCopyWith<$Res> {
   factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) = __$FailureCopyWithImpl;
 @useResult
 $Res call({
@@ -636,7 +378,7 @@ class __$FailureCopyWithImpl<$Res>
   final _Failure _self;
   final $Res Function(_Failure) _then;
 
-/// Create a copy of HomeState
+/// Create a copy of RandomPoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_Failure(

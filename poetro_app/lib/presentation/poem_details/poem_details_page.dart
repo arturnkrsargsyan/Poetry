@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:poetro_app/app/poem_details/poem_details_bloc.dart';
-import 'package:poetro_app/app/saved_poems/saved_poems_bloc.dart';
+import 'package:poetro_app/app/poem_details/poem_fetcher_cubit.dart';
+import 'package:poetro_app/app/saved_poems/save_poem_performer_cubit.dart';
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/domain/entities/poetry_entity.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/poem_line_item.dart';
@@ -14,13 +14,15 @@ class PoemDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) =>
-          getIt<PoemDetailsBloc>()..add(PoemDetailsEvent.opened(poem)),
-      child: BlocListener<SavedPoemsBloc, SavedPoemsState>(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<PoemFetcherCubit>()..fetch(poem)),
+        BlocProvider(create: (_) => getIt<SavePoemPerformerCubit>()),
+      ],
+      child: BlocListener<SavePoemPerformerCubit, SavePoemPerformerState>(
         listener: (context, state) {
           final message = state.mapOrNull(
-            saved: (_) => 'Poem saved',
+            success: (_) => 'Poem saved',
             failure: (failure) => failure.message,
           );
           if (message != null) {
@@ -29,7 +31,7 @@ class PoemDetailsPage extends StatelessWidget {
               ..showSnackBar(SnackBar(content: Text(message)));
           }
         },
-        child: BlocBuilder<PoemDetailsBloc, PoemDetailsState>(
+        child: BlocBuilder<PoemFetcherCubit, PoemFetcherState>(
           builder: (context, state) => state.maybeMap(
             loaded: (state) => _PoemView(poem: state.poem),
             failure: (state) => Scaffold(
@@ -59,9 +61,8 @@ class _PoemView extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.favorite_border),
-            onPressed: () => context.read<SavedPoemsBloc>().add(
-              SavedPoemsEvent.savePoem(poem),
-            ),
+            onPressed: () =>
+                context.read<SavePoemPerformerCubit>().perform(poem),
           ),
         ],
       ),

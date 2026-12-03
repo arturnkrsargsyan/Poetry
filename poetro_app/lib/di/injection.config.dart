@@ -14,9 +14,10 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
-import '../app/home/home_bloc.dart' as _i31;
-import '../app/poem_details/poem_details_bloc.dart' as _i797;
-import '../app/saved_poems/saved_poems_bloc.dart' as _i972;
+import '../app/home/random_poems_fetcher_cubit.dart' as _i818;
+import '../app/poem_details/poem_fetcher_cubit.dart' as _i371;
+import '../app/saved_poems/save_poem_performer_cubit.dart' as _i613;
+import '../app/saved_poems/saved_poems_fetcher_cubit.dart' as _i12;
 import '../data/local/app_database.dart' as _i276;
 import '../data/local/poetry_local_data_source.dart' as _i214;
 import '../data/remote/poetry_remote_data_source.dart' as _i675;
@@ -46,12 +47,17 @@ _i174.GetIt $initGetIt(
       gh<_i214.PoetryLocalDataSource>(),
     ),
   );
-  gh.factory<_i31.HomeBloc>(() => _i31.HomeBloc(gh<_i434.IPoetryRepository>()));
-  gh.factory<_i797.PoemDetailsBloc>(
-    () => _i797.PoemDetailsBloc(gh<_i434.IPoetryRepository>()),
+  gh.factory<_i818.RandomPoemsFetcherCubit>(
+    () => _i818.RandomPoemsFetcherCubit(gh<_i434.IPoetryRepository>()),
   );
-  gh.factory<_i972.SavedPoemsBloc>(
-    () => _i972.SavedPoemsBloc(gh<_i434.IPoetryRepository>()),
+  gh.factory<_i371.PoemFetcherCubit>(
+    () => _i371.PoemFetcherCubit(gh<_i434.IPoetryRepository>()),
+  );
+  gh.factory<_i613.SavePoemPerformerCubit>(
+    () => _i613.SavePoemPerformerCubit(gh<_i434.IPoetryRepository>()),
+  );
+  gh.factory<_i12.SavedPoemsFetcherCubit>(
+    () => _i12.SavedPoemsFetcherCubit(gh<_i434.IPoetryRepository>()),
   );
   return getIt;
 }

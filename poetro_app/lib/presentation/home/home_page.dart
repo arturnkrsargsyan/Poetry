@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:poetro_app/app/home/home_bloc.dart';
+import 'package:poetro_app/app/home/random_poems_fetcher_cubit.dart';
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/presentation/drawer/app_drawer.dart';
 import 'package:poetro_app/presentation/home/widgets/random_poems_list.dart';
@@ -14,7 +14,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<HomeBloc>(),
+      create: (_) => getIt<RandomPoemsFetcherCubit>(),
       child: Scaffold(
         extendBody: true,
         drawer: const AppDrawer(),
