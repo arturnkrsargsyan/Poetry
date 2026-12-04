@@ -4,13 +4,14 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/app/home/random_poems_fetcher/random_poems_fetcher_cubit.dart';
 import 'package:poetro_app/domain/entities/poem_entity.dart';
-import 'package:poetro_app/presentation/home/widgets/home_feed_message.dart';
 import 'package:poetro_app/presentation/router/app_routes.dart';
 import 'package:poetro_app/presentation/theme/app_colors.dart';
 import 'package:poetro_app/presentation/theme/app_typography.dart';
+import 'package:poetro_app/presentation/widgets/feed_message.dart';
 import 'package:poetro_app/presentation/widgets/frosted_bar_background.dart';
 import 'package:poetro_app/presentation/widgets/poem_preview_item.dart';
-import 'package:poetro_app/presentation/widgets/poem_preview_skeleton.dart';
+import 'package:poetro_app/presentation/widgets/skeleton_data.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 /// The home feed: a large "Poetro" header over an endless list of random
 /// poems, loaded page by page through [RandomPoemsFetcherCubit].
@@ -81,19 +82,23 @@ class _RandomPoemsListState extends State<RandomPoemsList> {
                 builderDelegate: PagedChildBuilderDelegate<PoemEntity>(
                   itemBuilder: (context, poem, index) =>
                       PoemPreviewItem(poem: poem),
-                  firstPageProgressIndicatorBuilder: (_) => Column(
-                    children: [
-                      for (var i = 0; i < 4; i++) ...[
-                        if (i > 0) const SizedBox(height: 12),
-                        const PoemPreviewSkeleton(),
+                  firstPageProgressIndicatorBuilder: (_) => Skeletonizer(
+                    child: Column(
+                      children: [
+                        for (final (i, poem) in SkeletonData.poems.indexed) ...[
+                          if (i > 0) const SizedBox(height: 12),
+                          PoemPreviewItem(poem: poem),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                   newPageProgressIndicatorBuilder: (_) => const Padding(
                     padding: EdgeInsets.only(top: 12),
-                    child: PoemPreviewSkeleton(),
+                    child: Skeletonizer(
+                      child: PoemPreviewItem(poem: SkeletonData.poem),
+                    ),
                   ),
-                  firstPageErrorIndicatorBuilder: (_, _) => HomeFeedMessage(
+                  firstPageErrorIndicatorBuilder: (_, _) => FeedMessage(
                     title: "Couldn't load poems",
                     body: 'Check your internet connection and try again.',
                     actionLabel: 'Try again',
@@ -108,7 +113,7 @@ class _RandomPoemsListState extends State<RandomPoemsList> {
                       ),
                     ),
                   ),
-                  noItemsFoundIndicatorBuilder: (_) => HomeFeedMessage(
+                  noItemsFoundIndicatorBuilder: (_) => FeedMessage(
                     title: 'No poems this time',
                     body: 'Pull down to get a new set.',
                     actionLabel: 'Load poems',

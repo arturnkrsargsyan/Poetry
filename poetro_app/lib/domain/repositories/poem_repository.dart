@@ -7,6 +7,10 @@ abstract interface class IPoemRepository {
 
   Future<ApiResponse<PoemEntity>> getByTitle(String title);
 
+  /// Every poet in the library, A–Z by first name.
+  Future<ApiResponse<List<String>>> getAuthors();
+
+  /// Every poem by exactly [author], as named in [getAuthors].
   Future<ApiResponse<List<PoemEntity>>> getByAuthor(String author);
 
   Future<ApiResponse<List<PoemEntity>>> getByKeyword(String keyword);

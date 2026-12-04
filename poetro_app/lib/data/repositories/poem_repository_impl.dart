@@ -28,6 +28,13 @@ class PoemRepositoryImpl implements IPoemRepository {
   );
 
   @override
+  Future<ApiResponse<List<String>>> getAuthors() =>
+      guard('PoemRepository.getAuthors', () async {
+        final data = await _api.get(ApiEndpoints.allAuthors);
+        return (data['authors'] as List).cast<String>();
+      });
+
+  @override
   Future<ApiResponse<List<PoemEntity>>> getByAuthor(String author) => guard(
     'PoemRepository.getByAuthor',
     () => _getPoems(ApiEndpoints.authorPoems(author)),

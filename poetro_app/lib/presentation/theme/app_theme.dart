@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/presentation/theme/app_colors.dart';
 import 'package:poetro_app/presentation/theme/app_typography.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 /// The app-wide theme. Screens get colors and text styles from here instead
 /// of hard-coding them.
@@ -28,6 +29,16 @@ class AppTheme {
     surfaceContainerHighest: Color(0xFFDFE4DA),
     outline: Color(0xFFB9C2B4),
     outlineVariant: AppColors.hairline,
+  );
+
+  /// Loading skeletons: soft sage bones with a card-colored sweep.
+  static const skeleton = SkeletonizerConfigData(
+    effectResolver: _skeletonEffect,
+  );
+
+  static PaintingEffect _skeletonEffect(Brightness _) => const ShimmerEffect(
+    baseColor: Color(0xFFE2E7DE),
+    highlightColor: AppColors.card,
   );
 
   static ThemeData get light {

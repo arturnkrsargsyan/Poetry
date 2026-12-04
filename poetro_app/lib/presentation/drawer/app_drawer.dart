@@ -18,6 +18,13 @@ class AppDrawer extends StatelessWidget {
             const Divider(),
             const SizedBox(height: 8),
             DrawerTile(
+              icon: Icons.people_alt_outlined,
+              name: 'Authors',
+              onTap: () => context
+                ..pop()
+                ..push(AppRoutes.authors.fullPath),
+            ),
+            DrawerTile(
               icon: Icons.auto_stories_outlined,
               name: 'Read a random poem',
               onTap: () => context

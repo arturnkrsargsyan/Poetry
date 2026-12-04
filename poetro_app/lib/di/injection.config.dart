@@ -14,6 +14,9 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
+import '../app/authors/author_poems_fetcher/author_poems_fetcher_cubit.dart'
+    as _i467;
+import '../app/authors/authors_fetcher/authors_fetcher_cubit.dart' as _i902;
 import '../app/favorite_poems/favorite_poems_fetcher/favorite_poems_fetcher_cubit.dart'
     as _i310;
 import '../app/favorite_poems/toggle_favorite_poem_performer/toggle_favorite_poem_performer_cubit.dart'
@@ -60,6 +63,12 @@ _i174.GetIt $initGetIt(
   gh.singleton<_i117.ApiClient>(() => _i117.ApiClient(gh<_i361.Dio>()));
   gh.singleton<_i1003.IPoemRepository>(
     () => _i185.PoemRepositoryImpl(gh<_i117.ApiClient>()),
+  );
+  gh.factory<_i467.AuthorPoemsFetcherCubit>(
+    () => _i467.AuthorPoemsFetcherCubit(gh<_i1003.IPoemRepository>()),
+  );
+  gh.factory<_i902.AuthorsFetcherCubit>(
+    () => _i902.AuthorsFetcherCubit(gh<_i1003.IPoemRepository>()),
   );
   gh.factory<_i437.RandomPoemsFetcherCubit>(
     () => _i437.RandomPoemsFetcherCubit(gh<_i1003.IPoemRepository>()),

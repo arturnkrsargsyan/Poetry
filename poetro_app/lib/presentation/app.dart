@@ -6,6 +6,7 @@ import 'package:poetro_app/presentation/api_inspector/api_inspector_overlay.dart
 import 'package:poetro_app/presentation/router/app_router.dart';
 import 'package:poetro_app/presentation/theme/app_theme.dart';
 import 'package:poetro_app/presentation/toast/toast_overlay.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class PoetroApp extends StatelessWidget {
   const PoetroApp({super.key});
@@ -23,8 +24,10 @@ class PoetroApp extends StatelessWidget {
         routerConfig: appRouter,
         // Both sit above every route, dialogs included. The API inspector
         // shows nothing in release builds.
-        builder: (context, child) =>
-            ApiInspectorOverlay(child: ToastOverlay(child: child!)),
+        builder: (context, child) => SkeletonizerConfig(
+          data: AppTheme.skeleton,
+          child: ApiInspectorOverlay(child: ToastOverlay(child: child!)),
+        ),
       ),
     );
   }

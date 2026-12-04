@@ -2,7 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/app/favorite_poems/favorite_poems_fetcher/favorite_poems_fetcher_cubit.dart';
 import 'package:poetro_app/presentation/widgets/poem_preview_item.dart';
-import 'package:poetro_app/presentation/widgets/poem_preview_skeleton.dart';
+import 'package:poetro_app/presentation/widgets/skeleton_data.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 /// The user's favorites. Reads the app-wide [FavoritePoemsFetcherCubit], so
 /// it opens with the list ready and drops a poem as soon as it's unliked.
@@ -17,28 +18,25 @@ class FavoritePoemsPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Favorite Poems')),
       body: BlocBuilder<FavoritePoemsFetcherCubit, FavoritePoemsFetcherState>(
         builder: (context, state) => state.maybeMap(
-          loaded: (state) => state.poems.isEmpty
-              ? const Center(child: Text('No favorite poems yet'))
-              : ListView.separated(
-                  padding: _padding,
-                  itemCount: state.poems.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final poem = state.poems[index];
-                    return PoemPreviewItem(
-                      key: ValueKey(poem.title),
-                      poem: poem,
-                    );
-                  },
-                ),
           failure: (state) => Center(child: Text(state.message)),
-          orElse: () => ListView.separated(
-            padding: _padding,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: 4,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (_, _) => const PoemPreviewSkeleton(),
-          ),
+          orElse: () {
+            final poems = state.mapOrNull(loaded: (s) => s.poems);
+            if (poems != null && poems.isEmpty) {
+              return const Center(child: Text('No favorite poems yet'));
+            }
+            return Skeletonizer(
+              enabled: poems == null,
+              child: ListView.separated(
+                padding: _padding,
+                itemCount: (poems ?? SkeletonData.poems).length,
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  final poem = (poems ?? SkeletonData.poems)[index];
+                  return PoemPreviewItem(key: ValueKey(poem.key), poem: poem);
+                },
+              ),
+            );
+          },
         ),
       ),
     );

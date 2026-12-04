@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/app/favorite_poems/favorite_poems_fetcher/favorite_poems_fetcher_cubit.dart';
 import 'package:poetro_app/app/favorite_poems/toggle_favorite_poem_performer/toggle_favorite_poem_performer_cubit.dart';
@@ -7,6 +8,7 @@ import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/domain/entities/poem_entity.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/favorite_button.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/poem_line_item.dart';
+import 'package:poetro_app/presentation/router/app_routes.dart';
 import 'package:poetro_app/presentation/toast/toast.dart';
 import 'package:poetro_app/presentation/toast/toast_manager.dart';
 
@@ -55,7 +57,13 @@ class _PoemView extends StatelessWidget {
           child: SelectionArea(
             child: Column(
               children: [
-                TextButton(child: Text(poem.author), onPressed: () {}),
+                TextButton(
+                  child: Text(poem.author),
+                  onPressed: () => context.push(
+                    AppRoutes.authorPoems.fullPath,
+                    extra: poem.author,
+                  ),
+                ),
                 Expanded(
                   child: ListView.builder(
                     itemCount: poem.lines.length,
