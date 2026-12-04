@@ -1,10 +1,13 @@
 import 'package:injectable/injectable.dart';
 import 'package:poetro_app/data/dto/poem_dto.dart';
+import 'package:poetro_app/data/dto/poem_summary_dto.dart';
 import 'package:poetro_app/data/remote/api_client.dart';
 import 'package:poetro_app/data/remote/api_endpoints.dart';
 import 'package:poetro_app/data/repositories/guard.dart';
 import 'package:poetro_app/domain/core/api_response.dart';
+import 'package:poetro_app/domain/core/api_exception.dart';
 import 'package:poetro_app/domain/entities/poem_entity.dart';
+import 'package:poetro_app/domain/entities/poem_summary_entity.dart';
 import 'package:poetro_app/domain/repositories/poem_repository.dart';
 
 /// Poems from the PoetryDB API.
@@ -22,10 +25,18 @@ class PoemRepositoryImpl implements IPoemRepository {
       });
 
   @override
-  Future<ApiResponse<PoemEntity>> getByTitle(String title) => guard(
-    'PoemRepository.getByTitle',
-    () async => (await _getPoems(ApiEndpoints.poem(title))).first,
-  );
+  Future<ApiResponse<PoemEntity>> getExact({
+    required String title,
+    required String author,
+  }) => guard('PoemRepository.getExact', () async {
+    // By title alone, then the author here: the API's combined title and
+    // author lookup breaks on titles containing ";".
+    final poems = await _getPoems(ApiEndpoints.poemsTitled(title));
+    return poems.firstWhere(
+      (poem) => poem.author == author,
+      orElse: () => throw const ApiException(message: 'Poem not found'),
+    );
+  });
 
   @override
   Future<ApiResponse<List<String>>> getAuthors() =>
@@ -41,9 +52,21 @@ class PoemRepositoryImpl implements IPoemRepository {
   );
 
   @override
-  Future<ApiResponse<List<PoemEntity>>> getByKeyword(String keyword) => guard(
-    'PoemRepository.getByKeyword',
-    () => _getPoems(ApiEndpoints.poemByKeyword(keyword)),
+  Future<ApiResponse<List<PoemSummaryEntity>>> searchTitles(
+    String query, {
+    required int limit,
+  }) => guard(
+    'PoemRepository.searchTitles',
+    () => _getSummaries(ApiEndpoints.searchTitles(query, limit)),
+  );
+
+  @override
+  Future<ApiResponse<List<PoemSummaryEntity>>> searchLines(
+    String query, {
+    required int limit,
+  }) => guard(
+    'PoemRepository.searchLines',
+    () => _getSummaries(ApiEndpoints.searchLines(query, limit)),
   );
 
   @override
@@ -63,6 +86,21 @@ class PoemRepositoryImpl implements IPoemRepository {
     'PoemRepository.getRandomOne',
     () async => (await _getPoems(ApiEndpoints.randomSequence(1))).first,
   );
+
+  /// GETs [path] and parses the search results. The API answers "no
+  /// matches" with a 404 object instead of an empty list.
+  Future<List<PoemSummaryEntity>> _getSummaries(String path) async {
+    final data = await _api.get(path);
+    // Errors come back as HTTP 200 with {"status", "reason"} in the body.
+    if (data is Map) {
+      if ('${data['status']}' == '404') return const [];
+      throw ApiException(message: '${data['reason'] ?? 'Unexpected reply'}');
+    }
+    return (data as List)
+        .map((json) => PoemSummaryDto.fromJson(json as Map<String, dynamic>))
+        .map((dto) => dto.toEntity())
+        .toList();
+  }
 
   /// GETs [path] and parses the poem list it returns.
   Future<List<PoemEntity>> _getPoems(String path) async {

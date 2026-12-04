@@ -145,7 +145,15 @@ class _Header extends StatelessWidget {
         'Poetro',
         style: AppTypography.wordmark.copyWith(fontSize: 26),
       ),
-      actions: const [_FavoritesLink(), SizedBox(width: 8)],
+      actions: [
+        IconButton(
+          tooltip: 'Search',
+          icon: const Icon(Icons.search, color: AppColors.ink),
+          onPressed: () => context.push(AppRoutes.search.fullPath),
+        ),
+        const _FavoritesLink(),
+        const SizedBox(width: 8),
+      ],
     );
   }
 }

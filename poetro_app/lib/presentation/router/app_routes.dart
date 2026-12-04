@@ -3,6 +3,7 @@ enum AppRoutes {
   poemDetails('poetry', '/poetry'),
   favoritePoems('/favorites', '/favorites'),
   authors('/authors', '/authors'),
+  search('/search', '/search'),
   authorPoems('poems', '/authors/poems');
 
   final String path;

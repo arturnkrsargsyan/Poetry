@@ -10,8 +10,22 @@ class ApiEndpoints {
   /// Every poem by exactly [author] (`:abs` turns off partial matching).
   static String authorPoems(String author) =>
       '/author/${Uri.encodeComponent(author)}:abs';
-  static String poem(String title) => '$allPoems/$title';
-  static String poemByKeyword(String title) => '$allPoems,title/$title';
+
+  /// Poems titled exactly [title]; usually one, sometimes one per author.
+  static String poemsTitled(String title) =>
+      '$allPoems/${Uri.encodeComponent(title)}:abs';
+
+  /// Up to [limit] poems whose title contains [query]: title, author and
+  /// line count only.
+  static String searchTitles(String query, int limit) =>
+      '/title,poemcount/${Uri.encodeComponent(query)};$limit$_summaryFields';
+
+  /// Up to [limit] poems with a line containing [query]: title, author and
+  /// line count only.
+  static String searchLines(String query, int limit) =>
+      '/lines,poemcount/${Uri.encodeComponent(query)};$limit$_summaryFields';
+
+  static const _summaryFields = '/title,author,linecount';
   static String randomSequence(int count) => '$allPoems,random/;$count';
   static String poemByPoemCount(int count) => '$allPoems,poemcount/;$count';
 }

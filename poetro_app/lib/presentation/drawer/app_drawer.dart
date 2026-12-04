@@ -18,6 +18,11 @@ class AppDrawer extends StatelessWidget {
             const Divider(),
             const SizedBox(height: 8),
             DrawerTile(
+              icon: Icons.search,
+              name: 'Search',
+              onTap: () => context..push(AppRoutes.search.fullPath),
+            ),
+            DrawerTile(
               icon: Icons.people_alt_outlined,
               name: 'Authors',
               onTap: () => context

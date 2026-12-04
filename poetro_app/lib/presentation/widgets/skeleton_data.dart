@@ -1,4 +1,5 @@
 import 'package:poetro_app/domain/entities/poem_entity.dart';
+import 'package:poetro_app/domain/entities/poem_summary_entity.dart';
 
 /// Stand-in content shown under [Skeletonizer] while the real data loads.
 /// Skeletonizer draws grey shapes in the layout of the real widgets, so the
@@ -15,6 +16,30 @@ abstract final class SkeletonData {
   );
 
   static const poems = [poem, poem, poem, poem];
+
+  static const summaries = [
+    PoemSummaryEntity(
+      title: 'A title of fair length',
+      author: 'Poet',
+      linecount: 14,
+    ),
+    PoemSummaryEntity(
+      title: 'Short title',
+      author: 'A longer poet name',
+      linecount: 8,
+    ),
+    PoemSummaryEntity(
+      title: 'A rather longer poem title here',
+      author: 'Poet name',
+      linecount: 24,
+    ),
+    PoemSummaryEntity(title: 'Another title', author: 'Poet', linecount: 16),
+    PoemSummaryEntity(
+      title: 'A title of fair length',
+      author: 'Poet name',
+      linecount: 12,
+    ),
+  ];
 
   /// Names of mixed lengths across a few letters, so the list looks real.
   static const authors = [

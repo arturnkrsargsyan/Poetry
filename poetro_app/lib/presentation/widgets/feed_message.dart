@@ -18,20 +18,28 @@ class FeedMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 64, 24, 24),
-      child: Column(
-        children: [
-          Text(
-            title,
-            style: AppTypography.poemTitle,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Text(body, style: AppTypography.author, textAlign: TextAlign.center),
-          const SizedBox(height: 24),
-          FilledButton(onPressed: onAction, child: Text(actionLabel)),
-        ],
+    // Full width, whatever the parent's alignment, so the text centers.
+    return SizedBox(
+      width: double.infinity,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 64, 24, 24),
+        child: Column(
+          children: [
+            Text(
+              title,
+              style: AppTypography.poemTitle,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              body,
+              style: AppTypography.author,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            FilledButton(onPressed: onAction, child: Text(actionLabel)),
+          ],
+        ),
       ),
     );
   }

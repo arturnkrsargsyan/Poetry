@@ -25,6 +25,8 @@ import '../app/home/random_poems_fetcher/random_poems_fetcher_cubit.dart'
     as _i437;
 import '../app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart'
     as _i44;
+import '../app/search/poem_search_fetcher/poem_search_fetcher_cubit.dart'
+    as _i687;
 import '../data/local/app_database.dart' as _i276;
 import '../data/remote/api_client.dart' as _i117;
 import '../data/remote/api_inspector/api_call_store.dart' as _i875;
@@ -75,6 +77,9 @@ _i174.GetIt $initGetIt(
   );
   gh.factory<_i44.SinglePoemFetcherCubit>(
     () => _i44.SinglePoemFetcherCubit(gh<_i1003.IPoemRepository>()),
+  );
+  gh.factory<_i687.PoemSearchFetcherCubit>(
+    () => _i687.PoemSearchFetcherCubit(gh<_i1003.IPoemRepository>()),
   );
   return getIt;
 }

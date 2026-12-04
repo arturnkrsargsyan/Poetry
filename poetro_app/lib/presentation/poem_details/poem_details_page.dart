@@ -6,22 +6,26 @@ import 'package:poetro_app/app/favorite_poems/toggle_favorite_poem_performer/tog
 import 'package:poetro_app/app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart';
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/domain/entities/poem_entity.dart';
+import 'package:poetro_app/domain/entities/poem_summary_entity.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/favorite_button.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/poem_line_item.dart';
 import 'package:poetro_app/presentation/router/app_routes.dart';
 import 'package:poetro_app/presentation/toast/toast.dart';
 import 'package:poetro_app/presentation/toast/toast_manager.dart';
 
-/// Shows [poem], or a random poem when [poem] is null.
+/// Shows [poem]; or loads the poem [summary] points to; or, with neither,
+/// a random poem.
 class PoemDetailsPage extends StatelessWidget {
   final PoemEntity? poem;
+  final PoemSummaryEntity? summary;
 
-  const PoemDetailsPage({super.key, this.poem});
+  const PoemDetailsPage({super.key, this.poem, this.summary});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<SinglePoemFetcherCubit>()..fetch(poem),
+      create: (_) =>
+          getIt<SinglePoemFetcherCubit>()..fetch(poem: poem, summary: summary),
       child: BlocBuilder<SinglePoemFetcherCubit, SinglePoemFetcherState>(
         builder: (context, state) => state.maybeMap(
           loaded: (state) => _PoemView(poem: state.poem),
@@ -29,8 +33,13 @@ class PoemDetailsPage extends StatelessWidget {
             appBar: AppBar(),
             body: Center(child: Text(state.message)),
           ),
-          orElse: () =>
-              const Scaffold(body: Center(child: CircularProgressIndicator())),
+          // The title is known up front when opened from a search result.
+          orElse: () => Scaffold(
+            appBar: AppBar(
+              title: summary == null ? null : Text(summary!.title),
+            ),
+            body: const Center(child: CircularProgressIndicator()),
+          ),
         ),
       ),
     );
