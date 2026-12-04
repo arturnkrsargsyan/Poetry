@@ -31,7 +31,10 @@ class FavoritePoemsFetcherCubit extends Cubit<FavoritePoemsFetcherState> {
       (result) => emit(
         result.fold(
           (error) => FavoritePoemsFetcherState.failure(error.message),
-          FavoritePoemsFetcherState.loaded,
+          (poems) => FavoritePoemsFetcherState.loaded(
+            poems: poems,
+            keys: {for (final poem in poems) poem.key},
+          ),
         ),
       ),
     );

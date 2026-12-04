@@ -126,12 +126,12 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<PoemEntity> poems)?  loaded,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<PoemEntity> poems,  Set<String> keys)?  loaded,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
-return loaded(_that.poems);case _Failure() when failure != null:
+return loaded(_that.poems,_that.keys);case _Failure() when failure != null:
 return failure(_that.message);case _:
   return orElse();
 
@@ -150,12 +150,12 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<PoemEntity> poems)  loaded,required TResult Function( String message)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<PoemEntity> poems,  Set<String> keys)  loaded,required TResult Function( String message)  failure,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Loaded():
-return loaded(_that.poems);case _Failure():
+return loaded(_that.poems,_that.keys);case _Failure():
 return failure(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -170,12 +170,12 @@ return failure(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<PoemEntity> poems)?  loaded,TResult? Function( String message)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<PoemEntity> poems,  Set<String> keys)?  loaded,TResult? Function( String message)?  failure,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
-return loaded(_that.poems);case _Failure() when failure != null:
+return loaded(_that.poems,_that.keys);case _Failure() when failure != null:
 return failure(_that.message);case _:
   return null;
 
@@ -252,7 +252,7 @@ String toString() {
 
 
 class _Loaded implements FavoritePoemsFetcherState {
-  const _Loaded( List<PoemEntity> poems): _poems = poems;
+  const _Loaded({required  List<PoemEntity> poems, required  Set<String> keys}): _poems = poems,_keys = keys;
   
 
  final  List<PoemEntity> _poems;
@@ -260,6 +260,13 @@ class _Loaded implements FavoritePoemsFetcherState {
   if (_poems is EqualUnmodifiableListView) return _poems;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_poems);
+}
+
+ final  Set<String> _keys;
+ Set<String> get keys {
+  if (_keys is EqualUnmodifiableSetView) return _keys;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_keys);
 }
 
 
@@ -273,18 +280,18 @@ _$LoadedCopyWith<_Loaded> get copyWith => __$LoadedCopyWithImpl<_Loaded>(this, _
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&const DeepCollectionEquality().equals(other.poems, _poems));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&const DeepCollectionEquality().equals(other.poems, _poems)&&const DeepCollectionEquality().equals(other.keys, _keys));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_poems));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_poems),const DeepCollectionEquality().hash(_keys));
 }
 
 @override
 String toString() {
-    return 'FavoritePoemsFetcherState.loaded(poems: $poems)';
+    return 'FavoritePoemsFetcherState.loaded(poems: $poems, keys: $keys)';
 }
 
 
@@ -295,7 +302,7 @@ abstract mixin class _$LoadedCopyWith<$Res> implements $FavoritePoemsFetcherStat
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
- List<PoemEntity> poems
+ List<PoemEntity> poems, Set<String> keys
 });
 
 
@@ -312,10 +319,11 @@ class __$LoadedCopyWithImpl<$Res>
 
 /// Create a copy of FavoritePoemsFetcherState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? poems = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? poems = null,Object? keys = null,}) {
   return _then(_Loaded(
-null == poems ? _self._poems : poems // ignore: cast_nullable_to_non_nullable
-as List<PoemEntity>,
+poems: null == poems ? _self._poems : poems // ignore: cast_nullable_to_non_nullable
+as List<PoemEntity>,keys: null == keys ? _self._keys : keys // ignore: cast_nullable_to_non_nullable
+as Set<String>,
   ));
 }
 

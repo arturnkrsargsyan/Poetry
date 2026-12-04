@@ -23,10 +23,10 @@ class _FakeRepository implements IFavoritePoemRepository {
   }
 
   @override
-  Future<ApiResponse<Unit>> remove(String title) async {
+  Future<ApiResponse<Unit>> remove(PoemEntity poem) async {
     await gate?.future;
     removes++;
-    titles.remove(title);
+    titles.remove(poem.title);
     return right(unit);
   }
 

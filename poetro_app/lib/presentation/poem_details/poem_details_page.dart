@@ -82,7 +82,7 @@ class _FavoriteAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // One id per poem: repeated taps update the same toast.
-    final toastId = 'favorite_${poem.title}';
+    final toastId = 'favorite_${poem.key}';
 
     return BlocConsumer<
       ToggleFavoritePoemPerformerCubit,
@@ -111,7 +111,7 @@ class _FavoriteAction extends StatelessWidget {
       builder: (context, toggle) {
         // The app-wide favorites, loaded at launch, so this is known at once.
         final stored = context.select(
-          (FavoritePoemsFetcherCubit cubit) => cubit.state.contains(poem.title),
+          (FavoritePoemsFetcherCubit cubit) => cubit.state.contains(poem),
         );
         // While saving and after, the toggle knows the newest status.
         final toggled = toggle.mapOrNull(

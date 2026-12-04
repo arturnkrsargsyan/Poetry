@@ -28,7 +28,7 @@ class ToggleFavoritePoemPerformerCubit
     emit(ToggleFavoritePoemPerformerState.inProgress(isFavorite: !isFavorite));
 
     final result = isFavorite
-        ? await _repository.remove(poem.title)
+        ? await _repository.remove(poem)
         : await _repository.add(poem);
 
     emit(

@@ -4,13 +4,17 @@ part of 'favorite_poems_fetcher_cubit.dart';
 sealed class FavoritePoemsFetcherState with _$FavoritePoemsFetcherState {
   const factory FavoritePoemsFetcherState.initial() = _Initial;
   const factory FavoritePoemsFetcherState.loading() = _Loading;
-  const factory FavoritePoemsFetcherState.loaded(List<PoemEntity> poems) =
-      _Loaded;
+
+  /// [keys] holds each poem's [PoemEntity.key], for instant lookups.
+  const factory FavoritePoemsFetcherState.loaded({
+    required List<PoemEntity> poems,
+    required Set<String> keys,
+  }) = _Loaded;
   const factory FavoritePoemsFetcherState.failure(String message) = _Failure;
 }
 
 extension FavoritePoemsFetcherStateX on FavoritePoemsFetcherState {
-  /// Whether the poem titled [title] is a favorite; null until loaded.
-  bool? contains(String title) =>
-      mapOrNull(loaded: (s) => s.poems.any((poem) => poem.title == title));
+  /// Whether [poem] is a favorite; null until loaded.
+  bool? contains(PoemEntity poem) =>
+      mapOrNull(loaded: (s) => s.keys.contains(poem.key));
 }

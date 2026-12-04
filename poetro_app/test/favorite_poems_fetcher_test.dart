@@ -18,7 +18,7 @@ class _FakeRepository implements IFavoritePoemRepository {
   Future<ApiResponse<Unit>> add(PoemEntity poem) async => right(unit);
 
   @override
-  Future<ApiResponse<Unit>> remove(String title) async => right(unit);
+  Future<ApiResponse<Unit>> remove(PoemEntity poem) async => right(unit);
 
   @override
   Future<ApiResponse<Unit>> update(PoemEntity poem) async => right(unit);
@@ -37,18 +37,36 @@ void main() {
     final cubit = FavoritePoemsFetcherCubit(repo);
 
     await cubit.fetch();
-    expect(cubit.state.contains(poem.title), isNull);
+    expect(cubit.state.contains(poem), isNull);
 
     repo.favorites.add(right(const [poem]));
     await pumpEventQueue();
-    expect(cubit.state.contains(poem.title), isTrue);
+    expect(cubit.state.contains(poem), isTrue);
 
     // Unliked somewhere else: the list updates without fetching again.
     repo.favorites.add(right(const []));
     await pumpEventQueue();
-    expect(cubit.state, const FavoritePoemsFetcherState.loaded([]));
-    expect(cubit.state.contains(poem.title), isFalse);
+    expect(cubit.state.contains(poem), isFalse);
 
+    await cubit.close();
+  });
+
+  test('a poem is matched by title and author, not title alone', () async {
+    final repo = _FakeRepository();
+    final cubit = FavoritePoemsFetcherCubit(repo);
+    const sameTitle = PoemEntity(
+      title: 'Ozymandias',
+      author: 'Horace Smith',
+      lines: [],
+      linecount: 14,
+    );
+
+    await cubit.fetch();
+    repo.favorites.add(right(const [poem]));
+    await pumpEventQueue();
+
+    expect(cubit.state.contains(poem), isTrue);
+    expect(cubit.state.contains(sameTitle), isFalse);
     await cubit.close();
   });
 }

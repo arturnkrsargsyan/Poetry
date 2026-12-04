@@ -24,7 +24,7 @@ class FavoritePoemRepositoryImpl implements IFavoritePoemRepository {
       query.watch().map((rows) {
         // Older app versions could store a poem twice; show it once.
         final seen = <String>{};
-        return rows.where((row) => seen.add(row.title)).map(_toEntity).toList();
+        return rows.map(_toEntity).where((poem) => seen.add(poem.key)).toList();
       }),
     );
   }
@@ -32,7 +32,7 @@ class FavoritePoemRepositoryImpl implements IFavoritePoemRepository {
   @override
   Future<ApiResponse<Unit>> add(PoemEntity poem) =>
       guard('FavoritePoemRepository.add', () async {
-        if (!await _exists(poem.title)) {
+        if (!await _exists(poem)) {
           await _db.poetryTable.insertOne(_toCompanion(poem));
         }
         return unit;
@@ -41,29 +41,33 @@ class FavoritePoemRepositoryImpl implements IFavoritePoemRepository {
   @override
   Future<ApiResponse<Unit>> update(PoemEntity poem) =>
       guard('FavoritePoemRepository.update', () async {
-        await (_db.update(_db.poetryTable)
-              ..where((tbl) => tbl.title.equals(poem.title)))
-            .write(_toCompanion(poem));
+        await (_db.update(
+          _db.poetryTable,
+        )..where((tbl) => _matches(tbl, poem))).write(_toCompanion(poem));
         return unit;
       });
 
   @override
-  Future<ApiResponse<Unit>> remove(String title) =>
+  Future<ApiResponse<Unit>> remove(PoemEntity poem) =>
       guard('FavoritePoemRepository.remove', () async {
         await (_db.delete(
           _db.poetryTable,
-        )..where((tbl) => tbl.title.equals(title))).go();
+        )..where((tbl) => _matches(tbl, poem))).go();
         return unit;
       });
 
-  Future<bool> _exists(String title) async {
+  Future<bool> _exists(PoemEntity poem) async {
     final row =
         await (_db.select(_db.poetryTable)
-              ..where((tbl) => tbl.title.equals(title))
+              ..where((tbl) => _matches(tbl, poem))
               ..limit(1))
             .getSingleOrNull();
     return row != null;
   }
+
+  /// Same poem: title and author, as in [PoemEntity.key].
+  Expression<bool> _matches($PoetryTableTable tbl, PoemEntity poem) =>
+      tbl.title.equals(poem.title) & tbl.author.equals(poem.author);
 
   PoemEntity _toEntity(PoetryTableData row) => PoemEntity(
     title: row.title,
