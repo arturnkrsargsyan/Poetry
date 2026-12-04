@@ -43,6 +43,10 @@ class _ApiInspectorOverlayState extends State<ApiInspectorOverlay>
   /// Where the finger took hold of the box, from its top-left corner.
   Offset _grab = Offset.zero;
 
+  /// While the inspector is open the box is hidden, so it can't cover the
+  /// inspector or open it twice.
+  bool _inspectorOpen = false;
+
   @override
   void dispose() {
     _snap.dispose();
@@ -71,41 +75,42 @@ class _ApiInspectorOverlayState extends State<ApiInspectorOverlay>
         return Stack(
           children: [
             widget.child,
-            Positioned(
-              left: position.dx,
-              top: position.dy,
-              // Above the Navigator there's no Material: without one the
-              // count renders with the red/yellow "missing" text style.
-              child: Material(
-                type: MaterialType.transparency,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _openInspector,
-                  onPanStart: (details) {
-                    _snap.stop();
-                    _grab = details.localPosition;
-                  },
-                  // Pinned under the finger: placed from where the finger
-                  // is, not by adding up deltas, so nothing gets lost when
-                  // several touch events arrive within one frame.
-                  onPanUpdate: (details) => setState(
-                    () => _position = _clamp(
-                      details.globalPosition - _grab,
-                      area,
+            if (!_inspectorOpen)
+              Positioned(
+                left: position.dx,
+                top: position.dy,
+                // Above the Navigator there's no Material: without one the
+                // count renders with the red/yellow "missing" text style.
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _openInspector,
+                    onPanStart: (details) {
+                      _snap.stop();
+                      _grab = details.localPosition;
+                    },
+                    // Pinned under the finger: placed from where the finger
+                    // is, not by adding up deltas, so nothing gets lost when
+                    // several touch events arrive within one frame.
+                    onPanUpdate: (details) => setState(
+                      () => _position = _clamp(
+                        details.globalPosition - _grab,
+                        area,
+                      ),
                     ),
-                  ),
-                  onPanEnd: (details) => _snapToEdge(
-                    _position ?? position,
-                    area,
-                    details.velocity,
-                  ),
-                  child: const SizedBox.square(
-                    dimension: _hitSize,
-                    child: Center(child: _Cube(size: _cubeSize)),
+                    onPanEnd: (details) => _snapToEdge(
+                      _position ?? position,
+                      area,
+                      details.velocity,
+                    ),
+                    child: const SizedBox.square(
+                      dimension: _hitSize,
+                      child: Center(child: _Cube(size: _cubeSize)),
+                    ),
                   ),
                 ),
               ),
-            ),
           ],
         );
       },
@@ -138,11 +143,16 @@ class _ApiInspectorOverlayState extends State<ApiInspectorOverlay>
     offset.dy.clamp(area.top, area.bottom),
   );
 
-  void _openInspector() {
-    if (ApiCallsPage.isOpen) return;
-    rootNavigatorKey.currentState?.push(
+  Future<void> _openInspector() async {
+    final navigator = rootNavigatorKey.currentState;
+    if (navigator == null || _inspectorOpen) return;
+
+    setState(() => _inspectorOpen = true);
+    // Completes when the inspector is closed, back to the app.
+    await navigator.push(
       MaterialPageRoute<void>(builder: (_) => const ApiCallsPage()),
     );
+    if (mounted) setState(() => _inspectorOpen = false);
   }
 }
 

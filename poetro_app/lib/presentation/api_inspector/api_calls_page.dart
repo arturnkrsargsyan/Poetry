@@ -9,27 +9,12 @@ import 'package:poetro_app/presentation/api_inspector/widgets/api_call_tile.dart
 class ApiCallsPage extends StatefulWidget {
   const ApiCallsPage({super.key});
 
-  /// True while the page is on screen, so the overlay doesn't open it twice.
-  static bool isOpen = false;
-
   @override
   State<ApiCallsPage> createState() => _ApiCallsPageState();
 }
 
 class _ApiCallsPageState extends State<ApiCallsPage> {
   final _store = getIt<ApiCallStore>();
-
-  @override
-  void initState() {
-    super.initState();
-    ApiCallsPage.isOpen = true;
-  }
-
-  @override
-  void dispose() {
-    ApiCallsPage.isOpen = false;
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
