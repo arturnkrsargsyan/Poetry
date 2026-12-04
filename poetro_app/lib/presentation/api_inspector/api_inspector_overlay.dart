@@ -9,6 +9,7 @@ import 'package:poetro_app/presentation/router/app_router.dart';
 
 /// Debug builds only: a small draggable cube above the whole app that opens
 /// the API inspector. Its color follows the status of the latest call.
+/// Let go of it anywhere and it glides to the nearest side edge.
 class ApiInspectorOverlay extends StatefulWidget {
   final Widget child;
 
@@ -18,27 +19,53 @@ class ApiInspectorOverlay extends StatefulWidget {
   State<ApiInspectorOverlay> createState() => _ApiInspectorOverlayState();
 }
 
-class _ApiInspectorOverlayState extends State<ApiInspectorOverlay> {
+class _ApiInspectorOverlayState extends State<ApiInspectorOverlay>
+    with SingleTickerProviderStateMixin {
   static const _cubeSize = 36.0;
 
   /// A bit bigger than the box so it's easy to tap.
   static const _hitSize = 48.0;
 
+  /// A sideways fling faster than this picks the edge it was thrown at.
+  static const _flingVelocity = 600.0;
+
+  late final AnimationController _snap = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 350),
+  )..addListener(() => setState(() => _position = _snapAnimation.value));
+
+  Animation<Offset> _snapAnimation = const AlwaysStoppedAnimation(Offset.zero);
+
+  /// Top-left of the hit area; null until first laid out (starts at the
+  /// right edge, a bit below the middle).
   Offset? _position;
+
+  /// Where the finger took hold of the box, from its top-left corner.
+  Offset _grab = Offset.zero;
+
+  @override
+  void dispose() {
+    _snap.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     if (!kDebugMode) return widget.child;
 
+    final padding = MediaQuery.paddingOf(context);
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        final bounds = Size(
+        final area = Rect.fromLTRB(
+          0,
+          padding.top,
           constraints.maxWidth - _hitSize,
-          constraints.maxHeight - _hitSize,
+          constraints.maxHeight - _hitSize - padding.bottom,
         );
         final position = _clamp(
-          _position ?? Offset(bounds.width - 4, bounds.height * 0.6),
-          bounds,
+          _position ?? Offset(area.right, area.top + area.height * 0.6),
+          area,
         );
 
         return Stack(
@@ -47,15 +74,35 @@ class _ApiInspectorOverlayState extends State<ApiInspectorOverlay> {
             Positioned(
               left: position.dx,
               top: position.dy,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _openInspector,
-                onPanUpdate: (details) => setState(
-                  () => _position = _clamp(position + details.delta, bounds),
-                ),
-                child: const SizedBox.square(
-                  dimension: _hitSize,
-                  child: Center(child: _Cube(size: _cubeSize)),
+              // Above the Navigator there's no Material: without one the
+              // count renders with the red/yellow "missing" text style.
+              child: Material(
+                type: MaterialType.transparency,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _openInspector,
+                  onPanStart: (details) {
+                    _snap.stop();
+                    _grab = details.localPosition;
+                  },
+                  // Pinned under the finger: placed from where the finger
+                  // is, not by adding up deltas, so nothing gets lost when
+                  // several touch events arrive within one frame.
+                  onPanUpdate: (details) => setState(
+                    () => _position = _clamp(
+                      details.globalPosition - _grab,
+                      area,
+                    ),
+                  ),
+                  onPanEnd: (details) => _snapToEdge(
+                    _position ?? position,
+                    area,
+                    details.velocity,
+                  ),
+                  child: const SizedBox.square(
+                    dimension: _hitSize,
+                    child: Center(child: _Cube(size: _cubeSize)),
+                  ),
                 ),
               ),
             ),
@@ -65,9 +112,30 @@ class _ApiInspectorOverlayState extends State<ApiInspectorOverlay> {
     );
   }
 
-  Offset _clamp(Offset offset, Size bounds) => Offset(
-    offset.dx.clamp(0, bounds.width),
-    offset.dy.clamp(0, bounds.height),
+  /// Glides to the left or right edge: the one it was flung toward, else
+  /// the nearer one. Keeps its height.
+  void _snapToEdge(Offset from, Rect area, Velocity velocity) {
+    final vx = velocity.pixelsPerSecond.dx;
+    final toRight = vx.abs() > _flingVelocity
+        ? vx > 0
+        : from.dx + _hitSize / 2 > (area.left + area.right + _hitSize) / 2;
+    final to = Offset(toRight ? area.right : area.left, from.dy);
+
+    _snapAnimation = Tween(
+      begin: from,
+      end: to,
+    ).chain(CurveTween(curve: Curves.easeOutCubic)).animate(_snap);
+
+    if (MediaQuery.disableAnimationsOf(context)) {
+      setState(() => _position = to);
+    } else {
+      _snap.forward(from: 0);
+    }
+  }
+
+  Offset _clamp(Offset offset, Rect area) => Offset(
+    offset.dx.clamp(area.left, area.right),
+    offset.dy.clamp(area.top, area.bottom),
   );
 
   void _openInspector() {
