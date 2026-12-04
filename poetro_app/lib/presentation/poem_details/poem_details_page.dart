@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/app/favorite_poems/favorite_poems_fetcher/favorite_poems_fetcher_cubit.dart';
 import 'package:poetro_app/app/favorite_poems/toggle_favorite_poem_performer/toggle_favorite_poem_performer_cubit.dart';
 import 'package:poetro_app/app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart';
+import 'package:poetro_app/app/reading_history/record_read_poem_performer/record_read_poem_performer_cubit.dart';
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/domain/entities/poem_entity.dart';
 import 'package:poetro_app/domain/entities/poem_summary_entity.dart';
@@ -53,9 +54,17 @@ class _PoemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The toggle is scoped to the loaded poem.
-    return BlocProvider(
-      create: (_) => getIt<ToggleFavoritePoemPerformerCubit>(),
+    return MultiBlocProvider(
+      providers: [
+        // Opening a poem counts as reading it: it goes to the top of the
+        // history right away (not lazy, nothing reads this cubit).
+        BlocProvider(
+          lazy: false,
+          create: (_) => getIt<RecordReadPoemPerformerCubit>()..perform(poem),
+        ),
+        // The toggle is scoped to the loaded poem.
+        BlocProvider(create: (_) => getIt<ToggleFavoritePoemPerformerCubit>()),
+      ],
       child: Scaffold(
         appBar: AppBar(
           title: Text(poem.title),

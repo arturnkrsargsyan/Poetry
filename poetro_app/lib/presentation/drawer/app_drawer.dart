@@ -30,6 +30,13 @@ class AppDrawer extends StatelessWidget {
                 ..push(AppRoutes.authors.fullPath),
             ),
             DrawerTile(
+              icon: Icons.history,
+              name: 'Recently read',
+              onTap: () => context
+                ..pop()
+                ..push(AppRoutes.readingHistory.fullPath),
+            ),
+            DrawerTile(
               icon: Icons.auto_stories_outlined,
               name: 'Read a random poem',
               onTap: () => context

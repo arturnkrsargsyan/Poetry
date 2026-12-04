@@ -25,6 +25,14 @@ import '../app/home/random_poems_fetcher/random_poems_fetcher_cubit.dart'
     as _i437;
 import '../app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart'
     as _i44;
+import '../app/reading_history/clear_reading_history_performer/clear_reading_history_performer_cubit.dart'
+    as _i303;
+import '../app/reading_history/reading_history_fetcher/reading_history_fetcher_cubit.dart'
+    as _i518;
+import '../app/reading_history/record_read_poem_performer/record_read_poem_performer_cubit.dart'
+    as _i15;
+import '../app/reading_history/remove_read_poem_performer/remove_read_poem_performer_cubit.dart'
+    as _i1010;
 import '../app/search/poem_search_fetcher/poem_search_fetcher_cubit.dart'
     as _i687;
 import '../data/local/app_database.dart' as _i276;
@@ -32,8 +40,10 @@ import '../data/remote/api_client.dart' as _i117;
 import '../data/remote/api_inspector/api_call_store.dart' as _i875;
 import '../data/repositories/favorite_poem_repository_impl.dart' as _i369;
 import '../data/repositories/poem_repository_impl.dart' as _i185;
+import '../data/repositories/reading_history_repository_impl.dart' as _i1058;
 import '../domain/repositories/favorite_poem_repository.dart' as _i294;
 import '../domain/repositories/poem_repository.dart' as _i1003;
+import '../domain/repositories/reading_history_repository.dart' as _i295;
 import '../presentation/toast/toast_manager.dart' as _i483;
 import 'register_module.dart' as _i291;
 
@@ -48,6 +58,9 @@ _i174.GetIt $initGetIt(
   gh.singleton<_i276.AppDatabase>(() => _i276.AppDatabase());
   gh.singleton<_i875.ApiCallStore>(() => _i875.ApiCallStore());
   gh.singleton<_i483.ToastManager>(() => _i483.ToastManager());
+  gh.singleton<_i295.IReadingHistoryRepository>(
+    () => _i1058.ReadingHistoryRepositoryImpl(gh<_i276.AppDatabase>()),
+  );
   gh.singleton<_i294.IFavoritePoemRepository>(
     () => _i369.FavoritePoemRepositoryImpl(gh<_i276.AppDatabase>()),
   );
@@ -65,6 +78,25 @@ _i174.GetIt $initGetIt(
   gh.singleton<_i117.ApiClient>(() => _i117.ApiClient(gh<_i361.Dio>()));
   gh.singleton<_i1003.IPoemRepository>(
     () => _i185.PoemRepositoryImpl(gh<_i117.ApiClient>()),
+  );
+  gh.factory<_i303.ClearReadingHistoryPerformerCubit>(
+    () => _i303.ClearReadingHistoryPerformerCubit(
+      gh<_i295.IReadingHistoryRepository>(),
+    ),
+  );
+  gh.factory<_i518.ReadingHistoryFetcherCubit>(
+    () =>
+        _i518.ReadingHistoryFetcherCubit(gh<_i295.IReadingHistoryRepository>()),
+  );
+  gh.factory<_i15.RecordReadPoemPerformerCubit>(
+    () => _i15.RecordReadPoemPerformerCubit(
+      gh<_i295.IReadingHistoryRepository>(),
+    ),
+  );
+  gh.factory<_i1010.RemoveReadPoemPerformerCubit>(
+    () => _i1010.RemoveReadPoemPerformerCubit(
+      gh<_i295.IReadingHistoryRepository>(),
+    ),
   );
   gh.factory<_i467.AuthorPoemsFetcherCubit>(
     () => _i467.AuthorPoemsFetcherCubit(gh<_i1003.IPoemRepository>()),

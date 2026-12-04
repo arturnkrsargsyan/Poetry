@@ -1,19 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/presentation/theme/app_typography.dart';
 
-/// Full-width message for an empty or failed list, with one action.
+/// Full-width message for an empty or failed list, or a hint, with an
+/// optional action button.
 class FeedMessage extends StatelessWidget {
   final String title;
   final String body;
-  final String actionLabel;
-  final VoidCallback onAction;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   const FeedMessage({
     super.key,
     required this.title,
     required this.body,
-    required this.actionLabel,
-    required this.onAction,
+    this.actionLabel,
+    this.onAction,
   });
 
   @override
@@ -36,8 +37,10 @@ class FeedMessage extends StatelessWidget {
               style: AppTypography.author,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 24),
-            FilledButton(onPressed: onAction, child: Text(actionLabel)),
+            if (actionLabel case final label?) ...[
+              const SizedBox(height: 24),
+              FilledButton(onPressed: onAction, child: Text(label)),
+            ],
           ],
         ),
       ),

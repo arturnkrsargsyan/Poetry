@@ -7,6 +7,7 @@ import 'package:poetro_app/presentation/authors/authors_page.dart';
 import 'package:poetro_app/presentation/favorite_poems/favorite_poems_page.dart';
 import 'package:poetro_app/presentation/home/home_page.dart';
 import 'package:poetro_app/presentation/poem_details/poem_details_page.dart';
+import 'package:poetro_app/presentation/reading_history/reading_history_page.dart';
 import 'package:poetro_app/presentation/router/app_routes.dart';
 import 'package:poetro_app/presentation/search/search_page.dart';
 
@@ -39,6 +40,10 @@ final appRouter = GoRouter(
       builder: (_, _) => const FavoritePoemsPage(),
     ),
     GoRoute(path: AppRoutes.search.path, builder: (_, _) => const SearchPage()),
+    GoRoute(
+      path: AppRoutes.readingHistory.path,
+      builder: (_, _) => const ReadingHistoryPage(),
+    ),
     GoRoute(
       path: AppRoutes.authors.path,
       builder: (_, _) => const AuthorsPage(),

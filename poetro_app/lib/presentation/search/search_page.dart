@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/app/search/poem_search_fetcher/poem_search_fetcher_cubit.dart';
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/presentation/search/widgets/search_field.dart';
-import 'package:poetro_app/presentation/search/widgets/search_message.dart';
 import 'package:poetro_app/presentation/search/widgets/search_mode_switch.dart';
 import 'package:poetro_app/presentation/search/widgets/search_results.dart';
 import 'package:poetro_app/presentation/widgets/feed_message.dart';
@@ -78,7 +77,7 @@ class _SearchViewState extends State<_SearchView> {
                   child: SearchResults(results: SkeletonData.summaries),
                 ),
                 loaded: (state) => state.results.isEmpty
-                    ? const SearchMessage(
+                    ? const FeedMessage(
                         title: 'No poems found',
                         body: 'Try fewer or different words.',
                       )
@@ -107,7 +106,7 @@ class _SearchViewState extends State<_SearchView> {
       builder: (context, _) {
         final typed = _controller.text.trim();
         if (typed.isNotEmpty) {
-          return const SearchMessage(
+          return const FeedMessage(
             title: 'Keep typing',
             body:
                 'Type at least ${PoemSearchFetcherCubit.minLength} letters '
@@ -115,11 +114,11 @@ class _SearchViewState extends State<_SearchView> {
           );
         }
         return _mode == PoemSearchMode.titles
-            ? const SearchMessage(
+            ? const FeedMessage(
                 title: 'Find a poem by its title',
                 body: 'Any part of the title works, e.g. "raven".',
               )
-            : const SearchMessage(
+            : const FeedMessage(
                 title: 'Find a poem by a line',
                 body: 'Type words you remember, e.g. "fly buzz".',
               );
