@@ -140,14 +140,46 @@ class _Header extends StatelessWidget {
         'Poetro',
         style: AppTypography.wordmark.copyWith(fontSize: 26),
       ),
-      actions: [
-        IconButton(
-          tooltip: 'Favorite poems',
-          icon: const Icon(Icons.favorite_border, color: AppColors.plum),
-          onPressed: () => context.push(AppRoutes.favoritePoems.fullPath),
+      actions: const [_FavoritesLink(), SizedBox(width: 8)],
+    );
+  }
+}
+
+/// "Favorites ›": plain tappable text, no button chrome.
+class _FavoritesLink extends StatelessWidget {
+  const _FavoritesLink();
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => context.push(AppRoutes.favoritePoems.fullPath),
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Favorites',
+                style: TextStyle(
+                  fontFamily: AppTypography.sans,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.plum,
+                ),
+              ),
+              SizedBox(width: 4),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 12,
+                color: AppColors.plum,
+              ),
+            ],
+          ),
         ),
-        const SizedBox(width: 4),
-      ],
+      ),
     );
   }
 }
