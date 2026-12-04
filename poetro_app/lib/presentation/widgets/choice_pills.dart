@@ -1,47 +1,53 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:poetro_app/app/search/poem_search_fetcher/poem_search_fetcher_cubit.dart';
 import 'package:poetro_app/presentation/theme/app_colors.dart';
 import 'package:poetro_app/presentation/theme/app_typography.dart';
 
-/// "Titles | Lines": what the search looks in.
-class SearchModeSwitch extends StatelessWidget {
-  final PoemSearchMode mode;
-  final ValueChanged<PoemSearchMode> onChanged;
+/// Pick one of a few options: a row of pills, the chosen one tinted.
+/// Plain taps, no ripple.
+class ChoicePills<T> extends StatelessWidget {
+  /// Each option's value and label, in order.
+  final List<(T, String)> options;
+  final T selected;
+  final ValueChanged<T> onChanged;
 
-  const SearchModeSwitch({
+  /// Lets an option show its label in its own style, e.g. a font choice.
+  final String? Function(T value)? fontFamilyOf;
+
+  const ChoicePills({
     super.key,
-    required this.mode,
+    required this.options,
+    required this.selected,
     required this.onChanged,
+    this.fontFamilyOf,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
       children: [
-        _Option(
-          label: 'Titles',
-          selected: mode == PoemSearchMode.titles,
-          onTap: () => onChanged(PoemSearchMode.titles),
-        ),
-        const SizedBox(width: 8),
-        _Option(
-          label: 'Lines',
-          selected: mode == PoemSearchMode.lines,
-          onTap: () => onChanged(PoemSearchMode.lines),
-        ),
+        for (final (value, label) in options)
+          _Pill(
+            label: label,
+            fontFamily: fontFamilyOf?.call(value) ?? AppTypography.sans,
+            selected: value == selected,
+            onTap: () => onChanged(value),
+          ),
       ],
     );
   }
 }
 
-/// A pill: tinted when selected, plain text otherwise. No ripple.
-class _Option extends StatelessWidget {
+class _Pill extends StatelessWidget {
   final String label;
+  final String fontFamily;
   final bool selected;
   final VoidCallback onTap;
 
-  const _Option({
+  const _Pill({
     required this.label,
+    required this.fontFamily,
     required this.selected,
     required this.onTap,
   });
@@ -67,7 +73,7 @@ class _Option extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontFamily: AppTypography.sans,
+              fontFamily: fontFamily,
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: selected ? AppColors.bookcloth : AppColors.slate,

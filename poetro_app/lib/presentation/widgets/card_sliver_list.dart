@@ -59,16 +59,7 @@ class CardSectionLabel extends StatelessWidget {
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
       sliver: SliverToBoxAdapter(
-        child: Text(
-          text,
-          style: const TextStyle(
-            fontFamily: AppTypography.sans,
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
-            color: AppColors.bookcloth,
-          ),
-        ),
+        child: Text(text, style: AppTypography.sectionLabel),
       ),
     );
   }

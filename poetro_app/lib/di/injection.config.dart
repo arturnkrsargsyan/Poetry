@@ -13,6 +13,7 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../app/authors/author_poems_fetcher/author_poems_fetcher_cubit.dart'
     as _i467;
@@ -33,6 +34,10 @@ import '../app/reading_history/record_read_poem_performer/record_read_poem_perfo
     as _i15;
 import '../app/reading_history/remove_read_poem_performer/remove_read_poem_performer_cubit.dart'
     as _i1010;
+import '../app/reading_settings/reading_settings_fetcher/reading_settings_fetcher_cubit.dart'
+    as _i860;
+import '../app/reading_settings/reading_settings_performer/reading_settings_performer_bloc.dart'
+    as _i322;
 import '../app/search/poem_search_fetcher/poem_search_fetcher_cubit.dart'
     as _i687;
 import '../data/local/app_database.dart' as _i276;
@@ -41,9 +46,11 @@ import '../data/remote/api_inspector/api_call_store.dart' as _i875;
 import '../data/repositories/favorite_poem_repository_impl.dart' as _i369;
 import '../data/repositories/poem_repository_impl.dart' as _i185;
 import '../data/repositories/reading_history_repository_impl.dart' as _i1058;
+import '../data/repositories/reading_settings_repository_impl.dart' as _i682;
 import '../domain/repositories/favorite_poem_repository.dart' as _i294;
 import '../domain/repositories/poem_repository.dart' as _i1003;
 import '../domain/repositories/reading_history_repository.dart' as _i295;
+import '../domain/repositories/reading_settings_repository.dart' as _i858;
 import '../presentation/toast/toast_manager.dart' as _i483;
 import 'register_module.dart' as _i291;
 
@@ -58,6 +65,21 @@ _i174.GetIt $initGetIt(
   gh.singleton<_i276.AppDatabase>(() => _i276.AppDatabase());
   gh.singleton<_i875.ApiCallStore>(() => _i875.ApiCallStore());
   gh.singleton<_i483.ToastManager>(() => _i483.ToastManager());
+  gh.lazySingleton<_i460.SharedPreferencesAsync>(() => registerModule.prefs);
+  gh.singleton<_i858.IReadingSettingsRepository>(
+    () =>
+        _i682.ReadingSettingsRepositoryImpl(gh<_i460.SharedPreferencesAsync>()),
+  );
+  gh.factory<_i860.ReadingSettingsFetcherCubit>(
+    () => _i860.ReadingSettingsFetcherCubit(
+      gh<_i858.IReadingSettingsRepository>(),
+    ),
+  );
+  gh.factory<_i322.ReadingSettingsPerformerBloc>(
+    () => _i322.ReadingSettingsPerformerBloc(
+      gh<_i858.IReadingSettingsRepository>(),
+    ),
+  );
   gh.singleton<_i295.IReadingHistoryRepository>(
     () => _i1058.ReadingHistoryRepositoryImpl(gh<_i276.AppDatabase>()),
   );

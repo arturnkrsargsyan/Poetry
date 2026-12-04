@@ -69,6 +69,24 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
       ),
+      // Bookcloth track and a plain round thumb, without the default's
+      // dark outline.
+      sliderTheme: SliderThemeData(
+        trackHeight: 4,
+        activeTrackColor: AppColors.bookcloth,
+        inactiveTrackColor: AppColors.hairline,
+        thumbColor: AppColors.bookcloth,
+        overlayColor: AppColors.bookcloth.withValues(alpha: 0.12),
+        activeTickMarkColor: Colors.white.withValues(alpha: 0.6),
+        inactiveTickMarkColor: AppColors.slate.withValues(alpha: 0.35),
+        thumbShape: const RoundSliderThumbShape(
+          enabledThumbRadius: 10,
+          elevation: 0,
+          pressedElevation: 0,
+        ),
+        trackShape: const RoundedRectSliderTrackShape(),
+        tickMarkShape: const RoundSliderTickMarkShape(tickMarkRadius: 1.5),
+      ),
       cardTheme: const CardThemeData(
         color: AppColors.card,
         elevation: 0,

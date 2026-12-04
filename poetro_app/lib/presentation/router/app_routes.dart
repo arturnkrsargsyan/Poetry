@@ -5,6 +5,7 @@ enum AppRoutes {
   authors('/authors', '/authors'),
   search('/search', '/search'),
   readingHistory('/history', '/history'),
+  readingSettings('/reading-settings', '/reading-settings'),
   authorPoems('poems', '/authors/poems');
 
   final String path;

@@ -5,12 +5,17 @@ import 'package:poetro_app/app/favorite_poems/favorite_poems_fetcher/favorite_po
 import 'package:poetro_app/app/favorite_poems/toggle_favorite_poem_performer/toggle_favorite_poem_performer_cubit.dart';
 import 'package:poetro_app/app/poem_details/single_poem_fetcher/single_poem_fetcher_cubit.dart';
 import 'package:poetro_app/app/reading_history/record_read_poem_performer/record_read_poem_performer_cubit.dart';
+import 'package:poetro_app/app/reading_settings/reading_settings_fetcher/reading_settings_fetcher_cubit.dart';
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/domain/entities/poem_entity.dart';
 import 'package:poetro_app/domain/entities/poem_summary_entity.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/favorite_button.dart';
 import 'package:poetro_app/presentation/poem_details/widgets/poem_line_item.dart';
+import 'package:poetro_app/presentation/reading_settings/poem_text_style.dart';
+import 'package:poetro_app/presentation/reading_settings/reading_settings_sheet.dart';
 import 'package:poetro_app/presentation/router/app_routes.dart';
+import 'package:poetro_app/presentation/theme/app_colors.dart';
+import 'package:poetro_app/presentation/theme/app_typography.dart';
 import 'package:poetro_app/presentation/toast/toast.dart';
 import 'package:poetro_app/presentation/toast/toast_manager.dart';
 
@@ -68,7 +73,22 @@ class _PoemView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(poem.title),
-          actions: [_FavoriteAction(poem: poem)],
+          actions: [
+            IconButton(
+              tooltip: 'Reading settings',
+              icon: const Text(
+                'Aa',
+                style: TextStyle(
+                  fontFamily: AppTypography.serif,
+                  fontSize: 19,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.ink,
+                ),
+              ),
+              onPressed: () => showReadingSettingsSheet(context),
+            ),
+            _FavoriteAction(poem: poem),
+          ],
         ),
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -82,18 +102,35 @@ class _PoemView extends StatelessWidget {
                     extra: poem.author,
                   ),
                 ),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: poem.lines.length,
-                    itemBuilder: (context, index) =>
-                        PoemLineItem(line: poem.lines[index]),
-                  ),
-                ),
+                const Expanded(child: _PoemLines()),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The poem's lines in the reader's settings. Picks the style once for all
+/// lines, and redraws them live while the settings sheet is open.
+class _PoemLines extends StatelessWidget {
+  const _PoemLines();
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = context.select(
+      (SinglePoemFetcherCubit cubit) =>
+          cubit.state.mapOrNull(loaded: (s) => s.poem.lines) ?? const [],
+    );
+    final style = context.select(
+      (ReadingSettingsFetcherCubit cubit) => cubit.state.settings.poemLineStyle,
+    );
+
+    return ListView.builder(
+      itemCount: lines.length,
+      itemBuilder: (context, index) =>
+          PoemLineItem(line: lines[index], style: style),
     );
   }
 }

@@ -1,13 +1,15 @@
 import 'package:flutter/widgets.dart';
-import 'package:poetro_app/presentation/theme/app_typography.dart';
 
+/// One line of a poem, in the reader's chosen style (see
+/// `ReadingSettingsEntity.poemLineStyle`).
 class PoemLineItem extends StatelessWidget {
   final String line;
+  final TextStyle style;
 
-  const PoemLineItem({super.key, required this.line});
+  const PoemLineItem({super.key, required this.line, required this.style});
 
   @override
   Widget build(BuildContext context) {
-    return Text(line, style: AppTypography.poemLine);
+    return Text(line, style: style);
   }
 }

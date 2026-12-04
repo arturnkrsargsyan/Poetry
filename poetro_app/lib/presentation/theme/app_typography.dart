@@ -54,6 +54,15 @@ class AppTypography {
     color: AppColors.ink,
   );
 
+  /// Small heading over a group, e.g. a letter, "Today", "Text size".
+  static const sectionLabel = TextStyle(
+    fontFamily: sans,
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1.2,
+    color: AppColors.bookcloth,
+  );
+
   /// Small secondary info, e.g. "14 lines".
   static const meta = TextStyle(
     fontFamily: sans,

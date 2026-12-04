@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/app/search/poem_search_fetcher/poem_search_fetcher_cubit.dart';
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/presentation/search/widgets/search_field.dart';
-import 'package:poetro_app/presentation/search/widgets/search_mode_switch.dart';
 import 'package:poetro_app/presentation/search/widgets/search_results.dart';
+import 'package:poetro_app/presentation/widgets/choice_pills.dart';
 import 'package:poetro_app/presentation/widgets/feed_message.dart';
 import 'package:poetro_app/presentation/widgets/skeleton_data.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -67,7 +67,14 @@ class _SearchViewState extends State<_SearchView> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: SearchModeSwitch(mode: _mode, onChanged: _onModeChanged),
+            child: ChoicePills(
+              options: const [
+                (PoemSearchMode.titles, 'Titles'),
+                (PoemSearchMode.lines, 'Lines'),
+              ],
+              selected: _mode,
+              onChanged: _onModeChanged,
+            ),
           ),
           Expanded(
             child: BlocBuilder<PoemSearchFetcherCubit, PoemSearchFetcherState>(
