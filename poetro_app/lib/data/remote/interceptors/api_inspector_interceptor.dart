@@ -1,18 +1,24 @@
 import 'package:dio/dio.dart';
 import 'package:poetro_app/data/remote/api_inspector/api_call.dart';
 import 'package:poetro_app/data/remote/api_inspector/api_call_store.dart';
+import 'package:poetro_app/data/remote/api_inspector/api_inspector_switch.dart';
 import 'package:poetro_app/data/remote/body_size.dart';
 
-/// Records every request and its response into [ApiCallStore].
+/// Records each request and its response into [ApiCallStore], while the
+/// [ApiInspectorSwitch] is on.
 class ApiInspectorInterceptor extends Interceptor {
   static const _idKey = 'api_inspector_id';
 
   final ApiCallStore _store;
+  final ApiInspectorSwitch _switch;
 
-  ApiInspectorInterceptor(this._store);
+  ApiInspectorInterceptor(this._store, this._switch);
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    // Off: not recorded, and its response is skipped too (it has no id).
+    if (!_switch.value) return handler.next(options);
+
     final id = _store.nextId();
     options.extra[_idKey] = id;
 

@@ -43,6 +43,7 @@ import '../app/search/poem_search_fetcher/poem_search_fetcher_cubit.dart'
 import '../data/local/app_database.dart' as _i276;
 import '../data/remote/api_client.dart' as _i117;
 import '../data/remote/api_inspector/api_call_store.dart' as _i875;
+import '../data/remote/api_inspector/api_inspector_switch.dart' as _i438;
 import '../data/repositories/favorite_poem_repository_impl.dart' as _i369;
 import '../data/repositories/poem_repository_impl.dart' as _i185;
 import '../data/repositories/reading_history_repository_impl.dart' as _i1058;
@@ -70,6 +71,12 @@ _i174.GetIt $initGetIt(
     () =>
         _i682.ReadingSettingsRepositoryImpl(gh<_i460.SharedPreferencesAsync>()),
   );
+  gh.singleton<_i438.ApiInspectorSwitch>(
+    () => _i438.ApiInspectorSwitch(
+      gh<_i460.SharedPreferencesAsync>(),
+      gh<_i875.ApiCallStore>(),
+    ),
+  );
   gh.factory<_i860.ReadingSettingsFetcherCubit>(
     () => _i860.ReadingSettingsFetcherCubit(
       gh<_i858.IReadingSettingsRepository>(),
@@ -78,6 +85,12 @@ _i174.GetIt $initGetIt(
   gh.factory<_i322.ReadingSettingsPerformerBloc>(
     () => _i322.ReadingSettingsPerformerBloc(
       gh<_i858.IReadingSettingsRepository>(),
+    ),
+  );
+  gh.lazySingleton<_i361.Dio>(
+    () => registerModule.dio(
+      gh<_i875.ApiCallStore>(),
+      gh<_i438.ApiInspectorSwitch>(),
     ),
   );
   gh.singleton<_i295.IReadingHistoryRepository>(
@@ -93,9 +106,6 @@ _i174.GetIt $initGetIt(
     () => _i442.ToggleFavoritePoemPerformerCubit(
       gh<_i294.IFavoritePoemRepository>(),
     ),
-  );
-  gh.lazySingleton<_i361.Dio>(
-    () => registerModule.dio(gh<_i875.ApiCallStore>()),
   );
   gh.singleton<_i117.ApiClient>(() => _i117.ApiClient(gh<_i361.Dio>()));
   gh.singleton<_i1003.IPoemRepository>(

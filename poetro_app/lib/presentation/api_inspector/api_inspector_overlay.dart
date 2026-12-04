@@ -1,14 +1,15 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poetro_app/data/remote/api_inspector/api_call.dart';
 import 'package:poetro_app/data/remote/api_inspector/api_call_store.dart';
+import 'package:poetro_app/data/remote/api_inspector/api_inspector_switch.dart';
 import 'package:poetro_app/di/injection.dart';
 import 'package:poetro_app/presentation/api_inspector/api_calls_page.dart';
 import 'package:poetro_app/presentation/api_inspector/widgets/api_call_style.dart';
 import 'package:poetro_app/presentation/router/app_router.dart';
 
-/// Debug builds only: a small draggable cube above the whole app that opens
-/// the API inspector. Its color follows the status of the latest call.
+/// A small draggable cube above the whole app that opens the API inspector,
+/// shown while the [ApiInspectorSwitch] is on (tap the app version 7 times).
+/// Its color follows the status of the latest call.
 /// Let go of it anywhere and it glides to the nearest side edge.
 class ApiInspectorOverlay extends StatefulWidget {
   final Widget child;
@@ -47,16 +48,26 @@ class _ApiInspectorOverlayState extends State<ApiInspectorOverlay>
   /// inspector or open it twice.
   bool _inspectorOpen = false;
 
+  final _switch = getIt<ApiInspectorSwitch>();
+  bool get _enabled => _switch.value;
+
+  @override
+  void initState() {
+    super.initState();
+    _switch.addListener(_onSwitch);
+  }
+
+  void _onSwitch() => setState(() {});
+
   @override
   void dispose() {
+    _switch.removeListener(_onSwitch);
     _snap.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!kDebugMode) return widget.child;
-
     final padding = MediaQuery.paddingOf(context);
 
     return LayoutBuilder(
@@ -75,7 +86,9 @@ class _ApiInspectorOverlayState extends State<ApiInspectorOverlay>
         return Stack(
           children: [
             widget.child,
-            if (!_inspectorOpen)
+            // Only the box comes and goes: the app above stays the same
+            // widget either way, so switching never resets its screens.
+            if (_enabled && !_inspectorOpen)
               Positioned(
                 left: position.dx,
                 top: position.dy,
